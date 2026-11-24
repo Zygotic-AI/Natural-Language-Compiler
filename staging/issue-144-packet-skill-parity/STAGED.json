@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "change_id": "issue-144-packet-skill-parity",
+  "members": [
+    {
+      "live": ".agents/skills/interview/SKILL.md",
+      "staged": "staging/issue-144-packet-skill-parity/.agents/skills/interview/SKILL.md"
+    }
+  ]
+}

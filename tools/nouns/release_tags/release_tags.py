@@ -242,7 +242,9 @@ def last_release_errors(root: Path) -> list[str]:
     for path in tools.rglob("*.py"):
         if path.name in skip or "__pycache__" in path.parts:
             continue
-        if path.name.startswith("assert-") or "assert_" in path.parts:
+        if path.name.startswith("assert-") or any(
+            part.startswith("assert_") for part in path.parts
+        ):
             continue
         text = path.read_text(encoding="utf-8", errors="replace")
         if not _MERGE_BASE_CALL.search(text):

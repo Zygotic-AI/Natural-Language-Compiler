@@ -2207,6 +2207,9 @@
     "migrations/0.8.0_to_0.9.0/migration.yaml": [
       "gate_set_manifest"
     ],
+    "migrations/0.9.0_to_0.10.0/migration.yaml": [
+      "gate_set_manifest"
+    ],
     "migrations/README.md": [
       "gate_set_manifest"
     ],
@@ -4151,6 +4154,12 @@
     "tools/nouns/assert_adopter_verify_fast_green_passes/schemas/verbs.schema.json": [
       "gate_set_manifest"
     ],
+    "tools/nouns/assert_adr_decision_point_overlap_fails/__init__.py": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/assert_adr_decision_point_overlap_fails/assert_adr_decision_point_overlap_fails.py": [
+      "gate_set_manifest"
+    ],
     "tools/nouns/assert_adr_detached_sig_fails/README.md": [
       "gate_set_manifest"
     ],
@@ -4820,6 +4829,12 @@
     "tools/nouns/assert_changed_missing_fails/schemas/verbs.schema.json": [
       "gate_set_manifest"
     ],
+    "tools/nouns/assert_charter_r_id_adr_fails/__init__.py": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/assert_charter_r_id_adr_fails/assert_charter_r_id_adr_fails.py": [
+      "gate_set_manifest"
+    ],
     "tools/nouns/assert_content_only_change_does_not_trip_gate_set_signature_passes/README.md": [
       "gate_set_manifest"
     ],
@@ -5267,6 +5282,12 @@
     "tools/nouns/assert_hub_rule_coverage_passes/schemas/verbs.schema.json": [
       "gate_set_manifest"
     ],
+    "tools/nouns/assert_hub_scope_unresolved_merge_base_fails/__init__.py": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/assert_hub_scope_unresolved_merge_base_fails/assert_hub_scope_unresolved_merge_base_fails.py": [
+      "gate_set_manifest"
+    ],
     "tools/nouns/assert_human_surface_passes/README.md": [
       "gate_set_manifest"
     ],
@@ -5529,6 +5550,12 @@
       "gate_set_manifest"
     ],
     "tools/nouns/assert_landmine_file_change_triggers_landmine_passes/fields.txt": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/assert_last_release_hardcoded_base_fails/__init__.py": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/assert_last_release_hardcoded_base_fails/assert_last_release_hardcoded_base_fails.py": [
       "gate_set_manifest"
     ],
     "tools/nouns/assert_live_self_ref_direct_edit_fails/README.md": [
@@ -6039,6 +6066,12 @@
       "gate_set_manifest"
     ],
     "tools/nouns/assert_r4_mention_fails/schemas/verbs.schema.json": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/assert_rca_depth_second_owner_fails/__init__.py": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/assert_rca_depth_second_owner_fails/assert_rca_depth_second_owner_fails.py": [
       "gate_set_manifest"
     ],
     "tools/nouns/assert_rca_packet_blame_fails/README.md": [
@@ -6891,6 +6924,12 @@
       "gate_set_manifest"
     ],
     "tools/nouns/assert_work_queue_json_not_ssot_fails/assert_work_queue_json_not_ssot_fails.py": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/assert_workflow_implements_fails/__init__.py": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/assert_workflow_implements_fails/assert_workflow_implements_fails.py": [
       "gate_set_manifest"
     ],
     "tools/nouns/audit_binding_matrix/README.md": [

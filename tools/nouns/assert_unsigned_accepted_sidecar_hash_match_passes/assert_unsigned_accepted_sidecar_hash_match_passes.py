@@ -18,7 +18,7 @@ _KEY_REL = "integrity/owner-keys/richard-pickett.asc"
 _TRUST_REL = "integrity/owner-keys/TRUSTED_FINGERPRINTS"
 _MATCHING_DOC = (
     ROOT
-    / "tools/fixtures/owner-ratification-sidecar/0001-bytes-matching-sidecar.md"
+    / "tools/fixtures/owner-ratification-sidecar/0001-bytes-matching-sidecar.bin"
 )
 
 

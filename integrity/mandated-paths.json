@@ -3548,7 +3548,7 @@
     "tools/fixtures/owner-ratification-gate-set/out-cases.json": [
       "gate_set_manifest"
     ],
-    "tools/fixtures/owner-ratification-sidecar/0001-bytes-matching-sidecar.md": [
+    "tools/fixtures/owner-ratification-sidecar/0001-bytes-matching-sidecar.bin": [
       "gate_set_manifest"
     ],
     "tools/fixtures/owner-ratification-sidecar/9996-bold-status-accepted.md": [

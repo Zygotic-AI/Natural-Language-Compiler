@@ -178,10 +178,11 @@ def list_open_milestone_issues(
 
 def unsigned_accepted_adrs(root: Path) -> list[str]:
     """Accepted numbered ADRs with no verifying sidecar (ADR 0052 / 0061 items 2 and 10)."""
+    # nlc:decision-point=owner-openpgp-sidecar-format
     sys.path.insert(0, str(root / "tools"))
     from nouns.document_header.document_header import header_fields
 
-    from nouns.owner_sidecar.owner_sidecar import sidecar_path_for_document
+    from nouns.owner_sidecar.owner_sidecar import sidecar_path_for_document, verify_sidecar_p1
 
     errors: list[str] = []
     adrs = root / "adrs"
@@ -192,9 +193,10 @@ def unsigned_accepted_adrs(root: Path) -> list[str]:
         rel = path.relative_to(root).as_posix()
         sidecar = root / sidecar_path_for_document(rel)
         legacy = Path(str(path) + ".approval.asc")
-        if sidecar.is_file() or legacy.is_file():
+        if not sidecar.is_file() and not legacy.is_file():
+            errors.append(rel)
             continue
-        errors.append(rel)
+        errors.extend(verify_sidecar_p1(root, rel))
     if errors:
         return [
             "0061.2/10 unsigned Accepted ADR: " + ", ".join(errors)

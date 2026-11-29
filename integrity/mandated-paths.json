@@ -2885,6 +2885,12 @@
     "tools/assert-unmapped-file-runs-full-suite-passes.py": [
       "gate_set_manifest"
     ],
+    "tools/assert-unsigned-accepted-sidecar-hash-match-passes.py": [
+      "gate_set_manifest"
+    ],
+    "tools/assert-unsigned-accepted-sidecar-hash-mismatch-fails.py": [
+      "gate_set_manifest"
+    ],
     "tools/assert-unsigned-codified-does-not-bind-fails.py": [
       "gate_set_manifest"
     ],
@@ -3540,6 +3546,9 @@
       "gate_set_manifest"
     ],
     "tools/fixtures/owner-ratification-gate-set/out-cases.json": [
+      "gate_set_manifest"
+    ],
+    "tools/fixtures/owner-ratification-sidecar/0001-bytes-matching-sidecar.md": [
       "gate_set_manifest"
     ],
     "tools/fixtures/owner-ratification-sidecar/9996-bold-status-accepted.md": [
@@ -6663,6 +6672,18 @@
       "gate_set_manifest"
     ],
     "tools/nouns/assert_unmapped_file_runs_full_suite_passes/fields.txt": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/assert_unsigned_accepted_sidecar_hash_match_passes/__init__.py": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/assert_unsigned_accepted_sidecar_hash_match_passes/assert_unsigned_accepted_sidecar_hash_match_passes.py": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/assert_unsigned_accepted_sidecar_hash_mismatch_fails/__init__.py": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/assert_unsigned_accepted_sidecar_hash_mismatch_fails/assert_unsigned_accepted_sidecar_hash_mismatch_fails.py": [
       "gate_set_manifest"
     ],
     "tools/nouns/assert_unsigned_codified_does_not_bind_fails/__init__.py": [

@@ -1521,6 +1521,16 @@
       ]
     },
     {
+      "label": "assert-unsigned-accepted-sidecar-hash-mismatch-fails",
+      "script": "tools/assert-unsigned-accepted-sidecar-hash-mismatch-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-unsigned-accepted-sidecar-hash-mismatch-fails.py",
+        "tools/nouns/assert_unsigned_accepted_sidecar_hash_mismatch_fails/__init__.py",
+        "tools/nouns/assert_unsigned_accepted_sidecar_hash_mismatch_fails/assert_unsigned_accepted_sidecar_hash_mismatch_fails.py"
+      ]
+    },
+    {
       "label": "assert-unsigned-codified-does-not-bind-fails",
       "script": "tools/assert-unsigned-codified-does-not-bind-fails.py",
       "kind": "landmine",
@@ -6368,6 +6378,16 @@
         "tools/nouns/assert_todo_use_cases_ssot_fails/assert_todo_use_cases_ssot_fails.py",
         "tools/nouns/assert_todo_use_cases_ssot_fails/fields.txt",
         "tools/nouns/assert_todo_use_cases_ssot_fails/schemas/verbs.schema.json"
+      ]
+    },
+    {
+      "label": "tools/assert-unsigned-accepted-sidecar-hash-mismatch-fails.py",
+      "script": "tools/assert-unsigned-accepted-sidecar-hash-mismatch-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-unsigned-accepted-sidecar-hash-mismatch-fails.py",
+        "tools/nouns/assert_unsigned_accepted_sidecar_hash_mismatch_fails/__init__.py",
+        "tools/nouns/assert_unsigned_accepted_sidecar_hash_mismatch_fails/assert_unsigned_accepted_sidecar_hash_mismatch_fails.py"
       ]
     },
     {

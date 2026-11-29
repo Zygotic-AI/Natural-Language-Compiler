@@ -1,6 +1,8 @@
 # [ADR](../docs/TERMS.md#adr) 0020 — Human commands vs agent-invoked tools
 
 - Status: Accepted
+- Revision: 2
+- Decision-point: human-shell-vs-agent-tools
 - Date: 2026-09-20
 - Deciders: Human manager
 - Class: F (product UX)

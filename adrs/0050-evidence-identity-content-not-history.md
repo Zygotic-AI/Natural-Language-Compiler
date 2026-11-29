@@ -1,8 +1,9 @@
 # ADR 0050 — Evidence identity: content, not history
 
 - Status: Accepted
+- Decision-point: evidence-identity-content
 - Date: 2026-10-10
-- Revision: 2
+- Revision: 3
 - Amended-by: [ADR 0061](0061-release-in-seven-steps.md) (revision 2)
 - Deciders: Human manager
 - Ratified-by: Human manager (evidence identity content-not-history ADR, 2026-10-10)

@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+# nlc:decision-point=check-tests-exactly-its-claim
+# nlc:decision-point=mandate-inheritance
+
 BOUNDARY = "bba-emit"
 
 import sys

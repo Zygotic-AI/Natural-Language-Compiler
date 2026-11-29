@@ -6,16 +6,16 @@ Standing instructions for any coding harness working in this repository.
 
 This repo is the **[Natural Language Compiler](docs/TERMS.md#nlc) (NLC)** hub. [BBP](docs/TERMS.md#bbp) / [BBA](docs/TERMS.md#bba) are emit practice and architecture under that roof. Read [`CHARTER.md`](CHARTER.md) before changing theory, agent materials, or tools. Confirmable rules live in the [charter](docs/TERMS.md#charter); wishes are not rules.
 
-Id prefixes: **P** = principle (hub honesty), **R** = [requirement](docs/TERMS.md#requirement) (charter shape), **C** = confirmation (this change). `P-0xx` (hyphen) is an operating policy in the companion bindings repo, not P1–P7.
+Id prefixes: **P** = principle (hub honesty), **R** = [requirement](docs/TERMS.md#requirement) (charter shape), **C** = confirmation (this change). `P-0xx` (hyphen) is an operating policy indexed in [`docs/OPERATING_BINDINGS.md`](docs/OPERATING_BINDINGS.md), not P1–P7.
 
-Practice [integrity](docs/TERMS.md#integrity) (charter §5.8, [`integrity/PRINCIPLES.md`](integrity/PRINCIPLES.md)):
+Practice [integrity](docs/TERMS.md#integrity) (charter §5.8; branding [ADR 0001](adrs/0001-zero-variance-integrity.md), [zero variance](docs/TERMS.md#zero-variance) [ADR 0067](adrs/0067-zero-variance-actions.md)):
 
 - [Zero variance](docs/TERMS.md#zero-variance): prescribed actions only; hard gates; complete/incomplete.
 - Every [requirement](docs/TERMS.md#requirement) has a binary [audit](docs/TERMS.md#audit); unbound and in-force-unbindable entries fail and are listed (`tools/audit-binding-matrix.py`).
 - Every public [boundary](docs/TERMS.md#boundary) declares input, output, and failure mode.
 - Stand-alone [BBP](docs/TERMS.md#bbp) branding; copy and re/unbrand useful shapes; do not import foreign brand [integrity](docs/TERMS.md#integrity) packages.
 
-**[SSOT exit evidence](docs/TERMS.md#ssot-exit-evidence) required (P-020, S8).** Every [produce package](docs/TERMS.md#produce-package) must include task/board [SSOT exit evidence](docs/TERMS.md#ssot-exit-evidence): `ssot_leaf_ids` (one or more opaque leaf ids) and `ssot_exit_status` (non-empty exit state string). Fitness refuses [MET](docs/TERMS.md#met) without this evidence; adversarial [audit](docs/TERMS.md#audit) refuses PASS. Missing [SSOT exit evidence](docs/TERMS.md#ssot-exit-evidence) triggers `handoff_refused` with `SSOT_EXIT_EVIDENCE` in the [defect](docs/TERMS.md#defect) log. Do not normalize leaving [SSOT exit evidence](docs/TERMS.md#ssot-exit-evidence) for later.
+**[SSOT exit evidence](docs/TERMS.md#ssot-exit-evidence) required (P-020, S8).** Every [produce package](docs/TERMS.md#produce-package) must include `ssot_leaf_ids` and `ssot_exit_status` as [ADR 0005](adrs/0005-ssot-exit-evidence.md) binds. Fitness refuses [MET](docs/TERMS.md#met) without this evidence; adversarial [audit](docs/TERMS.md#audit) refuses PASS. Missing [SSOT exit evidence](docs/TERMS.md#ssot-exit-evidence) triggers `handoff_refused` with `SSOT_EXIT_EVIDENCE` in the [defect](docs/TERMS.md#defect) log. Do not normalize leaving [SSOT exit evidence](docs/TERMS.md#ssot-exit-evidence) for later.
 
 **Operating bindings.** P-series operating policies (P-016 handoff default-closed, P-020 SSOT exit evidence, P-030 raise-readiness refuse, etc.) are indexed in [`docs/OPERATING_BINDINGS.md`](docs/OPERATING_BINDINGS.md) with hub-local refuse criteria (no external companion repo required to read them).
 
@@ -27,7 +27,7 @@ Practice [integrity](docs/TERMS.md#integrity) (charter §5.8, [`integrity/PRINCI
 - `tools/` — enforcement and scaffolding
 - `examples/` — [adopter](docs/TERMS.md#adopter) samples
 - `adrs/` — recorded decisions
-- `integrity/` — principles, [binding matrix](docs/TERMS.md#binding-matrix), binary audits
+- `integrity/` — [binding matrix](docs/TERMS.md#binding-matrix), binary audits
 - `content-types/` — type recipes for adding content (see [`content-types/HOW-TO-ADD.md`](content-types/HOW-TO-ADD.md))
 
 ## Contribution standards
@@ -46,7 +46,7 @@ Do not invent empty “governance / compliance / risk” trees. Put real artifac
 
 Skills and portable instructions live under [`.agents/`](.agents/). End-to-end compile work: [`planit`](.agents/skills/planit/SKILL.md) ([`docs/nlc/compiler/PLANIT-ORCHESTRATION.md`](docs/nlc/compiler/PLANIT-ORCHESTRATION.md)). Planit Phase 7 handoffs: [`.agents/instructions/planit-phase7-handoff-adr-0038.md`](.agents/instructions/planit-phase7-handoff-adr-0038.md) (ADR 0038). Hub continuity audit: [`full-nlc-audit`](.agents/skills/full-nlc-audit/SKILL.md) (`python3 tools/full-nlc-audit.py`). Cursor-only rules stay under `.cursor/`. See project [rule](docs/TERMS.md#rule) `agents-portable-ssot`.
 
-**Version class:** Before material [hub](docs/TERMS.md#hub) or [adopter](docs/TERMS.md#adopter) changes, ask patch / minor / major when unclear — see [`.agents/instructions/change-version-class.md`](.agents/instructions/change-version-class.md). [Hub](docs/TERMS.md#hub) [ship](docs/TERMS.md#ship): invoke **[`/release`](.agents/skills/release/SKILL.md)** — agent closeout (commit, SSOT, stale branches), prove, inference, then **`./release`** ([`docs/adoption/RELEASE.md`](docs/adoption/RELEASE.md)); no ad-hoc [tag](docs/TERMS.md#tag) commands.
+**Version class:** Before material [hub](docs/TERMS.md#hub) or [adopter](docs/TERMS.md#adopter) changes, ask patch / minor / major when unclear — see [`.agents/instructions/change-version-class.md`](.agents/instructions/change-version-class.md). **Hub ship:** [`.agents/skills/release/SKILL.md`](.agents/skills/release/SKILL.md).
 
 **Product UC TODO:** Do not mark [`TODO`](TODO) “Build a compiled system” rows `@done` for full USE-CASE closure while [`docs/USE-CASES.md`](docs/USE-CASES.md) still lists Parked/Needed — see [`.agents/instructions/todo-product-uc-completion.md`](.agents/instructions/todo-product-uc-completion.md). CI: `tools/fitness-todo-use-cases-ssot.py`.
 

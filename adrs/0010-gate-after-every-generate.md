@@ -1,6 +1,8 @@
 # [ADR](../docs/TERMS.md#adr) 0010 — [Gate](../docs/TERMS.md#gate) immediately after every generate
 
 - Status: Accepted
+- Revision: 2
+- Decision-point: gate-after-every-generate
 - Date: 2026-09-16
 - Deciders: Human manager
 - Class: F (process)

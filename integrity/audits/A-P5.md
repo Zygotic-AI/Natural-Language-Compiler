@@ -9,7 +9,7 @@ Every [requirement](../../docs/TERMS.md#requirement) has a binary met/not-met [a
 
 ## Binary criteria
 
-See integrity/PRINCIPLES.md for authoritative criteria for `A-P5`. [Met](../../docs/TERMS.md#met) iff those criteria hold; not [met](../../docs/TERMS.md#met) otherwise.
+See [ADR 0070](../../adrs/0070-binary-requirement-audits.md) (R27) for authoritative criteria for `A-P5`. [Met](../../docs/TERMS.md#met) iff those criteria hold; not [met](../../docs/TERMS.md#met) otherwise.
 
 ## Evidence
 

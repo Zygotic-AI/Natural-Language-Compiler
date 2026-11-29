@@ -840,6 +840,18 @@ def run_ci_fitness_suite(*, include_releasable_verify: bool = False) -> int:
         [sys.executable, str(TOOLS / "fitness-adr-history.py")],
     )
     run(
+        "fitness-adr-decision-point-register",
+        [sys.executable, str(TOOLS / "fitness-adr-decision-point-register.py")],
+    )
+    run(
+        "fitness-last-release",
+        [sys.executable, str(TOOLS / "fitness-last-release.py")],
+    )
+    run(
+        "fitness-charter-r-id-adr",
+        [sys.executable, str(TOOLS / "fitness-charter-r-id-adr.py")],
+    )
+    run(
         "assert-gate-set-manifest-tamper",
         [sys.executable, str(TOOLS / "assert-gate-set-manifest-tamper-fails.py")],
     )
@@ -915,6 +927,10 @@ def run_ci_fitness_suite(*, include_releasable_verify: bool = False) -> int:
         [sys.executable, str(TOOLS / "fitness-executable-shape.py")],
     )
     run(
+        "fitness-release-readiness",
+        [sys.executable, str(TOOLS / "fitness-release-readiness.py")],
+    )
+    run(
         "assert-planit-other-skill",
         [sys.executable, str(TOOLS / "assert-planit-other-skill-fails.py")],
     )
@@ -962,6 +978,14 @@ def run_ci_fitness_suite(*, include_releasable_verify: bool = False) -> int:
     run(
         "assert-mandate-skill-without-registry",
         [sys.executable, str(TOOLS / "assert-mandate-skill-without-registry-fails.py")],
+    )
+    run(
+        "assert-evidence-source-tree-only",
+        [sys.executable, str(TOOLS / "assert-evidence-source-tree-only-passes.py")],
+    )
+    run(
+        "assert-unsigned-accepted-sidecar-hash-match",
+        [sys.executable, str(TOOLS / "assert-unsigned-accepted-sidecar-hash-match-passes.py")],
     )
     run(
         "assert-adr-approval-mismatch",

@@ -1,6 +1,8 @@
 # [ADR](../docs/TERMS.md#adr) 0006 — How loud a published-contract change is
 
 - Status: Accepted
+- Revision: 2
+- Decision-point: contract-change-notice-loudness
 - Date: 2026-09-15
 - Deciders: Human manager, Standards Steward
 - Class: F (process + charter completeness)

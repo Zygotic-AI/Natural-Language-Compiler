@@ -1,6 +1,9 @@
 # [ADR](../docs/TERMS.md#adr) 0001 — [Zero-variance](../docs/TERMS.md#zero-variance) [integrity](../docs/TERMS.md#integrity) for [Boundary-Based Programming](../docs/TERMS.md#bbp)
 
 - Status: Accepted
+- Revision: 2
+- Ratifies: R34
+- Decision-point: stand-alone-bbp-branding
 - Date: 2026-09-04
 - Deciders: owner
 
@@ -10,19 +13,9 @@ ADRs alone do not keep a practice honest. The [BBP](../docs/TERMS.md#bbp) [hub](
 
 ## Decision
 
-1. **Stand-alone branding.** [BBP](../docs/TERMS.md#bbp) owns its names, packages, and paths. External systems may be studied. If a shape is useful, copy and re/unbrand it into this repo. Do not import foreign brand packages or leave foreign brand names in [BBP](../docs/TERMS.md#bbp) artifacts.
+**Stand-alone branding.** [BBP](../docs/TERMS.md#bbp) owns its names, packages, and paths. External systems may be studied. If a shape is useful, copy and re/unbrand it into this repo. Do not import foreign brand packages or leave foreign brand names in [BBP](../docs/TERMS.md#bbp) artifacts.
 
-2. **[Zero variance](../docs/TERMS.md#zero-variance).** Every [action](../docs/TERMS.md#action) by human or agent that changes this practice or an adopting system under [BBP](../docs/TERMS.md#bbp) is dictated and prescribed. Informal “judgment calls” that skip a prescribed [gate](../docs/TERMS.md#gate) are failures.
-
-3. **Hard gates.** Every step and every [action](../docs/TERMS.md#action) has a hard [gate](../docs/TERMS.md#gate) that can be audited as **complete** or **incomplete** (no partial credit).
-
-4. **Hard boundaries.** Every [boundary](../docs/TERMS.md#boundary) declares hard input and output contracts, including whether it throws, returns an error result, or exits the process (when the boundary is code).
-
-5. **Binary [requirement](../docs/TERMS.md#requirement) audits.** Every [requirement](../docs/TERMS.md#requirement) in this repo has an [audit](../docs/TERMS.md#audit) that can binarily determine **[met](../docs/TERMS.md#met)** or **not [met](../docs/TERMS.md#met)**. A [requirement](../docs/TERMS.md#requirement) without such an [audit](../docs/TERMS.md#audit) is not a [requirement](../docs/TERMS.md#requirement) yet — it is unbound.
-
-6. **[Binding matrix](../docs/TERMS.md#binding-matrix).** All requirements appear in the [binding matrix](../docs/TERMS.md#binding-matrix) with an [audit](../docs/TERMS.md#audit) id and a binder (check, confirmer step, or gate). An [audit](../docs/TERMS.md#audit) of the matrix **fails** if any entry is unbound. An [audit](../docs/TERMS.md#audit) of the matrix **lists** every unbound entry.
-
-7. **Promote-only-when-bindable.** A [requirement](../docs/TERMS.md#requirement) may be promoted into the [charter](../docs/TERMS.md#charter) (or other in-force surface) only when a binder exists that can fail. The promote [audit](../docs/TERMS.md#audit) **fails** and **lists** any in-force [requirement](../docs/TERMS.md#requirement) that is not bindable.
+Zero variance, hard gates, hard boundaries, binary audits, unbound-matrix failure, and promote-only-when-bindable live in [ADR 0067](0067-zero-variance-actions.md)–[ADR 0072](0072-promote-only-when-bindable.md).
 
 ## Consequences
 

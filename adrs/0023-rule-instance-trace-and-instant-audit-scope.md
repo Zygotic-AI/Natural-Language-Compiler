@@ -1,6 +1,8 @@
 # [ADR](../docs/TERMS.md#adr) 0023 — [Rule](../docs/TERMS.md#rule) instance trace (emit shape) and instant [audit](../docs/TERMS.md#audit) scope
 
 - Status: Accepted
+- Revision: 2
+- Decision-point: rule-instance-trace
 - Date: 2026-09-20
 - Deciders: Human manager
 - Class: F (process / enforcement trace)

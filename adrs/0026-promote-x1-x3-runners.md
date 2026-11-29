@@ -1,6 +1,8 @@
 # ADR 0026 — promote X1–X3 expansion runners to law
 
 - Status: Accepted
+- Revision: 2
+- Decision-point: pipeline-x-runners
 - Date: 2026-09-22
 - Deciders: Human manager
 - Class: F (process)

@@ -1,8 +1,9 @@
 # [ADR](../docs/TERMS.md#adr) 0025 — Belief: no blame, climb upstream, buck stops here
 
 - Status: Accepted
+- Decision-point: rca-depth
 - Date: 2026-09-22
-- Revision: 2
+- Revision: 3
 - Amended-by: [ADR 0061](0061-release-in-seven-steps.md) (revision 2)
 - Deciders: Human manager
 - Class: F (process)
@@ -16,10 +17,10 @@ No new **R** id (R27). Rules live in [`rules/nlc-0025.json`](../rules/nlc-0025.j
 
 ## Decision
 
-1. A [defect](../docs/TERMS.md#defect) names a process that was not suitable. It does not name an agent or a human as the cause.
-2. [RCA](../docs/TERMS.md#rca) climbs: the process that allowed the defect, then the process that produced that process, to the top of the causal chain within our control; it does not stop at this repository. The RCA names the level that failed: principle, policy, standard, rule or codified constraint.
-3. The fix is judged against the area's written target (pinned by path and sha256), lands at or above the failed level, and retires what it replaces: it adds no more rules, checks or state holders than it retires, unless the owner signs an exception. A closed RCA that does not, or that never touches (adds, changes or removes) a belief, principle, [ADR](../docs/TERMS.md#adr), [rule](../docs/TERMS.md#rule), or [gate](../docs/TERMS.md#gate), is incomplete.
-4. Patching emit without changing the process that produced it is a new [defect](../docs/TERMS.md#defect).
+1. No-blame — [ADR 0073](0073-rca-no-blame.md).
+2. **[RCA](../docs/TERMS.md#rca) depth (this file).** Climb as far upstream as you can. Stop at the NLC repo boundary. When the fix looks like it belongs further upstream, make the offer: **(a)** wait for the change to come downstream, **(b)** write that up and go ahead and make the local change, **(c)** something else. The RCA names the level that failed: principle, policy, standard, rule or codified constraint. `validate-rca-packet` fails a packet that does not record the boundary stop, or that claims work beyond this repo without `upstream_offer` a, b, or c.
+3. Fix at the failed level — [ADR 0074](0074-rca-fix-at-failed-level.md).
+4. Patching emit — [ADR 0075](0075-rca-patch-emit-is-defect.md).
 
 ## Consequences
 

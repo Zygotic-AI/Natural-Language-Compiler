@@ -2,7 +2,7 @@
 
 SSOT for the [Boundary](../docs/TERMS.md#boundary) and [Handoff](../docs/TERMS.md#handoff) nouns in [Boundary-Based Programming](../docs/TERMS.md#bbp). Boundaries own adjectives for a stage; handoffs are [refuse-wired](../docs/TERMS.md#default-closed) gates between Boundaries.
 
-Rationale: [charter](../docs/TERMS.md#charter) §16 vocabulary, §5.8 practice [integrity](../docs/TERMS.md#integrity). Related: [`GATE.md`](GATE.md), [`PRINCIPLES.md`](PRINCIPLES.md) P3 (hard gates).
+Rationale: [charter](../docs/TERMS.md#charter) §16 vocabulary, §5.8 practice [integrity](../docs/TERMS.md#integrity). Related: [`GATE.md`](GATE.md), [ADR 0068](../adrs/0068-hard-gates-complete-incomplete.md) P3 (hard gates).
 
 ---
 
@@ -274,7 +274,7 @@ For changes that add or modify boundaries or handoffs:
 - [`GATE.md`](GATE.md): [Gate](../docs/TERMS.md#gate) [noun](../docs/TERMS.md#noun), G1--G4, incomplete-packet hunt
 - [`BOUNDED_CONTEXT.md`](BOUNDED_CONTEXT.md): Bounded Context [noun](../docs/TERMS.md#noun) -- living system-as-is knowledge inside a [Boundary](../docs/TERMS.md#boundary)
 - [`ACTIONS.md`](ACTIONS.md): [Action](../docs/TERMS.md#action) [noun](../docs/TERMS.md#noun); gated [action](../docs/TERMS.md#action) catalog; nesting [rule](../docs/TERMS.md#rule)
-- [`PRINCIPLES.md`](PRINCIPLES.md) P3: Hard gates (complete/incomplete only)
+- [ADR 0068](../adrs/0068-hard-gates-complete-incomplete.md) P3: Hard gates (complete/incomplete only)
 - [`../agents/quality-architect/AGENT.md`](../agents/quality-architect/AGENT.md): Fitness preflight and scoring
 - [`../agents/adversarial-auditor/AGENT.md`](../agents/adversarial-auditor/AGENT.md): Adversarial review role
 - [`../agents/ship-role/AGENT.md`](../agents/ship-role/AGENT.md): [Ship](../docs/TERMS.md#ship) authority and mandate

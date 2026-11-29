@@ -1,8 +1,9 @@
 # ADR 0040 — Process preflight and remediation (exit early)
 
 - Status: Accepted
+- Decision-point: process-preflight-remediation
 - Date: 2026-09-23
-- Revision: 2
+- Revision: 3
 - Amended-by: [ADR 0061](0061-release-in-seven-steps.md) (revision 2)
 - Deciders: Human manager
 - Class: F (process)

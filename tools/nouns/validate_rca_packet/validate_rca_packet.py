@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """ADR 0025: validate RCA packet JSON (schema + no-blame climb rules + fix-net rules)."""
 
+# nlc:decision-point=rca-depth
+
 from __future__ import annotations
 
 BOUNDARY = "bba-emit"
@@ -24,6 +26,7 @@ BLAME_ONLY = [
 
 # ADR 0025 decisions 2-3 (as amended by ADR 0061): highest level first.
 LEVELS = ("Principle", "Policy", "Standard", "Rule", "Codified constraint")
+OFFERS = ("a", "b", "c")
 _SHA256 = re.compile(r"^[0-9a-f]{64}$")
 
 
@@ -71,6 +74,16 @@ def _policy_check(data: dict) -> list[str]:
     climb = data.get("climb_steps") or []
     if len(climb) < 1:
         bad.append("at least one climb step required")
+    if data.get("nlc_boundary_stop") is not True:
+        bad.append("nlc_boundary_stop must be true: climb stops at the NLC repo boundary")
+    beyond = data.get("beyond_nlc_repo")
+    if beyond is True:
+        offer = str(data.get("upstream_offer") or "").strip().lower()
+        if offer not in OFFERS:
+            bad.append(
+                "beyond_nlc_repo requires upstream_offer a, b, or c "
+                "(a wait downstream, b local change, c something else)"
+            )
     return bad
 
 

@@ -1,6 +1,8 @@
 # ADR 0038 — No memory in process (humans and agents)
 
 - Status: Accepted
+- Revision: 2
+- Decision-point: no-memory-in-process
 - Date: 2026-09-23
 - Deciders: Human manager
 - Class: F (process)

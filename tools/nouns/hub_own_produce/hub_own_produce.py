@@ -13,16 +13,14 @@ from typing import Any
 
 from nouns.gate_set_manifest.gate_set_manifest import gate_paths_manifest_errors
 from nouns.gate_set.gate_set import is_gate_set_path
+from nouns.release_probe.release_probe import ProbeFailure
+from nouns.release_tags.release_tags import last_release_merge_base, last_release_tag
 
+# nlc:decision-point=last-release-comparison-base
 PROFILE_REL = "integrity/hub-gate-diff-profile.json"
-# Immutable first production-trunk ship. Closed release/v* branches may be
-# pruned; the v0.3.0 tag stays. Branch names remain as leftover-clone fallbacks.
-DEFAULT_BASE_REFS = (
-    "v0.3.0",
-    "refs/tags/v0.3.0",
-    "origin/release/v0.3.0",
-    "release/v0.3.0",
-)
+# Comparison base is last-release on main (ADR 0066 / 0044). Kept as a name so
+# callers that imported DEFAULT_BASE_REFS still resolve through last_release.
+DEFAULT_BASE_REFS = ("last-release-on-main",)
 FORBID_CLAUSE_NEEDLES = (
     "weakening a check",
     "broadening an exemption",
@@ -158,40 +156,25 @@ def _ancestor_with_tree(root: Path, tree: str) -> str | None:
 
 
 def resolve_merge_base(root: Path) -> str | None:
-    """Return merge-base(HEAD, first resolvable DEFAULT_BASE_REFS name) or None.
-
-    After a history rewrite the v0.3.0 tag can still exist but not be an
-    ancestor of HEAD. Fall back to the ancestor whose tree matches that ref
-    (commit ids change; trees do not).
-    """
-    for ref in DEFAULT_BASE_REFS:
-        proc = subprocess.run(
-            ["git", "merge-base", "HEAD", ref],
-            cwd=str(root),
-            capture_output=True,
-            text=True,
-            check=False,
-        )
-        if proc.returncode == 0:
-            sha = (proc.stdout or "").strip()
-            if sha:
-                return sha
-    for ref in DEFAULT_BASE_REFS:
-        tree = _rev_parse(root, f"{ref}^{{tree}}")
+    """Return merge-base(HEAD, last-release tag on main) or None."""
+    try:
+        return last_release_merge_base(root)
+    except ProbeFailure:
+        try:
+            tag = last_release_tag(root)
+        except ProbeFailure:
+            return None
+        tree = _rev_parse(root, f"{tag}^{{tree}}")
         if not tree:
-            continue
-        found = _ancestor_with_tree(root, tree)
-        if found:
-            return found
-    return None
+            return None
+        return _ancestor_with_tree(root, tree)
 
 
 def unresolved_merge_base_errors(root: Path) -> list[str]:
-    """NOT_MET when no DEFAULT_BASE_REFS name can merge-base with HEAD."""
+    """NOT_MET when last-release on main cannot merge-base with HEAD."""
     if resolve_merge_base(root) is not None:
         return []
-    tried = ", ".join(DEFAULT_BASE_REFS)
-    return [f"unresolved merge-base {tried}"]
+    return ["unresolved merge-base last-release-on-main"]
 
 
 def derived_changed_paths(root: Path) -> list[str]:

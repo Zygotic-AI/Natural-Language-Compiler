@@ -9,7 +9,7 @@ Every step/action has a hard [gate](../../docs/TERMS.md#gate) with complete/inco
 
 ## Binary criteria
 
-See integrity/PRINCIPLES.md for authoritative criteria for `A-P3`. [Met](../../docs/TERMS.md#met) iff those criteria hold; not [met](../../docs/TERMS.md#met) otherwise.
+See [ADR 0068](../../adrs/0068-hard-gates-complete-incomplete.md) (R30) for authoritative criteria for `A-P3`. [Met](../../docs/TERMS.md#met) iff those criteria hold; not [met](../../docs/TERMS.md#met) otherwise.
 
 ## Evidence
 

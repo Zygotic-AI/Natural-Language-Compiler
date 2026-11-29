@@ -1,3 +1,3 @@
 # CONFIRM
 
-Breaking change: dropped `currency` on `apply_payment` input. Justified by ADR 0099.
+Breaking change: dropped `currency` on `apply_payment` input. Justified by ADR 00XX.

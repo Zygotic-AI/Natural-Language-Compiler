@@ -20,9 +20,9 @@ def main() -> int:
         violations.append("ci_fitness.py must call session_preflight (P2 hub gates)")
     if "audit-binding-matrix" not in ci:
         violations.append("ci_fitness.py must run audit-binding-matrix")
-    principles = (ROOT / "integrity" / "PRINCIPLES.md").read_text(encoding="utf-8")
-    if "0002-p2-scope" not in principles:
-        violations.append("PRINCIPLES.md must cite ADR 0002 P2 scope")
+    zv = ROOT / "adrs" / "0067-zero-variance-actions.md"
+    if not zv.is_file():
+        violations.append("missing ADR 0067 zero-variance (P2 / R35)")
     charter = (ROOT / "CHARTER.md").read_text(encoding="utf-8", errors="replace")
     if "0002-p2-scope" not in charter and "ADR 0002" not in charter:
         violations.append("CHARTER.md must reference ADR 0002 P2 scope")

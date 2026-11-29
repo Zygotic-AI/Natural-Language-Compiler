@@ -57,12 +57,60 @@ See [ADR 0029](0029-adr-lineage-active-set-and-bind-snapshot.md).
 | 0044 | L-0044 | session | 2026-09-25 |
 | 0048 | L-0048 | session | 2026-11-07 |
 | 0050 | L-0050 | RCA 2026-10-10 SHA-pinned evidence / content identity | 2026-10-10 |
+| 0051 | L-0051 | hub-own produce principles | 2026-10-11 |
+| 0052 | L-0052 | owner OpenPGP ratification amends 0051 | 2026-10-11 |
 | 0054 | L-0054 | RCA 2026-10-20 published-skill author contract | 2026-10-24 |
 | 0055 | L-0055 | RCA 2026-10-25 staged activation of gate machinery | 2026-10-25 |
 | 0057 | L-0057 | session | 2026-11-07 |
 | 0058 | L-0058 | session | 2026-11-07 |
 | 0059 | L-0059 | session | 2026-11-07 |
 | 0060 | L-0060 | session | 2026-11-10 |
-| 0061 | L-0061 | issue #126 release in seven steps | 2026-11-21 |
+| 0061 | L-0061 | issue #126 release readiness checklist | 2026-11-21 |
+| 0062 | L-0062 | constraint stack | 2026-11-27 |
+| 0063 | L-0063 | ADR decision-point register | 2026-11-27 |
+| 0064 | L-0064 | lifecycle state in document header | 2026-11-27 |
+| 0065 | L-0065 | type-dependency and upward walk | 2026-11-27 |
+| 0066 | L-0066 | last-release comparison base | 2026-11-28 |
+| 0067 | L-0067 | zero variance (R35) | 2026-11-28 |
+| 0068 | L-0068 | hard gates (R30) | 2026-11-28 |
+| 0069 | L-0069 | hard boundary I/O (R31) | 2026-11-28 |
+| 0070 | L-0070 | binary requirement audits (R27) | 2026-11-28 |
+| 0071 | L-0071 | binding matrix unbound fails (R28) | 2026-11-28 |
+| 0072 | L-0072 | promote only when bindable (R29) | 2026-11-28 |
+| 0073 | L-0073 | RCA names a process not a person | 2026-11-28 |
+| 0074 | L-0074 | RCA fix at the failed level | 2026-11-28 |
+| 0075 | L-0075 | patching emit without process change is a defect | 2026-11-28 |
+| 0076 | L-0076 | charter R2 | 2026-11-28 |
+| 0077 | L-0077 | charter R3 | 2026-11-28 |
+| 0078 | L-0078 | charter R4 | 2026-11-28 |
+| 0079 | L-0079 | charter R5 | 2026-11-28 |
+| 0080 | L-0080 | charter R6 | 2026-11-28 |
+| 0081 | L-0081 | charter R7 | 2026-11-28 |
+| 0082 | L-0082 | charter R8 | 2026-11-28 |
+| 0083 | L-0083 | charter R10 | 2026-11-28 |
+| 0084 | L-0084 | charter R11 | 2026-11-28 |
+| 0085 | L-0085 | charter R12 | 2026-11-28 |
+| 0086 | L-0086 | charter R14 | 2026-11-28 |
+| 0087 | L-0087 | charter R15 | 2026-11-28 |
+| 0088 | L-0088 | charter R16 | 2026-11-28 |
+| 0089 | L-0089 | charter R17 | 2026-11-28 |
+| 0090 | L-0090 | charter R18 | 2026-11-28 |
+| 0091 | L-0091 | charter R19 | 2026-11-28 |
+| 0092 | L-0092 | charter R21 | 2026-11-28 |
+| 0093 | L-0093 | charter R22 | 2026-11-28 |
+| 0094 | L-0094 | charter R23 | 2026-11-28 |
+| 0095 | L-0095 | charter R24 | 2026-11-28 |
+| 0096 | L-0096 | charter R25 | 2026-11-28 |
+| 0097 | L-0097 | charter R32 | 2026-11-28 |
+| 0098 | L-0098 | charter R33 | 2026-11-28 |
+| 0099 | L-0099 | agent noun package structure | 2026-11-28 |
+| 0100 | L-0100 | produce is not audit | 2026-11-28 |
+| 0101 | L-0101 | audit roles have no shipping authority | 2026-11-28 |
+| 0102 | L-0102 | charter systems section | 2026-11-28 |
+| 0103 | L-0103 | mandate inheritance | 2026-11-28 |
+| 0104 | L-0104 | no required model | 2026-11-28 |
+| 0105 | L-0105 | two rule corpora | 2026-11-28 |
+| 0106 | L-0106 | bind or remove published rule | 2026-11-28 |
+| 0107 | L-0107 | check tests exactly its claim | 2026-11-29 |
 
 When an ADR is superseded, remove it from this table and add its successor. Update INDEX status in the same change.

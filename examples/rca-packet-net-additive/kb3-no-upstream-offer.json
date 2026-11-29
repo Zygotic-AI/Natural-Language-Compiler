@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "defect_summary": "Climb reached the NLC repo boundary and the next cause is outside this repo.",
+  "unsuitable_process": "The comparison-base rule is owned outside this hub.",
+  "climb_steps": [
+    "Symptom in hub fitness.",
+    "Stopped at the NLC repo boundary."
+  ],
+  "repo_touch": {
+    "belief": "ADR 0025",
+    "adr_ids": ["0025"],
+    "rule_ids": ["NLC-0025-02"],
+    "gate_ids": ["validate-rca-packet"]
+  },
+  "failed_level": "Policy",
+  "domain_definition": {
+    "path": "adrs/0025-belief-no-blame-climb.md",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "fix": {
+    "level": "Policy",
+    "adds": ["one offer recorded"],
+    "retires": ["silent stop"]
+  },
+  "nlc_boundary_stop": true,
+  "beyond_nlc_repo": true,
+  "upstream_offer": "",
+  "recorded_at": "2026-11-28"
+}

@@ -1,6 +1,8 @@
 # [ADR](../docs/TERMS.md#adr) 0003 — Systems extension: [agent nouns](../docs/TERMS.md#agent-noun) and contracted verbs
 
 - Status: Accepted
+- Revision: 2
+- Decision-point: systems-bbp-vocabulary
 - Date: 2026-09-05
 - Deciders: owner
 - Class: F (charter extension)
@@ -30,7 +32,7 @@ Decision KD-005 (Koan): Start with [BBP](../docs/TERMS.md#bbp) as systems model.
 | [Gate](../docs/TERMS.md#gate) | [Gate](../docs/TERMS.md#gate) (automated enforcement; binary pass/fail; CI-bound) |
 | Adversarial review | [Audit](../docs/TERMS.md#audit) (role-based review against charter; produces findings) |
 
-### 2. [Agent noun](../docs/TERMS.md#agent-noun) structure
+### 2. [Agent noun](../docs/TERMS.md#agent-noun) structure — [ADR 0099](0099-agent-noun-package-structure.md)
 
 Every [agent noun](../docs/TERMS.md#agent-noun) package declares:
 
@@ -41,15 +43,15 @@ Every [agent noun](../docs/TERMS.md#agent-noun) package declares:
 - **Completion artifact:** What the agent produces to mark work complete
 - **Success criteria:** Ops vs defects; binary auditable outcomes
 
-### 3. Produce ≠ [Audit](../docs/TERMS.md#audit) (charter §7 extension)
+### 3. Produce ≠ [Audit](../docs/TERMS.md#audit) — [ADR 0100](0100-produce-not-audit.md)
 
 An agent that produces an artifact may not be the final auditor of that artifact. The agent that ships (ratifies, merges, releases) may not be the agent that grades itself. Separate produce, [audit](../docs/TERMS.md#audit), and [ship](../docs/TERMS.md#ship).
 
-### 4. No shipping authority for [audit](../docs/TERMS.md#audit) roles
+### 4. No shipping authority — [ADR 0101](0101-audit-roles-no-shipping.md)
 
 [Agent nouns](../docs/TERMS.md#agent-noun) whose purpose is adversarial review, [audit](../docs/TERMS.md#audit), or standards enforcement do **not** have shipping authority (no `ratify`, `merge`, `release` verbs). They produce findings. Another role (or human) decides whether findings block the [ship](../docs/TERMS.md#ship).
 
-### 5. [Charter](../docs/TERMS.md#charter) section
+### 5. [Charter](../docs/TERMS.md#charter) section — [ADR 0102](0102-charter-systems-section.md)
 
 A new [charter](../docs/TERMS.md#charter) section (§16 or similar) documents the systems model without altering the software rules in §§4–5.
 
@@ -69,5 +71,5 @@ A new [charter](../docs/TERMS.md#charter) section (§16 or similar) documents th
 ## Related
 
 - [Charter](../docs/TERMS.md#charter) §§3–7 (naming, core model, rules, agent loop, agent roles)
-- [`integrity/PRINCIPLES.md`](../integrity/PRINCIPLES.md) — produce≠[audit](../docs/TERMS.md#audit) aligns with P2/P3 (zero variance, hard gates)
+- [[ADR 0067](0067-zero-variance-actions.md) / [ADR 0068](0068-hard-gates-complete-incomplete.md) — produce≠[audit](../docs/TERMS.md#audit) aligns with P2/P3 (zero variance, hard gates)
 - KD-005 (Koan decision: BBP as systems model)

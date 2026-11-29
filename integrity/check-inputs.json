@@ -38,6 +38,16 @@
       ]
     },
     {
+      "label": "assert-adr-decision-point-overlap-fails",
+      "script": "tools/assert-adr-decision-point-overlap-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-adr-decision-point-overlap-fails.py",
+        "tools/nouns/assert_adr_decision_point_overlap_fails/__init__.py",
+        "tools/nouns/assert_adr_decision_point_overlap_fails/assert_adr_decision_point_overlap_fails.py"
+      ]
+    },
+    {
       "label": "assert-adr-detached-sig-fails",
       "script": "tools/assert-adr-detached-sig-fails.py",
       "kind": "landmine",
@@ -489,6 +499,16 @@
       ]
     },
     {
+      "label": "assert-charter-r-id-adr-fails",
+      "script": "tools/assert-charter-r-id-adr-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-charter-r-id-adr-fails.py",
+        "tools/nouns/assert_charter_r_id_adr_fails/__init__.py",
+        "tools/nouns/assert_charter_r_id_adr_fails/assert_charter_r_id_adr_fails.py"
+      ]
+    },
+    {
       "label": "assert-contract-change-detects-c21-fails",
       "script": "tools/assert-contract-change-detects-c21-fails.py",
       "kind": "landmine",
@@ -587,6 +607,16 @@
       ]
     },
     {
+      "label": "assert-evidence-identity-sha-mismatch-fails",
+      "script": "tools/assert-evidence-identity-sha-mismatch-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-evidence-identity-sha-mismatch-fails.py",
+        "tools/nouns/assert_evidence_identity_sha_mismatch_fails/__init__.py",
+        "tools/nouns/assert_evidence_identity_sha_mismatch_fails/assert_evidence_identity_sha_mismatch_fails.py"
+      ]
+    },
+    {
       "label": "assert-executable-kernel-exempt-fails",
       "script": "tools/assert-executable-kernel-exempt-fails.py",
       "kind": "landmine",
@@ -680,7 +710,9 @@
       "script": "tools/assert-hub-scope-unresolved-merge-base-fails.py",
       "kind": "landmine",
       "inputs": [
-        "tools/assert-hub-scope-unresolved-merge-base-fails.py"
+        "tools/assert-hub-scope-unresolved-merge-base-fails.py",
+        "tools/nouns/assert_hub_scope_unresolved_merge_base_fails/__init__.py",
+        "tools/nouns/assert_hub_scope_unresolved_merge_base_fails/assert_hub_scope_unresolved_merge_base_fails.py"
       ]
     },
     {
@@ -739,6 +771,16 @@
       ]
     },
     {
+      "label": "assert-last-release-hardcoded-base-fails",
+      "script": "tools/assert-last-release-hardcoded-base-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-last-release-hardcoded-base-fails.py",
+        "tools/nouns/assert_last_release_hardcoded_base_fails/__init__.py",
+        "tools/nouns/assert_last_release_hardcoded_base_fails/assert_last_release_hardcoded_base_fails.py"
+      ]
+    },
+    {
       "label": "assert-live-self-ref-direct-edit-fails",
       "script": "tools/assert-live-self-ref-direct-edit-fails.py",
       "kind": "landmine",
@@ -762,6 +804,16 @@
         "tools/nouns/assert_mandate_skill_without_registry_fails/adjectives.txt",
         "tools/nouns/assert_mandate_skill_without_registry_fails/assert_mandate_skill_without_registry_fails.py",
         "tools/nouns/assert_mandate_skill_without_registry_fails/fields.txt"
+      ]
+    },
+    {
+      "label": "assert-milestone-title-suffix-fails",
+      "script": "tools/assert-milestone-title-suffix-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-milestone-title-suffix-fails.py",
+        "tools/nouns/assert_milestone_title_suffix_fails/__init__.py",
+        "tools/nouns/assert_milestone_title_suffix_fails/assert_milestone_title_suffix_fails.py"
       ]
     },
     {
@@ -790,6 +842,16 @@
         "tools/nouns/assert_noun_inheritance_fails/assert_noun_inheritance_fails.py",
         "tools/nouns/assert_noun_inheritance_fails/fields.txt",
         "tools/nouns/assert_noun_inheritance_fails/schemas/verbs.schema.json"
+      ]
+    },
+    {
+      "label": "assert-open-milestone-issue-fails",
+      "script": "tools/assert-open-milestone-issue-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-open-milestone-issue-fails.py",
+        "tools/nouns/assert_open_milestone_issue_fails/__init__.py",
+        "tools/nouns/assert_open_milestone_issue_fails/assert_open_milestone_issue_fails.py"
       ]
     },
     {
@@ -1003,6 +1065,16 @@
       ]
     },
     {
+      "label": "assert-rca-depth-second-owner-fails",
+      "script": "tools/assert-rca-depth-second-owner-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-rca-depth-second-owner-fails.py",
+        "tools/nouns/assert_rca_depth_second_owner_fails/__init__.py",
+        "tools/nouns/assert_rca_depth_second_owner_fails/assert_rca_depth_second_owner_fails.py"
+      ]
+    },
+    {
       "label": "assert-rca-packet-blame-fails",
       "script": "tools/assert-rca-packet-blame-fails.py",
       "kind": "landmine",
@@ -1034,6 +1106,16 @@
         "tools/assert-releasable-gate-list-duplicate-fails.py",
         "tools/nouns/assert_releasable_gate_list_duplicate_fails/__init__.py",
         "tools/nouns/assert_releasable_gate_list_duplicate_fails/assert_releasable_gate_list_duplicate_fails.py"
+      ]
+    },
+    {
+      "label": "assert-release-not-on-release-branch-fails",
+      "script": "tools/assert-release-not-on-release-branch-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-release-not-on-release-branch-fails.py",
+        "tools/nouns/assert_release_not_on_release_branch_fails/__init__.py",
+        "tools/nouns/assert_release_not_on_release_branch_fails/assert_release_not_on_release_branch_fails.py"
       ]
     },
     {
@@ -1223,6 +1305,16 @@
       ]
     },
     {
+      "label": "assert-rule-adoption-tier-diff-fails",
+      "script": "tools/assert-rule-adoption-tier-diff-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-rule-adoption-tier-diff-fails.py",
+        "tools/nouns/assert_rule_adoption_tier_diff_fails/__init__.py",
+        "tools/nouns/assert_rule_adoption_tier_diff_fails/assert_rule_adoption_tier_diff_fails.py"
+      ]
+    },
+    {
       "label": "assert-rule-coverage-fails",
       "script": "tools/assert-rule-coverage-fails.py",
       "kind": "landmine",
@@ -1306,6 +1398,16 @@
       ]
     },
     {
+      "label": "assert-skill-bytes-without-registry-fails",
+      "script": "tools/assert-skill-bytes-without-registry-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-skill-bytes-without-registry-fails.py",
+        "tools/nouns/assert_skill_bytes_without_registry_fails/__init__.py",
+        "tools/nouns/assert_skill_bytes_without_registry_fails/assert_skill_bytes_without_registry_fails.py"
+      ]
+    },
+    {
       "label": "assert-sql-escape-fails",
       "script": "tools/assert-sql-escape-fails.py",
       "kind": "landmine",
@@ -1327,6 +1429,16 @@
         "tools/assert-stale-committed-evidence-fails.py",
         "tools/nouns/assert_stale_committed_evidence_fails/__init__.py",
         "tools/nouns/assert_stale_committed_evidence_fails/assert_stale_committed_evidence_fails.py"
+      ]
+    },
+    {
+      "label": "assert-state-walk-child-drop-fails",
+      "script": "tools/assert-state-walk-child-drop-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-state-walk-child-drop-fails.py",
+        "tools/nouns/assert_state_walk_child_drop_fails/__init__.py",
+        "tools/nouns/assert_state_walk_child_drop_fails/assert_state_walk_child_drop_fails.py"
       ]
     },
     {
@@ -1406,6 +1518,26 @@
         "tools/nouns/assert_todo_use_cases_ssot_fails/assert_todo_use_cases_ssot_fails.py",
         "tools/nouns/assert_todo_use_cases_ssot_fails/fields.txt",
         "tools/nouns/assert_todo_use_cases_ssot_fails/schemas/verbs.schema.json"
+      ]
+    },
+    {
+      "label": "assert-unsigned-accepted-sidecar-hash-mismatch-fails",
+      "script": "tools/assert-unsigned-accepted-sidecar-hash-mismatch-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-unsigned-accepted-sidecar-hash-mismatch-fails.py",
+        "tools/nouns/assert_unsigned_accepted_sidecar_hash_mismatch_fails/__init__.py",
+        "tools/nouns/assert_unsigned_accepted_sidecar_hash_mismatch_fails/assert_unsigned_accepted_sidecar_hash_mismatch_fails.py"
+      ]
+    },
+    {
+      "label": "assert-unsigned-codified-does-not-bind-fails",
+      "script": "tools/assert-unsigned-codified-does-not-bind-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-unsigned-codified-does-not-bind-fails.py",
+        "tools/nouns/assert_unsigned_codified_does_not_bind_fails/__init__.py",
+        "tools/nouns/assert_unsigned_codified_does_not_bind_fails/assert_unsigned_codified_does_not_bind_fails.py"
       ]
     },
     {
@@ -1576,6 +1708,26 @@
         "tools/nouns/assert_verify_stale_stamp_fails/assert_verify_stale_stamp_fails.py",
         "tools/nouns/assert_verify_stale_stamp_fails/fields.txt",
         "tools/nouns/assert_verify_stale_stamp_fails/schemas/verbs.schema.json"
+      ]
+    },
+    {
+      "label": "assert-work-queue-json-not-ssot-fails",
+      "script": "tools/assert-work-queue-json-not-ssot-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-work-queue-json-not-ssot-fails.py",
+        "tools/nouns/assert_work_queue_json_not_ssot_fails/__init__.py",
+        "tools/nouns/assert_work_queue_json_not_ssot_fails/assert_work_queue_json_not_ssot_fails.py"
+      ]
+    },
+    {
+      "label": "assert-workflow-implements-fails",
+      "script": "tools/assert-workflow-implements-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-workflow-implements-fails.py",
+        "tools/nouns/assert_workflow_implements_fails/__init__.py",
+        "tools/nouns/assert_workflow_implements_fails/assert_workflow_implements_fails.py"
       ]
     },
     {
@@ -2158,7 +2310,8 @@
         "tools/nouns/fitness_compiled_system_uc_binder/adjectives.txt",
         "tools/nouns/fitness_compiled_system_uc_binder/fields.txt",
         "tools/nouns/fitness_compiled_system_uc_binder/fitness_compiled_system_uc_binder.py",
-        "tools/nouns/fitness_compiled_system_uc_binder/schemas/verbs.schema.json"
+        "tools/nouns/fitness_compiled_system_uc_binder/schemas/verbs.schema.json",
+        "tools/nouns/nlc_pack_install/nlc_pack_install.py"
       ]
     },
     {
@@ -4334,6 +4487,20 @@
       ]
     },
     {
+      "label": "no-noun-field-writes rule-adoption-tier-diff",
+      "script": "tools/fitness-no-noun-field-writes.py",
+      "kind": "fitness",
+      "inputs": [
+        "tools/fitness-no-noun-field-writes.py",
+        "tools/nouns/fitness_no_noun_field_writes/README.md",
+        "tools/nouns/fitness_no_noun_field_writes/__init__.py",
+        "tools/nouns/fitness_no_noun_field_writes/adjectives.txt",
+        "tools/nouns/fitness_no_noun_field_writes/fields.txt",
+        "tools/nouns/fitness_no_noun_field_writes/fitness_no_noun_field_writes.py",
+        "tools/nouns/fitness_no_noun_field_writes/schemas/verbs.schema.json"
+      ]
+    },
+    {
       "label": "no-noun-field-writes rule-coverage-minimal",
       "script": "tools/fitness-no-noun-field-writes.py",
       "kind": "fitness",
@@ -4803,6 +4970,16 @@
       ]
     },
     {
+      "label": "tools/assert-adr-decision-point-overlap-fails.py",
+      "script": "tools/assert-adr-decision-point-overlap-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-adr-decision-point-overlap-fails.py",
+        "tools/nouns/assert_adr_decision_point_overlap_fails/__init__.py",
+        "tools/nouns/assert_adr_decision_point_overlap_fails/assert_adr_decision_point_overlap_fails.py"
+      ]
+    },
+    {
       "label": "tools/assert-adr-detached-sig-fails.py",
       "script": "tools/assert-adr-detached-sig-fails.py",
       "kind": "landmine",
@@ -5254,6 +5431,16 @@
       ]
     },
     {
+      "label": "tools/assert-charter-r-id-adr-fails.py",
+      "script": "tools/assert-charter-r-id-adr-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-charter-r-id-adr-fails.py",
+        "tools/nouns/assert_charter_r_id_adr_fails/__init__.py",
+        "tools/nouns/assert_charter_r_id_adr_fails/assert_charter_r_id_adr_fails.py"
+      ]
+    },
+    {
       "label": "tools/assert-contract-change-detects-c21-fails.py",
       "script": "tools/assert-contract-change-detects-c21-fails.py",
       "kind": "landmine",
@@ -5352,6 +5539,16 @@
       ]
     },
     {
+      "label": "tools/assert-evidence-identity-sha-mismatch-fails.py",
+      "script": "tools/assert-evidence-identity-sha-mismatch-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-evidence-identity-sha-mismatch-fails.py",
+        "tools/nouns/assert_evidence_identity_sha_mismatch_fails/__init__.py",
+        "tools/nouns/assert_evidence_identity_sha_mismatch_fails/assert_evidence_identity_sha_mismatch_fails.py"
+      ]
+    },
+    {
       "label": "tools/assert-executable-kernel-exempt-fails.py",
       "script": "tools/assert-executable-kernel-exempt-fails.py",
       "kind": "landmine",
@@ -5445,7 +5642,9 @@
       "script": "tools/assert-hub-scope-unresolved-merge-base-fails.py",
       "kind": "landmine",
       "inputs": [
-        "tools/assert-hub-scope-unresolved-merge-base-fails.py"
+        "tools/assert-hub-scope-unresolved-merge-base-fails.py",
+        "tools/nouns/assert_hub_scope_unresolved_merge_base_fails/__init__.py",
+        "tools/nouns/assert_hub_scope_unresolved_merge_base_fails/assert_hub_scope_unresolved_merge_base_fails.py"
       ]
     },
     {
@@ -5504,6 +5703,16 @@
       ]
     },
     {
+      "label": "tools/assert-last-release-hardcoded-base-fails.py",
+      "script": "tools/assert-last-release-hardcoded-base-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-last-release-hardcoded-base-fails.py",
+        "tools/nouns/assert_last_release_hardcoded_base_fails/__init__.py",
+        "tools/nouns/assert_last_release_hardcoded_base_fails/assert_last_release_hardcoded_base_fails.py"
+      ]
+    },
+    {
       "label": "tools/assert-live-self-ref-direct-edit-fails.py",
       "script": "tools/assert-live-self-ref-direct-edit-fails.py",
       "kind": "landmine",
@@ -5527,6 +5736,16 @@
         "tools/nouns/assert_mandate_skill_without_registry_fails/adjectives.txt",
         "tools/nouns/assert_mandate_skill_without_registry_fails/assert_mandate_skill_without_registry_fails.py",
         "tools/nouns/assert_mandate_skill_without_registry_fails/fields.txt"
+      ]
+    },
+    {
+      "label": "tools/assert-milestone-title-suffix-fails.py",
+      "script": "tools/assert-milestone-title-suffix-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-milestone-title-suffix-fails.py",
+        "tools/nouns/assert_milestone_title_suffix_fails/__init__.py",
+        "tools/nouns/assert_milestone_title_suffix_fails/assert_milestone_title_suffix_fails.py"
       ]
     },
     {
@@ -5555,6 +5774,16 @@
         "tools/nouns/assert_noun_inheritance_fails/assert_noun_inheritance_fails.py",
         "tools/nouns/assert_noun_inheritance_fails/fields.txt",
         "tools/nouns/assert_noun_inheritance_fails/schemas/verbs.schema.json"
+      ]
+    },
+    {
+      "label": "tools/assert-open-milestone-issue-fails.py",
+      "script": "tools/assert-open-milestone-issue-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-open-milestone-issue-fails.py",
+        "tools/nouns/assert_open_milestone_issue_fails/__init__.py",
+        "tools/nouns/assert_open_milestone_issue_fails/assert_open_milestone_issue_fails.py"
       ]
     },
     {
@@ -5768,6 +5997,16 @@
       ]
     },
     {
+      "label": "tools/assert-rca-depth-second-owner-fails.py",
+      "script": "tools/assert-rca-depth-second-owner-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-rca-depth-second-owner-fails.py",
+        "tools/nouns/assert_rca_depth_second_owner_fails/__init__.py",
+        "tools/nouns/assert_rca_depth_second_owner_fails/assert_rca_depth_second_owner_fails.py"
+      ]
+    },
+    {
       "label": "tools/assert-rca-packet-blame-fails.py",
       "script": "tools/assert-rca-packet-blame-fails.py",
       "kind": "landmine",
@@ -5799,6 +6038,16 @@
         "tools/assert-releasable-gate-list-duplicate-fails.py",
         "tools/nouns/assert_releasable_gate_list_duplicate_fails/__init__.py",
         "tools/nouns/assert_releasable_gate_list_duplicate_fails/assert_releasable_gate_list_duplicate_fails.py"
+      ]
+    },
+    {
+      "label": "tools/assert-release-not-on-release-branch-fails.py",
+      "script": "tools/assert-release-not-on-release-branch-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-release-not-on-release-branch-fails.py",
+        "tools/nouns/assert_release_not_on_release_branch_fails/__init__.py",
+        "tools/nouns/assert_release_not_on_release_branch_fails/assert_release_not_on_release_branch_fails.py"
       ]
     },
     {
@@ -5916,6 +6165,16 @@
       ]
     },
     {
+      "label": "tools/assert-rule-adoption-tier-diff-fails.py",
+      "script": "tools/assert-rule-adoption-tier-diff-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-rule-adoption-tier-diff-fails.py",
+        "tools/nouns/assert_rule_adoption_tier_diff_fails/__init__.py",
+        "tools/nouns/assert_rule_adoption_tier_diff_fails/assert_rule_adoption_tier_diff_fails.py"
+      ]
+    },
+    {
       "label": "tools/assert-rule-coverage-fails.py",
       "script": "tools/assert-rule-coverage-fails.py",
       "kind": "landmine",
@@ -5999,6 +6258,16 @@
       ]
     },
     {
+      "label": "tools/assert-skill-bytes-without-registry-fails.py",
+      "script": "tools/assert-skill-bytes-without-registry-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-skill-bytes-without-registry-fails.py",
+        "tools/nouns/assert_skill_bytes_without_registry_fails/__init__.py",
+        "tools/nouns/assert_skill_bytes_without_registry_fails/assert_skill_bytes_without_registry_fails.py"
+      ]
+    },
+    {
       "label": "tools/assert-sql-escape-fails.py",
       "script": "tools/assert-sql-escape-fails.py",
       "kind": "landmine",
@@ -6020,6 +6289,16 @@
         "tools/assert-stale-committed-evidence-fails.py",
         "tools/nouns/assert_stale_committed_evidence_fails/__init__.py",
         "tools/nouns/assert_stale_committed_evidence_fails/assert_stale_committed_evidence_fails.py"
+      ]
+    },
+    {
+      "label": "tools/assert-state-walk-child-drop-fails.py",
+      "script": "tools/assert-state-walk-child-drop-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-state-walk-child-drop-fails.py",
+        "tools/nouns/assert_state_walk_child_drop_fails/__init__.py",
+        "tools/nouns/assert_state_walk_child_drop_fails/assert_state_walk_child_drop_fails.py"
       ]
     },
     {
@@ -6099,6 +6378,26 @@
         "tools/nouns/assert_todo_use_cases_ssot_fails/assert_todo_use_cases_ssot_fails.py",
         "tools/nouns/assert_todo_use_cases_ssot_fails/fields.txt",
         "tools/nouns/assert_todo_use_cases_ssot_fails/schemas/verbs.schema.json"
+      ]
+    },
+    {
+      "label": "tools/assert-unsigned-accepted-sidecar-hash-mismatch-fails.py",
+      "script": "tools/assert-unsigned-accepted-sidecar-hash-mismatch-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-unsigned-accepted-sidecar-hash-mismatch-fails.py",
+        "tools/nouns/assert_unsigned_accepted_sidecar_hash_mismatch_fails/__init__.py",
+        "tools/nouns/assert_unsigned_accepted_sidecar_hash_mismatch_fails/assert_unsigned_accepted_sidecar_hash_mismatch_fails.py"
+      ]
+    },
+    {
+      "label": "tools/assert-unsigned-codified-does-not-bind-fails.py",
+      "script": "tools/assert-unsigned-codified-does-not-bind-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-unsigned-codified-does-not-bind-fails.py",
+        "tools/nouns/assert_unsigned_codified_does_not_bind_fails/__init__.py",
+        "tools/nouns/assert_unsigned_codified_does_not_bind_fails/assert_unsigned_codified_does_not_bind_fails.py"
       ]
     },
     {
@@ -6269,6 +6568,26 @@
         "tools/nouns/assert_verify_stale_stamp_fails/assert_verify_stale_stamp_fails.py",
         "tools/nouns/assert_verify_stale_stamp_fails/fields.txt",
         "tools/nouns/assert_verify_stale_stamp_fails/schemas/verbs.schema.json"
+      ]
+    },
+    {
+      "label": "tools/assert-work-queue-json-not-ssot-fails.py",
+      "script": "tools/assert-work-queue-json-not-ssot-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-work-queue-json-not-ssot-fails.py",
+        "tools/nouns/assert_work_queue_json_not_ssot_fails/__init__.py",
+        "tools/nouns/assert_work_queue_json_not_ssot_fails/assert_work_queue_json_not_ssot_fails.py"
+      ]
+    },
+    {
+      "label": "tools/assert-workflow-implements-fails.py",
+      "script": "tools/assert-workflow-implements-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-workflow-implements-fails.py",
+        "tools/nouns/assert_workflow_implements_fails/__init__.py",
+        "tools/nouns/assert_workflow_implements_fails/assert_workflow_implements_fails.py"
       ]
     }
   ]

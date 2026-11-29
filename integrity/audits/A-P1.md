@@ -9,7 +9,7 @@ Stand-alone [BBP](../../docs/TERMS.md#bbp) branding; copy and re/unbrand useful 
 
 ## Binary criteria
 
-See integrity/PRINCIPLES.md for authoritative criteria for `A-P1`. [Met](../../docs/TERMS.md#met) iff those criteria hold; not [met](../../docs/TERMS.md#met) otherwise.
+See [ADR 0001](../../adrs/0001-zero-variance-integrity.md) (R34) for authoritative criteria for `A-P1`. [Met](../../docs/TERMS.md#met) iff those criteria hold; not [met](../../docs/TERMS.md#met) otherwise.
 
 ## Evidence
 

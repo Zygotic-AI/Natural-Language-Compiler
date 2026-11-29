@@ -2,7 +2,7 @@
 
 SSOT for the [Action](../docs/TERMS.md#action) [noun](../docs/TERMS.md#noun) in [Boundary-Based Programming](../docs/TERMS.md#bbp). Actions are named, gated units of work within boundaries.
 
-Rationale: [charter](../docs/TERMS.md#charter) §5.8 (practice integrity), R30 (every prescribed step or action has a hard gate). Related: [`GATE.md`](GATE.md), [`BOUNDARY.md`](BOUNDARY.md), [`PRINCIPLES.md`](PRINCIPLES.md) P3 (hard gates).
+Rationale: [charter](../docs/TERMS.md#charter) §5.8 (practice integrity), R30 (every prescribed step or action has a hard gate). Related: [`GATE.md`](GATE.md), [`BOUNDARY.md`](BOUNDARY.md), [ADR 0068](../adrs/0068-hard-gates-complete-incomplete.md) P3 (hard gates).
 
 ---
 
@@ -177,6 +177,6 @@ For changes that add or modify actions:
 - [Charter](../docs/TERMS.md#charter) §16: Systems model — [agent nouns](../docs/TERMS.md#agent-noun), vocabulary mapping
 - [`GATE.md`](GATE.md): [Gate](../docs/TERMS.md#gate) [noun](../docs/TERMS.md#noun), [G1–G4](../docs/TERMS.md#g1g4), incomplete-packet hunt
 - [`BOUNDARY.md`](BOUNDARY.md): [Boundary](../docs/TERMS.md#boundary) and [Handoff](../docs/TERMS.md#handoff) nouns, role-bound SOP
-- [`PRINCIPLES.md`](PRINCIPLES.md) P3: Hard gates (complete/incomplete only)
+- [ADR 0068](../adrs/0068-hard-gates-complete-incomplete.md) P3: Hard gates (complete/incomplete only)
 - [`binding-matrix.json`](binding-matrix.json): [Requirement](../docs/TERMS.md#requirement) → [audit](../docs/TERMS.md#audit) → [gate](../docs/TERMS.md#gate) (JSON key remains `binder` until the auditor is updated)
 - [`../DESCRIBE.md`](../DESCRIBE.md): Durable project facts

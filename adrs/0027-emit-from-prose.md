@@ -1,5 +1,8 @@
 # ADR 0027 — Emit-from-prose compiler
 
+- Status: Accepted
+- Revision: 2
+- Decision-point: emit-from-prose
 ## Status
 Accepted.
 

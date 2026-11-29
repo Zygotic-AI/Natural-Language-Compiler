@@ -2,7 +2,7 @@
 
 SSOT for the [Quality](../docs/TERMS.md#quality) metric in [Boundary-Based Programming](../docs/TERMS.md#bbp). [Quality](../docs/TERMS.md#quality) measures ops versus defects across agent processes — a binary count, not a continuous score.
 
-Rationale: [charter](../docs/TERMS.md#charter) §16.2 success criteria, §16.6 rules (S4, CS4). Related: [`GATE.md`](GATE.md) (binary outcomes), [`PRINCIPLES.md`](PRINCIPLES.md) (hard gates).
+Rationale: [charter](../docs/TERMS.md#charter) §16.2 success criteria, §16.6 rules (S4, CS4). Related: [`GATE.md`](GATE.md) (binary outcomes), [ADR 0068](../adrs/0068-hard-gates-complete-incomplete.md) (hard gates).
 
 ---
 
@@ -217,6 +217,6 @@ For changes that add or modify [quality](../docs/TERMS.md#quality) metrics:
 - [Charter](../docs/TERMS.md#charter) §16.6: Rules for [agent nouns](../docs/TERMS.md#agent-noun) (S4 — binary success criteria)
 - [Charter](../docs/TERMS.md#charter) §11: Confirmation checklist (CS4 — ops vs defects)
 - [`GATE.md`](GATE.md): [Gate](../docs/TERMS.md#gate) definition and binary outcomes
-- [`PRINCIPLES.md`](PRINCIPLES.md): P3 (hard gates), P5 (binary audits)
+- [ADR 0068](../adrs/0068-hard-gates-complete-incomplete.md): P3 (hard gates), P5 (binary audits)
 - [`../agents/quality-architect/AGENT.md`](../agents/quality-architect/AGENT.md): [Quality](../docs/TERMS.md#quality) Architect role
 - [`binding-matrix.json`](binding-matrix.json): [Requirement](../docs/TERMS.md#requirement) → [audit](../docs/TERMS.md#audit) → [gate](../docs/TERMS.md#gate) (JSON key remains `binder` until the auditor is updated)

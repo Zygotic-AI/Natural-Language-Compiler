@@ -80,13 +80,13 @@ These letters on [requirement](docs/TERMS.md#requirement) ids are not interchang
 
 | Prefix | Stands for | What it is |
 |--------|------------|------------|
-| **P** | Principle | How *this practice [hub](docs/TERMS.md#hub)* stays honest (P1–P7 in `integrity/PRINCIPLES.md`). |
+| **P** | Principle | How *this practice [hub](docs/TERMS.md#hub)* stays honest (P1–P7; law is the R34–R36 and R27–R31 ADRs). |
 | **R** | [Requirement](docs/TERMS.md#requirement) | A [charter](docs/TERMS.md#charter) design [rule](docs/TERMS.md#rule) the emit must obey (R1–R33). |
 | **C** | Confirmation | A per-change checklist item the [confirmer](docs/TERMS.md#confirmer) scores PASS/FAIL/N/A (C1–C24). |
 | **S** / **CS** | Systems / confirmation-systems | Agent-noun package structure (identity, verbs, handoff). |
 | **Q** | [Quality](docs/TERMS.md#quality) | Ops/opportunities metric at a [boundary](docs/TERMS.md#boundary). |
 
-`P-016`, `P-020` and other hyphenated **[P-0xx](docs/TERMS.md#p-0xx)** ids are *operating policies* in the companion bindings repo. They are not P1–P7.
+`P-016`, `P-020` and other hyphenated **[P-0xx](docs/TERMS.md#p-0xx)** ids are *operating policies* indexed in [`docs/OPERATING_BINDINGS.md`](docs/OPERATING_BINDINGS.md). They live in this hub. They are not P1–P7.
 
 An **R** can stand without a matching **C**. A **C** usually restates an **R** as something you can tick on *this* change.
 
@@ -283,10 +283,13 @@ Rules are written so an implementing agent can confirm or fail them. “Should�
 
 ### 5.8 Practice [integrity](docs/TERMS.md#integrity) (zero variance)
 
+Ratified per R-id: branding [ADR 0001](adrs/0001-zero-variance-integrity.md) (R34); [zero variance](docs/TERMS.md#zero-variance) [ADR 0067](adrs/0067-zero-variance-actions.md) (R35); exact-claim checks [ADR 0107](adrs/0107-check-tests-exactly-its-claim.md) (R36); hard gates [ADR 0068](adrs/0068-hard-gates-complete-incomplete.md) (R30); hard [boundary](docs/TERMS.md#boundary) I/O [ADR 0069](adrs/0069-hard-boundary-io.md) (R31); binary audits [ADR 0070](adrs/0070-binary-requirement-audits.md) (R27); unbound-matrix [ADR 0071](adrs/0071-binding-matrix-unbound-fails.md) (R28); promote [ADR 0072](adrs/0072-promote-only-when-bindable.md) (R29). P2 scope: [`adrs/0002-p2-scope.md`](adrs/0002-p2-scope.md). Matrix: [`integrity/binding-matrix.json`](integrity/binding-matrix.json). R26 (P1–P7 bundle) is retired.
 
-Ratified by [`adrs/0001-zero-variance-integrity.md`](adrs/0001-zero-variance-integrity.md). P2 scope: [`adrs/0002-p2-scope.md`](adrs/0002-p2-scope.md). Detail: [`integrity/PRINCIPLES.md`](integrity/PRINCIPLES.md). Matrix: [`integrity/binding-matrix.json`](integrity/binding-matrix.json).
+**R34.** Stand-alone [BBP](docs/TERMS.md#bbp) branding: copy and re/unbrand useful shapes; do not import foreign brand packages into [integrity](docs/TERMS.md#integrity).
 
-**R26.** Practice [integrity](docs/TERMS.md#integrity) principles P1–P7 are in force: stand-alone branding, [zero variance](docs/TERMS.md#zero-variance), hard gates, hard [boundary](docs/TERMS.md#boundary) I/O, binary [requirement](docs/TERMS.md#requirement) audits, unbound-matrix failure with listing, promote-only-when-bindable with listing.
+**R35.** [Zero variance](docs/TERMS.md#zero-variance): every [action](docs/TERMS.md#action) by human or agent that changes this practice or an adopting system under [BBP](docs/TERMS.md#bbp) is dictated and prescribed. Informal judgment calls that skip a prescribed [gate](docs/TERMS.md#gate) are failures.
+
+**R36.** A check must test exactly what it claims, no more and no less; a failing gate is first checked against its own claim before anything else is changed to satisfy it.
 
 **R27.** Every published [requirement](docs/TERMS.md#requirement) in this repo appears in the [binding matrix](docs/TERMS.md#binding-matrix) with an [audit](docs/TERMS.md#audit) id. [Audit](docs/TERMS.md#audit) `A-BINDING-COVERAGE` fails and lists any missing id.
 
@@ -872,6 +875,6 @@ For changes that touch [agent nouns](docs/TERMS.md#agent-noun):
 - Process: no memory in process ([ADR 0038](adrs/0038-no-memory-in-process.md)); single-command human surfaces ([ADR 0039](adrs/0039-single-command-human-surfaces.md)); preflight + remediation ([ADR 0040](adrs/0040-process-preflight-remediation.md))
 - Factory spine + corpora: [ADR](docs/TERMS.md#adr) 0024
 - Charter ratification program: [ADR](docs/TERMS.md#adr) 0031; backlog [`integrity/charter-ratify-backlog.json`](integrity/charter-ratify-backlog.json)
-- Charter R-rule tranche-1: [ADR](docs/TERMS.md#adr) 0032 (R1–R8), 0033 (R9–R12), 0034 (R13–R19), 0035 (R20–R25, R32–R33); R26–R31 remain [ADR](docs/TERMS.md#adr) 0001
+- Charter R-rule owners: one R-id per ADR ([ADR](docs/TERMS.md#adr) 0031). R26 retired.
 - Door fitness: `tools/fitness-charter-nlc-door.py` refuses a BBP-only first H1 (NLC roof required)
 - Companion rejected frame: “governance / governed” as the name of the [integrity](docs/TERMS.md#integrity) loop

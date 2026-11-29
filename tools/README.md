@@ -58,7 +58,7 @@ Guided orchestration (ADR 0019): `fitness-guide-orchestration.py`.
 Requirements preflight (ADR 0013): `fitness-requirements-hub-entrypoints.py`; landmine `assert-requirements-hub-entrypoints-passes.py`.
 
 ```bash
-./nlc maintainer contract-break-accept --schema domain/foo/schemas/verbs.schema.json --adr 0099 --accepted-by 'role:manager'
+./nlc maintainer contract-break-accept --schema domain/foo/schemas/verbs.schema.json --adr 00XX --accepted-by 'role:manager'
 ```
 
 ## Compile vs release

@@ -20,6 +20,11 @@ from nouns.gate_set.gate_set import derive_gate_set_paths
 from nouns.release_probe.release_probe import ProbeFailure, confirmed_text, run_argv
 from nouns.planit_identity.planit_identity import CANONICAL_PATH, REGISTRY_REL, content_hash
 from nouns.self_ref_set.self_ref_set import STAGING_PREFIX
+from nouns.release_tags.release_tags import last_release_merge_base
+
+# nlc:decision-point=last-release-comparison-base
+# nlc:decision-point=check-tests-exactly-its-claim
+# nlc:decision-point=mandate-inheritance
 
 SNAPSHOT_REL = "integrity/mandated-paths.json"
 INSTALL_HASH_REL = "integrity/nlc-install-hashes.json"
@@ -92,6 +97,7 @@ def derive_mandated_paths(root: Path) -> dict[str, list[str]]:
         (MANIFEST_REL, PIN_GENERATED_BYTES),
         (CONTENT_TREE_REL, PIN_CONTENT_TREE),
         (FINDINGS_REL, PIN_CONTENT_TREE),
+        # Identity claim is planit_skill_path + planit_skill_sha256 (ADR 0107), not every byte.
         (EVIDENCE_REL, PIN_IDENTITY),
     ):
         if rel in tracked or (root / rel).is_file():
@@ -106,12 +112,7 @@ def git_changed_paths(
     names: set[str] = set()
     merge_base = base
     if merge_base is None:
-        proc = run_argv(
-            ["git", "merge-base", "HEAD", "origin/release/v0.4.0"],
-            cwd=root,
-            runner=runner,
-        )
-        merge_base = confirmed_text(proc, empty_ok=False)
+        merge_base = last_release_merge_base(root, runner=runner)
     commands = (
         ["git", "diff", "--name-only", f"{merge_base}...HEAD"],
         ["git", "diff", "--name-only", "--cached"],
@@ -127,19 +128,52 @@ def git_changed_paths(
     return sorted(names)
 
 
+def _json_object(path: Path) -> dict[str, object] | None:
+    if not path.is_file():
+        return None
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return None
+    return payload if isinstance(payload, dict) else None
+
+
 def _registry_matches(root: Path) -> bool:
     path = root / REGISTRY_REL
     skill = root / CANONICAL_PATH
     if not path.is_file() or not skill.is_file():
         return False
-    try:
-        payload = json.loads(path.read_text(encoding="utf-8"))
-    except json.JSONDecodeError:
+    payload = _json_object(path)
+    if payload is None:
         return False
     return (
         payload.get("canonical_path") == CANONICAL_PATH
         and payload.get("content_sha256") == content_hash(skill.read_bytes())
     )
+
+
+def evidence_identity_errors(root: Path) -> list[str]:
+    """Identity claim on the evidence file is Planit path and hash, not every byte."""
+    evidence = _json_object(root / EVIDENCE_REL)
+    registry = _json_object(root / REGISTRY_REL)
+    if evidence is None:
+        return [f"mandate-pins {EVIDENCE_REL}: missing or invalid evidence JSON"]
+    if registry is None:
+        return [f"mandate-pins {EVIDENCE_REL}: missing or invalid identity registry"]
+    errors: list[str] = []
+    if evidence.get("planit_skill_path") != registry.get("canonical_path"):
+        errors.append(
+            f"mandate-pins {EVIDENCE_REL}: planit_skill_path does not match registry canonical_path"
+        )
+    if evidence.get("planit_skill_sha256") != registry.get("content_sha256"):
+        errors.append(
+            f"mandate-pins {EVIDENCE_REL}: planit_skill_sha256 does not match registry content_sha256"
+        )
+    if not _registry_matches(root):
+        errors.append(
+            f"mandate-pins {EVIDENCE_REL}: identity registry {REGISTRY_REL} does not match skill bytes"
+        )
+    return errors
 
 
 def _install_hash_matches(root: Path, rel: str) -> bool:
@@ -177,11 +211,13 @@ def pin_move_errors(root: Path, changed: list[str] | None = None) -> list[str]:
     errors: list[str] = []
     for rel in changed_list:
         pins = mandated.get(rel) or []
-        if PIN_IDENTITY in pins and REGISTRY_REL not in changed_set:
+        if PIN_IDENTITY in pins and rel == EVIDENCE_REL:
+            errors.extend(evidence_identity_errors(root))
+        elif PIN_IDENTITY in pins and REGISTRY_REL not in changed_set:
             errors.append(
                 f"mandate-pins {rel}: identity registry {REGISTRY_REL} did not move"
             )
-        if PIN_IDENTITY in pins and REGISTRY_REL in changed_set and not _registry_matches(root):
+        elif PIN_IDENTITY in pins and not _registry_matches(root):
             errors.append(f"mandate-pins {rel}: registry bytes do not match skill bytes")
         if PIN_INSTALL in pins:
             if INSTALL_HASH_REL not in changed_set and not _install_hash_matches(root, rel):

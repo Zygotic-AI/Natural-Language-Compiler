@@ -1,12 +1,13 @@
 # ADR 0051 — Hub-own produce compiles NLC principles
 
-- Status: Accepted
-- Date: 2026-10-11
-- Revision: 2
+- Status: Proposed
+- Date: 2026-11-27
+- Revision: 3
 - Deciders: Human manager
-- Ratified-by: Human manager (hub-own produce principles ADR, 2026-10-11)
 - Class: F (integrity / hub produce), A (release stabilization scope)
 - Corpus: nlc
+- Decision-point: hub-own-produce-property-goals
+- Version class of this change: **minor** (new policy; not a published-contract break)
 - RCA: RCA 4 (agents weakening checks), root confirmed by the human manager 2026-10-11; the RCA record is kept outside this repository.
 
 ## Context
@@ -70,7 +71,7 @@ Edits under `docs/history/`, `docs/rca/`, and `reviews/` are provenance, not gat
 
 | Layer | Id | Statement |
 |---|---|---|
-| **Principle** | Integrity P3 — Hard gates | “Every step and every [action](../docs/TERMS.md#action) has a hard [gate](../docs/TERMS.md#gate). The [gate](../docs/TERMS.md#gate) outcome is only **complete** or **incomplete**.” ([`integrity/PRINCIPLES.md`](../integrity/PRINCIPLES.md) lines 20–22) |
+| **Principle** | Integrity P3 — Hard gates | “Every step and every [action](../docs/TERMS.md#action) has a hard [gate](../docs/TERMS.md#gate). The [gate](../docs/TERMS.md#gate) outcome is only **complete** or **incomplete**.” ([ADR 0068](0068-hard-gates-complete-incomplete.md) lines 20–22) |
 | **Principle** | Charter R30 | “Every prescribed step or [action](../docs/TERMS.md#action) has a hard [gate](../docs/TERMS.md#gate) whose only outcomes are complete or incomplete, with evidence.” ([`CHARTER.md`](../CHARTER.md) line 297) |
 | **Policy** | **P-GATE-SET-RATIFY** | Gate-set member bytes are ratified; content hash change requires human manager receipt before merge. |
 | **Standard** | **S-GATE-SET-REGISTRY** | The in-force registry is the signed gate-set manifest `integrity/gate-set-baseline.manifest.sha256` plus its OpenPGP sidecar. |
@@ -102,6 +103,7 @@ Edits under `docs/history/`, `docs/rca/`, and `reviews/` are provenance, not gat
 3. Define **gate set** paths in the table above.
 4. Gate-set ratification uses the signed manifest, not a hash-only JSON registry.
 5. Codified constraints under SG1–SG3 are wired in hub fitness. This record is Accepted law, not a deferral.
+6. **Goals are checked against real end states.** CI green is never the finish line (SG1). How an owner signature file is made is [ADR 0052](0052-owner-openpgp-ratification-amends-0051.md).
 
 ## Consequences
 
@@ -124,4 +126,4 @@ Edits under `docs/history/`, `docs/rca/`, and `reviews/` are provenance, not gat
 - [ADR 0047](history/0047-adr-approval-receipts-1.md) — prior hash-receipt model (superseded)
 - [ADR 0050](0050-evidence-identity-content-not-history.md) — verdict pure function of tree + gate set
 - [`MANIFESTO.md`](../MANIFESTO.md) — dogfood and gate thesis
-- [`integrity/PRINCIPLES.md`](../integrity/PRINCIPLES.md) — P2, P3, P7
+- [ADR 0068](0068-hard-gates-complete-incomplete.md) — P2, P3, P7

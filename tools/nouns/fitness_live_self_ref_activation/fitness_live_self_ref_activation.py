@@ -10,6 +10,9 @@ from pathlib import Path
 
 from nouns.mandated_paths.mandated_paths import git_changed_paths
 from nouns.release_probe.release_probe import ProbeFailure
+from nouns.release_tags.release_tags import last_release_merge_base
+
+# nlc:decision-point=last-release-comparison-base
 from nouns.planit_identity.planit_identity import CANONICAL_PATH, REGISTRY_REL, content_hash, load_registry
 from nouns.self_ref_set.self_ref_set import STAGING_PREFIX, derive_self_ref_set
 
@@ -28,26 +31,13 @@ def _hub_repo(root: Path) -> bool:
     return is_hub_repo(root)
 
 
-def _base_paths(root: Path) -> set[str]:
-    proc = subprocess.run(
-        ["git", "merge-base", "HEAD", "origin/release/v0.4.0"],
-        cwd=str(root),
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    base = proc.stdout.strip() if proc.returncode == 0 and proc.stdout.strip() else ""
+def _base_paths(root: Path) -> set[str] | None:
+    try:
+        base = last_release_merge_base(root)
+    except ProbeFailure:
+        return None
     if not base:
-        proc = subprocess.run(
-            ["git", "rev-parse", "HEAD"],
-            cwd=str(root),
-            capture_output=True,
-            text=True,
-            check=False,
-        )
-        base = proc.stdout.strip()
-    if not base:
-        return set()
+        return None
     listed = subprocess.run(
         ["git", "ls-tree", "-r", "--name-only", base],
         cwd=str(root),
@@ -90,6 +80,8 @@ def _registry_matches(root: Path) -> bool:
 
 def _is_bootstrap(root: Path) -> bool:
     base = _base_paths(root)
+    if base is None:
+        return False
     current = _current_paths(root)
     return any(marker in current and marker not in base for marker in BOOTSTRAP_MARKERS)
 

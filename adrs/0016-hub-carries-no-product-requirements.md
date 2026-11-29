@@ -1,6 +1,8 @@
 # [ADR](../docs/TERMS.md#adr) 0016 — [Hub](../docs/TERMS.md#hub) carries no product requirements (UC19 retired)
 
 - Status: Accepted
+- Revision: 2
+- Decision-point: no-built-in-compliance
 - Date: 2026-09-20
 - Deciders: Human manager
 - Class: F (product boundary)

@@ -123,6 +123,6 @@ See [`content-types/HOW-TO-ADD.md`](../content-types/HOW-TO-ADD.md) for the inde
 - [`CONTRIBUTION.md`](CONTRIBUTION.md) — [shared docs standard](../docs/TERMS.md#shared-docs-standard), [Contribution Gate](../docs/TERMS.md#contribution-gate)
 - [`GATE.md`](GATE.md) — [gate](../docs/TERMS.md#gate) [noun](../docs/TERMS.md#noun), [G1–G4](../docs/TERMS.md#g1g4) fitness bar
 - [`BOUNDARY.md`](BOUNDARY.md) — [boundary](../docs/TERMS.md#boundary) and [handoff](../docs/TERMS.md#handoff) nouns
-- [`PRINCIPLES.md`](PRINCIPLES.md) — practice [integrity](../docs/TERMS.md#integrity) principles
+- [ADR 0001](../adrs/0001-zero-variance-integrity.md) / [ADR 0067](../adrs/0067-zero-variance-actions.md)–[ADR 0072](../adrs/0072-promote-only-when-bindable.md)
 - [`../content-types/HOW-TO-ADD.md`](../content-types/HOW-TO-ADD.md) — [type recipe](../docs/TERMS.md#type-recipe) index
 - [`../CHARTER.md`](../CHARTER.md) §5.8 — practice [integrity](../docs/TERMS.md#integrity) rules

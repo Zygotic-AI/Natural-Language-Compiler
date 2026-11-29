@@ -195,7 +195,7 @@
     },
     "0052": {
       "gate": "tools/fitness-adr-owner-sidecar.py",
-      "fixture": "tools/fixtures/owner-ratification-sidecar/accepted-doc-no-sidecar.md"
+      "fixture": "tools/assert-unsigned-codified-does-not-bind-fails.py"
     },
     "0054": {
       "gate": "tools/fitness-skill-author-check-presence.py",
@@ -222,8 +222,192 @@
       "fixture": "tools/assert-install-local-dispatch-passes.py"
     },
     "0061": {
-      "gate": "tools/nouns/nlc_release_tag_gate/nlc_release_tag_gate.py",
-      "fixture": "tools/assert-tag-digest-signature-required-fails.py"
+      "gate": "tools/fitness-release-readiness.py",
+      "fixture": "tools/assert-open-milestone-issue-fails.py"
+    },
+    "0062": {
+      "gate": "tools/fitness-constraint-stack.py",
+      "fixture": "tools/assert-unsigned-codified-does-not-bind-fails.py"
+    },
+    "0063": {
+      "gate": "tools/fitness-adr-decision-point-register.py",
+      "fixture": "tools/assert-adr-decision-point-overlap-fails.py"
+    },
+    "0064": {
+      "gate": "tools/fitness-lifecycle-state-headers.py",
+      "fixture": "tools/assert-work-queue-json-not-ssot-fails.py"
+    },
+    "0065": {
+      "gate": "tools/fitness-type-dependency.py",
+      "fixture": "tools/assert-state-walk-child-drop-fails.py"
+    },
+    "0066": {
+      "gate": "tools/fitness-last-release.py",
+      "fixture": "tools/assert-last-release-hardcoded-base-fails.py"
+    },
+    "0067": {
+      "gate": "tools/fitness-charter-r-id-adr.py",
+      "fixture": "tools/assert-charter-r-id-adr-fails.py"
+    },
+    "0068": {
+      "gate": "tools/fitness-charter-r-id-adr.py",
+      "fixture": "tools/assert-charter-r-id-adr-fails.py"
+    },
+    "0069": {
+      "gate": "tools/fitness-charter-r-id-adr.py",
+      "fixture": "tools/assert-charter-r-id-adr-fails.py"
+    },
+    "0070": {
+      "gate": "tools/fitness-charter-r-id-adr.py",
+      "fixture": "tools/assert-charter-r-id-adr-fails.py"
+    },
+    "0071": {
+      "gate": "tools/fitness-charter-r-id-adr.py",
+      "fixture": "tools/assert-charter-r-id-adr-fails.py"
+    },
+    "0072": {
+      "gate": "tools/fitness-charter-r-id-adr.py",
+      "fixture": "tools/assert-charter-r-id-adr-fails.py"
+    },
+    "0073": {
+      "gate": "tools/fitness-adr-0025-rca-packet.py",
+      "fixture": "tools/assert-rca-depth-second-owner-fails.py"
+    },
+    "0074": {
+      "gate": "tools/fitness-adr-0025-rca-packet.py",
+      "fixture": "tools/assert-rca-depth-second-owner-fails.py"
+    },
+    "0075": {
+      "gate": "tools/fitness-adr-0025-rca-packet.py",
+      "fixture": "tools/assert-rca-depth-second-owner-fails.py"
+    },
+    "0076": {
+      "gate": "tools/fitness-charter-r-id-adr.py",
+      "fixture": "tools/assert-charter-r-id-adr-fails.py"
+    },
+    "0077": {
+      "gate": "tools/fitness-charter-r-id-adr.py",
+      "fixture": "tools/assert-charter-r-id-adr-fails.py"
+    },
+    "0078": {
+      "gate": "tools/fitness-charter-r-id-adr.py",
+      "fixture": "tools/assert-charter-r-id-adr-fails.py"
+    },
+    "0079": {
+      "gate": "tools/fitness-charter-r-id-adr.py",
+      "fixture": "tools/assert-charter-r-id-adr-fails.py"
+    },
+    "0080": {
+      "gate": "tools/fitness-charter-r-id-adr.py",
+      "fixture": "tools/assert-charter-r-id-adr-fails.py"
+    },
+    "0081": {
+      "gate": "tools/fitness-charter-r-id-adr.py",
+      "fixture": "tools/assert-charter-r-id-adr-fails.py"
+    },
+    "0082": {
+      "gate": "tools/fitness-charter-r-id-adr.py",
+      "fixture": "tools/assert-charter-r-id-adr-fails.py"
+    },
+    "0083": {
+      "gate": "tools/fitness-charter-r-id-adr.py",
+      "fixture": "tools/assert-charter-r-id-adr-fails.py"
+    },
+    "0084": {
+      "gate": "tools/fitness-charter-r-id-adr.py",
+      "fixture": "tools/assert-charter-r-id-adr-fails.py"
+    },
+    "0085": {
+      "gate": "tools/fitness-charter-r-id-adr.py",
+      "fixture": "tools/assert-charter-r-id-adr-fails.py"
+    },
+    "0086": {
+      "gate": "tools/fitness-charter-r-id-adr.py",
+      "fixture": "tools/assert-charter-r-id-adr-fails.py"
+    },
+    "0087": {
+      "gate": "tools/fitness-charter-r-id-adr.py",
+      "fixture": "tools/assert-charter-r-id-adr-fails.py"
+    },
+    "0088": {
+      "gate": "tools/fitness-charter-r-id-adr.py",
+      "fixture": "tools/assert-charter-r-id-adr-fails.py"
+    },
+    "0089": {
+      "gate": "tools/fitness-charter-r-id-adr.py",
+      "fixture": "tools/assert-charter-r-id-adr-fails.py"
+    },
+    "0090": {
+      "gate": "tools/fitness-charter-r-id-adr.py",
+      "fixture": "tools/assert-charter-r-id-adr-fails.py"
+    },
+    "0091": {
+      "gate": "tools/fitness-charter-r-id-adr.py",
+      "fixture": "tools/assert-charter-r-id-adr-fails.py"
+    },
+    "0092": {
+      "gate": "tools/fitness-charter-r-id-adr.py",
+      "fixture": "tools/assert-charter-r-id-adr-fails.py"
+    },
+    "0093": {
+      "gate": "tools/fitness-charter-r-id-adr.py",
+      "fixture": "tools/assert-charter-r-id-adr-fails.py"
+    },
+    "0094": {
+      "gate": "tools/fitness-charter-r-id-adr.py",
+      "fixture": "tools/assert-charter-r-id-adr-fails.py"
+    },
+    "0095": {
+      "gate": "tools/fitness-charter-r-id-adr.py",
+      "fixture": "tools/assert-charter-r-id-adr-fails.py"
+    },
+    "0096": {
+      "gate": "tools/fitness-charter-r-id-adr.py",
+      "fixture": "tools/assert-charter-r-id-adr-fails.py"
+    },
+    "0097": {
+      "gate": "tools/fitness-charter-r-id-adr.py",
+      "fixture": "tools/assert-charter-r-id-adr-fails.py"
+    },
+    "0098": {
+      "gate": "tools/fitness-charter-r-id-adr.py",
+      "fixture": "tools/assert-charter-r-id-adr-fails.py"
+    },
+    "0099": {
+      "gate": "tools/fitness-agent-noun-structure.py",
+      "fixture": "tools/assert-agent-noun-structure-passes.py"
+    },
+    "0100": {
+      "gate": "tools/fitness-agent-noun-structure.py",
+      "fixture": "tools/assert-agent-noun-structure-passes.py"
+    },
+    "0101": {
+      "gate": "tools/fitness-agent-noun-structure.py",
+      "fixture": "tools/assert-agent-noun-structure-passes.py"
+    },
+    "0102": {
+      "gate": "tools/fitness-agent-noun-structure.py",
+      "fixture": "tools/assert-agent-noun-structure-passes.py"
+    },
+    "0103": {
+      "gate": "tools/fitness-mandate-inheritance.py",
+      "fixture": "tools/assert-mandate-skill-without-registry-fails.py"
+    },
+    "0104": {
+      "gate": "tools/fitness-goal-write-hook.py",
+      "fixture": "tools/assert-goal-write-hook-landmine-passes.py"
+    },
+    "0105": {
+      "gate": "tools/fitness-adr-0024-binder.py",
+      "fixture": "tools/assert-charter-r-id-adr-fails.py"
+    },
+    "0106": {
+      "gate": "tools/fitness-adr-0024-binder.py",
+      "fixture": "tools/assert-charter-r-id-adr-fails.py"
+    },
+    "0107": {
+      "gate": "tools/fitness-mandate-inheritance.py",
+      "fixture": "tools/assert-evidence-identity-sha-mismatch-fails.py"
     }
   },
   "constraints": {
@@ -279,7 +463,7 @@
       "check": "fitness-gate-set-manifest",
       "known_bad": "KB-SG2-closure-member"
     },
-    "0051:L82": {
+    "0051:L83": {
       "check": "fitness-gate-set-manifest",
       "known_bad": "KB-SG2-closure-member"
     },
@@ -315,35 +499,35 @@
       "check": "fitness-gate-set-manifest",
       "known_bad": "KB-SG2-closure-member"
     },
-    "0051:L109": {
+    "0051:L111": {
       "check": "C3",
       "known_bad": "KB-brief-forbid"
     },
-    "0051:REJ-115": {
+    "0051:REJ-117": {
       "check": "C4",
       "known_bad": "KB-check-on-check"
     },
-    "0051:REJ-116": {
+    "0051:REJ-118": {
       "check": "C1",
       "known_bad": "KB-SG1-exit"
     },
-    "0051:REJ-117": {
+    "0051:REJ-119": {
       "check": "C6",
       "known_bad": "GAP-0051-unsigned"
     },
-    "0051:REJ-118": {
+    "0051:REJ-120": {
       "check": "C1",
       "known_bad": "GAP-self-declared-diff"
     },
-    "0052:L10": {
+    "0052:L11": {
       "check": "C6",
       "known_bad": "GAP-0051-unsigned"
     },
-    "0052:L16": {
+    "0052:L18": {
       "check": "fitness-adr-owner-sidecar",
       "known_bad": "KB-0052-unsigned"
     },
-    "0052:L28": {
+    "0052:L30": {
       "check": "fitness-adr-owner-sidecar",
       "known_bad": "KB-0052-unsigned"
     },
@@ -375,17 +559,29 @@
       "check": "fitness-adr-owner-sidecar",
       "known_bad": "KB-0052-unsigned"
     },
-    "0052:REJ-69": {
+    "0052:REJ-72": {
       "check": "C6",
       "known_bad": "GAP-0051-unsigned"
     },
-    "0052:REJ-70": {
+    "0052:REJ-73": {
       "check": "C8",
       "known_bad": "KB-write-approval"
     },
-    "0052:REJ-71": {
+    "0052:REJ-74": {
       "check": "C9",
       "known_bad": "KB-retired-trusted"
+    },
+    "0051:DEC-6": {
+      "check": "C1",
+      "known_bad": "GAP-self-declared-scope"
+    },
+    "0052:L43": {
+      "check": "fitness-adr-owner-sidecar",
+      "known_bad": "KB-0052-unsigned"
+    },
+    "0052:REJ-75": {
+      "check": "C6",
+      "known_bad": "GAP-0051-unsigned"
     }
   }
 }

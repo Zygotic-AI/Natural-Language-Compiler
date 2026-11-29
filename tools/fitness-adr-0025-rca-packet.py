@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """ADR 0025 expansion: RCA packet schema + validator wired."""
+
+# nlc:decision-point=rca-depth
 from __future__ import annotations
 
 import sys

@@ -10,6 +10,10 @@ from pathlib import Path
 
 from nouns.gate_set_manifest.gate_set_manifest import MANIFEST_REL
 from nouns.hub_own_produce.hub_own_produce import DEFAULT_BASE_REFS, resolve_merge_base
+from nouns.release_probe.release_probe import ProbeFailure
+from nouns.release_tags.release_tags import last_release_merge_base
+
+# nlc:decision-point=last-release-comparison-base
 from nouns.owner_sidecar.owner_sidecar import (
     TRUSTED_REL,
     OWNER_KEY_REL,
@@ -38,7 +42,12 @@ def _git_show(root: Path, rev: str, rel: str) -> bytes | None:
     return proc.stdout
 
 
-def _merge_base(root: Path, base_ref: str) -> str | None:
+def _merge_base(root: Path, base_ref: str | None) -> str | None:
+    if not base_ref or base_ref == "last-release-on-main":
+        try:
+            return last_release_merge_base(root)
+        except ProbeFailure:
+            return None
     proc = subprocess.run(
         ["git", "merge-base", "HEAD", base_ref],
         cwd=str(root),

@@ -1,8 +1,9 @@
 # [ADR](../docs/TERMS.md#adr) 0021 — [Verify](../docs/TERMS.md#verify) fast (fingerprints) and [verify-deep](../docs/TERMS.md#verify-deep) (full gates)
 
 - Status: Accepted
+- Decision-point: verify-fast-and-deep
 - Date: 2026-11-20
-- Revision: 2
+- Revision: 3
 - Deciders: Human manager
 - Class: F (product UX)
 - Version class of this change: **patch** (wrong client prove before compile; no new requirement)

@@ -1,6 +1,8 @@
 # [ADR](../docs/TERMS.md#adr) 0018 — [Interview](../docs/TERMS.md#interview) the human when input or state is incomplete
 
 - Status: Accepted
+- Revision: 2
+- Decision-point: interview-on-gap
 - Date: 2026-09-20
 - Deciders: Human manager
 - Class: F (product UX)

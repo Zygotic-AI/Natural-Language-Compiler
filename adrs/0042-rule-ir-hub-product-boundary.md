@@ -1,6 +1,8 @@
 # ADR 0042 — Rule IR hub product boundary (ADR 0007)
 
 - Status: Accepted
+- Revision: 2
+- Decision-point: rule-ir-hub-product-boundary
 - Date: 2026-09-23
 - Deciders: Human manager
 - Class: F (product)

@@ -1,8 +1,9 @@
 # ADR 0058 — Harness- and model-agnostic
 
 - Status: Accepted
+- Decision-point: no-harness-hooks
 - Date: 2026-11-07
-- Revision: 1
+- Revision: 2
 - Deciders: Human manager
 - Ratified-by: Human manager (harness- and model-agnostic, 2026-11-07)
 - Class: F (process)
@@ -23,7 +24,7 @@ A soft rule of the form “you may use editor hooks, and if you do not, remember
 
 1. **No harness hooks.** NLC does not ship, require, or rely on editor/harness hooks (Cursor `preToolUse`, `beforeSubmitPrompt`, or the equivalent in any other tool). Compile correctness is enforced on the files in the repo (`./nlc verify` / `./nlc verify-deep` and the generate stamps and gate receipts those commands already check).
 
-2. **No required model or agent provider.** NLC does not name a required model, agent host, or harness. If a commonly used model or harness cannot meet a reasonable compile expectation, the first move is to change NLC. A “not recommended” label is allowed only after that analysis shows the expectation is reasonable and that setup still will not meet it.
+2. **No required model or agent provider** — [ADR 0104](0104-no-required-model.md).
 
 3. **Enabling a harness later is explicit.** A future milestone may add a named harness. That work lands as accepted decisions for that harness, including a check that the harness in use is the one named, and a fail if it is not. Until that milestone, the rule is no hooks.
 

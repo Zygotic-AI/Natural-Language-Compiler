@@ -2,7 +2,7 @@
 
 SSOT for the [Gate](../docs/TERMS.md#gate) [noun](../docs/TERMS.md#noun) in [Boundary-Based Programming](../docs/TERMS.md#bbp). Gates are automated enforcement mechanisms -- binary, [default-closed](../docs/TERMS.md#default-closed), machine-checkable.
 
-Rationale: [charter](../docs/TERMS.md#charter) §16.1 vocabulary, §5.7 enforcement, §5.8 practice [integrity](../docs/TERMS.md#integrity). Related: [`PRINCIPLES.md`](PRINCIPLES.md) P3 (hard gates).
+Rationale: [charter](../docs/TERMS.md#charter) §16.1 vocabulary, §5.7 enforcement, §5.8 practice [integrity](../docs/TERMS.md#integrity). Related: [ADR 0068](../adrs/0068-hard-gates-complete-incomplete.md) P3 (hard gates).
 
 ---
 
@@ -237,7 +237,7 @@ For changes that add or modify gates:
 - [Charter](../docs/TERMS.md#charter) §5.8: Practice [integrity](../docs/TERMS.md#integrity) (zero variance, hard gates)
 - [Charter](../docs/TERMS.md#charter) §16.1: Vocabulary mapping (Gate = automated enforcement; Audit = role-based review)
 - [Charter](../docs/TERMS.md#charter) R30: Every prescribed step or [action](../docs/TERMS.md#action) has a hard [gate](../docs/TERMS.md#gate)
-- [`PRINCIPLES.md`](PRINCIPLES.md) P3: Hard gates (complete/incomplete only)
+- [ADR 0068](../adrs/0068-hard-gates-complete-incomplete.md) P3: Hard gates (complete/incomplete only)
 - [`BOUNDARY.md`](BOUNDARY.md): [Boundary](../docs/TERMS.md#boundary) and [Handoff](../docs/TERMS.md#handoff) nouns; role-bound SOP
 - [`ACTIONS.md`](ACTIONS.md): [Action](../docs/TERMS.md#action) [noun](../docs/TERMS.md#noun); gated [action](../docs/TERMS.md#action) catalog; nesting [rule](../docs/TERMS.md#rule)
 - [`../agents/adversarial-auditor/AGENT.md`](../agents/adversarial-auditor/AGENT.md): Adversarial review role

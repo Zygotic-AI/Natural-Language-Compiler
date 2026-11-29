@@ -4,7 +4,7 @@ Maps every [requirement](../docs/TERMS.md#requirement) in this repo to an [audit
 
 **In-force** means a fail-capable binder exists. Requirements without a binder stay `surface=reference` (still indexed, still have audit ids and audit markdown); they are not promoted to in-force until a binder can fail the change. Do not mark a row `bound` without that binder.
 
-- Principles: [`PRINCIPLES.md`](PRINCIPLES.md)
+- Principles: [ADR 0001](../adrs/0001-zero-variance-integrity.md) and [ADR 0067](../adrs/0067-zero-variance-actions.md)–[ADR 0072](../adrs/0072-promote-only-when-bindable.md)
 - Machine index: [`binding-matrix.json`](binding-matrix.json)
 - Ratified by: [`../adrs/0001-zero-variance-integrity.md`](../adrs/0001-zero-variance-integrity.md)
 
@@ -38,7 +38,7 @@ Maps every [requirement](../docs/TERMS.md#requirement) in this repo to an [audit
 
 ### `A-BINDING-COVERAGE`
 
-- **[Met](../docs/TERMS.md#met):** every [requirement](../docs/TERMS.md#requirement) id published in `CHARTER.md`, `integrity/PRINCIPLES.md`, and accepted ADRs appears as a matrix row with an `audit_id`.
+- **[Met](../docs/TERMS.md#met):** every [requirement](../docs/TERMS.md#requirement) id published in `CHARTER.md` and accepted ADRs appears as a matrix row with an `audit_id`.
 - **Not [met](../docs/TERMS.md#met):** any published [requirement](../docs/TERMS.md#requirement) missing from the matrix or missing `audit_id`.
 - **Report:** list every missing `id`.
 

@@ -2,7 +2,7 @@
 """BBP binding-matrix audits: coverage, unbound list, promote/bindable list.
 
 Input: no argv. Scans hub trees via fixed paths:
-  integrity/binding-matrix.json, CHARTER.md, integrity/PRINCIPLES.md
+  integrity/binding-matrix.json, CHARTER.md
   (no domain/goals scan).
 
 Output: lines among
@@ -48,8 +48,9 @@ def published_ids():
     ids.update(re.findall(r"- \[ \] (C\d+)\.", charter))
     # R26+ may use ### headings or **R26.** after charter amend
     ids.update(re.findall(r"\*\*(R2[6-9]|R3\d)\.\*\*", charter))
-    principles = PRINCIPLES_PATH.read_text()
-    ids.update(re.findall(r"^## (P\d+) —", principles, re.M))
+    if PRINCIPLES_PATH.is_file():
+        principles = PRINCIPLES_PATH.read_text()
+        ids.update(re.findall(r"^## (P\d+) —", principles, re.M))
     return ids
 
 

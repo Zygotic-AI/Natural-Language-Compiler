@@ -1,8 +1,9 @@
 # [ADR](../docs/TERMS.md#adr) 0015 — Distribution: [version store](../docs/TERMS.md#version-store), [lock file](../docs/TERMS.md#lock-file), two layouts
 
 - Status: Accepted
+- Decision-point: distribution-lock-version-store
 - Date: 2026-09-20
-- Revision: 2
+- Revision: 3
 - Amended-by: [ADR 0061](0061-release-in-seven-steps.md) (revision 2)
 - Deciders: Human manager
 - Class: F (process / distribution)

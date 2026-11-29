@@ -74,6 +74,8 @@
     "fitness-adr-history.py",
     "fitness-constraint-stack.py",
     "fitness-adr-decision-point-register.py",
+    "fitness-last-release.py",
+    "fitness-charter-r-id-adr.py",
     "fitness-lifecycle-state-headers.py",
     "fitness-type-dependency.py",
     "fitness-release-readiness.py"

@@ -51,7 +51,10 @@
       }
     },
     "certified_by": { "type": "string" },
-    "recorded_at": { "type": "string" }
+    "recorded_at": { "type": "string" },
+    "nlc_boundary_stop": { "type": "boolean" },
+    "beyond_nlc_repo": { "type": "boolean" },
+    "upstream_offer": { "enum": ["a", "b", "c", ""] }
   },
   "additionalProperties": true
 }

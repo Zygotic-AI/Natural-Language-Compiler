@@ -73,4 +73,45 @@ Deciders are role names (CG-R4). Who holds a role is attribution (`CONTRIBUTORS.
 | [`0063-adr-decision-point-register.md`](0063-adr-decision-point-register.md) | One named decision point per ADR; overlap fails | Proposed |
 | [`0064-lifecycle-state-in-document-header.md`](0064-lifecycle-state-in-document-header.md) | Lifecycle state lives in the document header | Proposed |
 | [`0065-type-dependency-and-upward-walk.md`](0065-type-dependency-and-upward-walk.md) | Type-dependency file and upward fingerprint walk | Proposed |
+| [`0066-last-release-comparison-base.md`](0066-last-release-comparison-base.md) | Last-release comparison base | Proposed |
+| [`0067-zero-variance-actions.md`](0067-zero-variance-actions.md) | Zero variance | Proposed |
+| [`0068-hard-gates-complete-incomplete.md`](0068-hard-gates-complete-incomplete.md) | Hard gates | Proposed |
+| [`0069-hard-boundary-io.md`](0069-hard-boundary-io.md) | Hard boundary I/O | Proposed |
+| [`0070-binary-requirement-audits.md`](0070-binary-requirement-audits.md) | Binary requirement audits | Proposed |
+| [`0071-binding-matrix-unbound-fails.md`](0071-binding-matrix-unbound-fails.md) | Binding matrix unbound fails | Proposed |
+| [`0072-promote-only-when-bindable.md`](0072-promote-only-when-bindable.md) | Promote only when bindable | Proposed |
+| [`0073-rca-no-blame.md`](0073-rca-no-blame.md) | RCA names a process, not a person | Proposed |
+| [`0074-rca-fix-at-failed-level.md`](0074-rca-fix-at-failed-level.md) | RCA fix at the failed level | Proposed |
+| [`0075-rca-patch-emit-is-defect.md`](0075-rca-patch-emit-is-defect.md) | Patching emit without process change is a defect | Proposed |
+| [`0076-charter-r2-cross-noun-is-goal.md`](0076-charter-r2-cross-noun-is-goal.md) | Charter R2 | Proposed |
+| [`0077-charter-r3-no-glue-on-convenient-noun.md`](0077-charter-r3-no-glue-on-convenient-noun.md) | Charter R3 | Proposed |
+| [`0078-charter-r4-verb-needs-adjectives.md`](0078-charter-r4-verb-needs-adjectives.md) | Charter R4 | Proposed |
+| [`0079-charter-r5-noun-fields-private.md`](0079-charter-r5-noun-fields-private.md) | Charter R5 | Proposed |
+| [`0080-charter-r6-mutation-via-public-verb.md`](0080-charter-r6-mutation-via-public-verb.md) | Charter R6 | Proposed |
+| [`0081-charter-r7-nouns-never-call-goals.md`](0081-charter-r7-nouns-never-call-goals.md) | Charter R7 | Proposed |
+| [`0082-charter-r8-goals-read-snapshots.md`](0082-charter-r8-goals-read-snapshots.md) | Charter R8 | Proposed |
+| [`0083-charter-r10-noun-verb-contracts.md`](0083-charter-r10-noun-verb-contracts.md) | Charter R10 | Proposed |
+| [`0084-charter-r11-one-definition-per-meaning.md`](0084-charter-r11-one-definition-per-meaning.md) | Charter R11 | Proposed |
+| [`0085-charter-r12-contracts-versioned.md`](0085-charter-r12-contracts-versioned.md) | Charter R12 | Proposed |
+| [`0086-charter-r14-goal-calls-via-public-contract.md`](0086-charter-r14-goal-calls-via-public-contract.md) | Charter R14 | Proposed |
+| [`0087-charter-r15-shared-logic-on-noun.md`](0087-charter-r15-shared-logic-on-noun.md) | Charter R15 | Proposed |
+| [`0088-charter-r16-goal-is-use-case.md`](0088-charter-r16-goal-is-use-case.md) | Charter R16 | Proposed |
+| [`0089-charter-r17-no-workflow-citizen.md`](0089-charter-r17-no-workflow-citizen.md) | Charter R17 | Proposed |
+| [`0090-charter-r18-compensation-in-calling-goal.md`](0090-charter-r18-compensation-in-calling-goal.md) | Charter R18 | Proposed |
+| [`0091-charter-r19-no-hand-authored-exec-graph.md`](0091-charter-r19-no-hand-authored-exec-graph.md) | Charter R19 | Proposed |
+| [`0092-charter-r21-generated-impact.md`](0092-charter-r21-generated-impact.md) | Charter R21 | Proposed |
+| [`0093-charter-r22-superseded-adrs-marked.md`](0093-charter-r22-superseded-adrs-marked.md) | Charter R22 | Proposed |
+| [`0094-charter-r23-gate-noun-field-writes.md`](0094-charter-r23-gate-noun-field-writes.md) | Charter R23 | Proposed |
+| [`0095-charter-r24-gate-copied-adjectives.md`](0095-charter-r24-gate-copied-adjectives.md) | Charter R24 | Proposed |
+| [`0096-charter-r25-noun-adjective-tests.md`](0096-charter-r25-noun-adjective-tests.md) | Charter R25 | Proposed |
+| [`0097-charter-r32-taint-one-boundary.md`](0097-charter-r32-taint-one-boundary.md) | Charter R32 | Proposed |
+| [`0098-charter-r33-no-escape-hatch-mutation.md`](0098-charter-r33-no-escape-hatch-mutation.md) | Charter R33 | Proposed |
+| [`0099-agent-noun-package-structure.md`](0099-agent-noun-package-structure.md) | Agent noun package structure | Proposed |
+| [`0100-produce-not-audit.md`](0100-produce-not-audit.md) | Produce is not audit | Proposed |
+| [`0101-audit-roles-no-shipping.md`](0101-audit-roles-no-shipping.md) | Audit roles have no shipping authority | Proposed |
+| [`0102-charter-systems-section.md`](0102-charter-systems-section.md) | Charter systems section | Proposed |
+| [`0103-mandate-inheritance.md`](0103-mandate-inheritance.md) | Mandate inheritance | Proposed |
+| [`0104-no-required-model.md`](0104-no-required-model.md) | No required model or agent provider | Proposed |
+| [`0105-two-rule-corpora.md`](0105-two-rule-corpora.md) | Two rule corpora | Proposed |
+| [`0106-bind-or-remove-published-rule.md`](0106-bind-or-remove-published-rule.md) | Bind or remove | Proposed |
 

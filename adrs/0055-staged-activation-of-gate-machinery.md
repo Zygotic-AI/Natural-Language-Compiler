@@ -2,7 +2,7 @@
 
 - Status: Proposed
 - Date: 2026-11-27
-- Revision: 4
+- Revision: 5
 - Deciders: Human manager
 - Class: F (integrity / hub produce)
 - Decision-point: staged-gate-activation
@@ -29,7 +29,7 @@ The product owner: tools are staged and swapped under the **one release signatur
 
 5. **Live-member refuse.** Any change to a live self-ref member outside an activation commit is refused at produce time and by `python3 tools/fitness-live-self-ref-activation.py`. The first land of this machinery is the **bootstrap** activation (this record + tools + regenerated pins). After those tools exist on the base, bootstrap is not available.
 
-6. **Mandate inheritance.** `python3 tools/derive-mandated-paths.py` is the one derived list of mandated paths. The Skill type recipe, the skill-author checklist (`mandate-pins`), and the release skill import it. Touching a listed path without moving its pins in the same change is a produce-time refuse. A regenerated-but-unsigned manifest is **INCOMPLETE** produce, not a finished step.
+6. **Mandate inheritance** — [ADR 0103](0103-mandate-inheritance.md).
 
 7. **Control-design process.** Planit and the briefing standard require, for any control or gate design, a full lifecycle walkthrough and a known-bad of **legitimate change to the verifier** that must succeed through staging. Those are checked rules (`CONTROL-LIFECYCLE`), not prose only.
 

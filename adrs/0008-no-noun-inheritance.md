@@ -1,6 +1,8 @@
 # [ADR](../docs/TERMS.md#adr) 0008 — Nouns do not inherit nouns
 
 - Status: Accepted
+- Revision: 2
+- Decision-point: no-noun-inheritance
 - Date: 2026-09-16
 - Deciders: Human manager
 - Class: F (charter extension)

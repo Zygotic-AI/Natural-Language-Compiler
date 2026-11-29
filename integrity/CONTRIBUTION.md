@@ -177,7 +177,7 @@ The [Contribution Gate](../docs/TERMS.md#contribution-gate) cannot evaluate whet
 
 ### Second Fixture: add-ADR with Person Names
 
-**Scenario:** A producer contributes `adrs/0099-new-decision.md` with:
+**Scenario:** A producer contributes `adrs/0107-new-decision.md` with:
 - Correct path pattern
 - [ADR](../docs/TERMS.md#adr) [type recipe](../docs/TERMS.md#type-recipe) steps followed
 - `Deciders: Jane Doe, Bob Smith` (person named as decision actor)
@@ -228,7 +228,7 @@ For any contribution (add-X) to this repository:
 - [`LEXICON.md`](LEXICON.md) — locked definitions (Action, Content type, Type recipe, Contribution Gate, etc.)
 - [`GATE.md`](GATE.md) — [gate](../docs/TERMS.md#gate) [noun](../docs/TERMS.md#noun), [G1–G4](../docs/TERMS.md#g1g4) fitness bar, incomplete-packet hunt
 - [`BOUNDARY.md`](BOUNDARY.md) — [boundary](../docs/TERMS.md#boundary) and [handoff](../docs/TERMS.md#handoff) nouns
-- [`PRINCIPLES.md`](PRINCIPLES.md) — practice [integrity](../docs/TERMS.md#integrity) principles (P1–P7)
+- [ADR 0001](../adrs/0001-zero-variance-integrity.md) and [ADR 0067](../adrs/0067-zero-variance-actions.md)–[ADR 0072](../adrs/0072-promote-only-when-bindable.md) — practice [integrity](../docs/TERMS.md#integrity)
 - [`../content-types/HOW-TO-ADD.md`](../content-types/HOW-TO-ADD.md) — [type recipe](../docs/TERMS.md#type-recipe) index
 - [`../CHARTER.md`](../CHARTER.md) §5.8 — practice [integrity](../docs/TERMS.md#integrity) rules
 - [`../CHARTER.md`](../CHARTER.md) R22 — superseded ADRs in `adrs/history/`; other superseded content marked, not deleted

@@ -1,6 +1,8 @@
 # [ADR](../docs/TERMS.md#adr) 0002 — Scope of P2 (zero variance)
 
 - Status: Accepted
+- Revision: 2
+- Decision-point: p2-scope
 - Date: 2026-09-04
 - Deciders: owner
 - Class: F (charter clarification)
@@ -9,7 +11,7 @@
 
 P2 currently reads as “every [action](../docs/TERMS.md#action) that changes an adopting [BBP](../docs/TERMS.md#bbp) system is prescribed.” That is correct for this [hub](../docs/TERMS.md#hub)’s [requirement](../docs/TERMS.md#requirement) loop and for class A/B (and D/E/F) gates. Applied to all coding motion it becomes governance under a new name. Agents need prescribed boundaries, not a script for every keystroke.
 
-[ADR](../docs/TERMS.md#adr) 0001 decision 2 and `integrity/PRINCIPLES.md` P2 can be over-read as: every edit is a gated procedure.
+[ADR](../docs/TERMS.md#adr) 0067 (R35) can be over-read as: every edit is a gated procedure.
 
 ## Decision
 

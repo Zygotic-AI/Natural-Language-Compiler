@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """ADR 0063 overlap check."""
+
+# nlc:decision-point=adr-decision-point-register
 from __future__ import annotations
 
 import sys

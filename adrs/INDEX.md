@@ -77,6 +77,47 @@ See [ADR 0029](0029-adr-lineage-active-set-and-bind-snapshot.md) and [ADR 0059](
 | 0063 | 2026-11-27 | one named decision point per ADR | active | — | L-0063 |
 | 0064 | 2026-11-27 | lifecycle state lives in the document header | active | — | L-0064 |
 | 0065 | 2026-11-27 | type-dependency file and upward state walk | active | — | L-0065 |
+| 0066 | 2026-11-28 | last-release comparison base | active | — | L-0066 |
+| 0067 | 2026-11-28 | zero variance (R35) | active | — | L-0067 |
+| 0068 | 2026-11-28 | hard gates (R30) | active | — | L-0068 |
+| 0069 | 2026-11-28 | hard boundary I/O (R31) | active | — | L-0069 |
+| 0070 | 2026-11-28 | binary requirement audits (R27) | active | — | L-0070 |
+| 0071 | 2026-11-28 | binding matrix unbound fails (R28) | active | — | L-0071 |
+| 0072 | 2026-11-28 | promote only when bindable (R29) | active | — | L-0072 |
+| 0073 | 2026-11-28 | RCA names a process not a person | active | — | L-0073 |
+| 0074 | 2026-11-28 | RCA fix at the failed level | active | — | L-0074 |
+| 0075 | 2026-11-28 | patching emit without process change is a defect | active | — | L-0075 |
+| 0076 | 2026-11-28 | charter R2 | active | — | L-0076 |
+| 0077 | 2026-11-28 | charter R3 | active | — | L-0077 |
+| 0078 | 2026-11-28 | charter R4 | active | — | L-0078 |
+| 0079 | 2026-11-28 | charter R5 | active | — | L-0079 |
+| 0080 | 2026-11-28 | charter R6 | active | — | L-0080 |
+| 0081 | 2026-11-28 | charter R7 | active | — | L-0081 |
+| 0082 | 2026-11-28 | charter R8 | active | — | L-0082 |
+| 0083 | 2026-11-28 | charter R10 | active | — | L-0083 |
+| 0084 | 2026-11-28 | charter R11 | active | — | L-0084 |
+| 0085 | 2026-11-28 | charter R12 | active | — | L-0085 |
+| 0086 | 2026-11-28 | charter R14 | active | — | L-0086 |
+| 0087 | 2026-11-28 | charter R15 | active | — | L-0087 |
+| 0088 | 2026-11-28 | charter R16 | active | — | L-0088 |
+| 0089 | 2026-11-28 | charter R17 | active | — | L-0089 |
+| 0090 | 2026-11-28 | charter R18 | active | — | L-0090 |
+| 0091 | 2026-11-28 | charter R19 | active | — | L-0091 |
+| 0092 | 2026-11-28 | charter R21 | active | — | L-0092 |
+| 0093 | 2026-11-28 | charter R22 | active | — | L-0093 |
+| 0094 | 2026-11-28 | charter R23 | active | — | L-0094 |
+| 0095 | 2026-11-28 | charter R24 | active | — | L-0095 |
+| 0096 | 2026-11-28 | charter R25 | active | — | L-0096 |
+| 0097 | 2026-11-28 | charter R32 | active | — | L-0097 |
+| 0098 | 2026-11-28 | charter R33 | active | — | L-0098 |
+| 0099 | 2026-11-28 | agent noun package structure | active | — | L-0099 |
+| 0100 | 2026-11-28 | produce is not audit | active | — | L-0100 |
+| 0101 | 2026-11-28 | audit roles have no shipping authority | active | — | L-0101 |
+| 0102 | 2026-11-28 | charter systems section | active | — | L-0102 |
+| 0103 | 2026-11-28 | mandate inheritance | active | — | L-0103 |
+| 0104 | 2026-11-28 | no required model or agent provider | active | — | L-0104 |
+| 0105 | 2026-11-28 | two rule corpora | active | — | L-0105 |
+| 0106 | 2026-11-28 | bind or remove published rule | active | — | L-0106 |
 
 ## Lineage format
 

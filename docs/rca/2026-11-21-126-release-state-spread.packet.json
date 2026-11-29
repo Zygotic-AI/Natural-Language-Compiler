@@ -325,6 +325,9 @@
    "tools/pr-offer-gate.py"
   ]
  },
+ "nlc_boundary_stop": true,
+ "beyond_nlc_repo": true,
+ "upstream_offer": "a",
  "certified_by": "role:producer-session; root confirmed by the owner (card answer t2423s9053) after Kai's independent challenge",
  "recorded_at": "2026-11-21",
  "queue_id": "RCA-126-RELEASE-STATE-SPREAD"

@@ -1,5 +1,8 @@
 # ADR 0030 — Pipeline wiring (X1/X2/X3/X5/X6)
 
+- Status: Accepted
+- Revision: 2
+- Decision-point: pipeline-wiring-order
 ## Status
 Accepted.
 

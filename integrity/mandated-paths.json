@@ -429,7 +429,8 @@
       "gate_set_manifest"
     ],
     "adrs/0027-emit-from-prose.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0027-emit-from-prose.md.asc": [
       "gate_set_manifest"
@@ -441,7 +442,8 @@
       "gate_set_manifest"
     ],
     "adrs/0030-pipeline-wiring.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0030-pipeline-wiring.md.asc": [
       "gate_set_manifest"
@@ -625,6 +627,129 @@
     "adrs/0065-type-dependency-and-upward-walk.md": [
       "gate_set_manifest"
     ],
+    "adrs/0066-last-release-comparison-base.md": [
+      "gate_set_manifest"
+    ],
+    "adrs/0067-zero-variance-actions.md": [
+      "gate_set_manifest"
+    ],
+    "adrs/0068-hard-gates-complete-incomplete.md": [
+      "gate_set_manifest"
+    ],
+    "adrs/0069-hard-boundary-io.md": [
+      "gate_set_manifest"
+    ],
+    "adrs/0070-binary-requirement-audits.md": [
+      "gate_set_manifest"
+    ],
+    "adrs/0071-binding-matrix-unbound-fails.md": [
+      "gate_set_manifest"
+    ],
+    "adrs/0072-promote-only-when-bindable.md": [
+      "gate_set_manifest"
+    ],
+    "adrs/0073-rca-no-blame.md": [
+      "gate_set_manifest"
+    ],
+    "adrs/0074-rca-fix-at-failed-level.md": [
+      "gate_set_manifest"
+    ],
+    "adrs/0075-rca-patch-emit-is-defect.md": [
+      "gate_set_manifest"
+    ],
+    "adrs/0076-charter-r2-cross-noun-is-goal.md": [
+      "gate_set_manifest"
+    ],
+    "adrs/0077-charter-r3-no-glue-on-convenient-noun.md": [
+      "gate_set_manifest"
+    ],
+    "adrs/0078-charter-r4-verb-needs-adjectives.md": [
+      "gate_set_manifest"
+    ],
+    "adrs/0079-charter-r5-noun-fields-private.md": [
+      "gate_set_manifest"
+    ],
+    "adrs/0080-charter-r6-mutation-via-public-verb.md": [
+      "gate_set_manifest"
+    ],
+    "adrs/0081-charter-r7-nouns-never-call-goals.md": [
+      "gate_set_manifest"
+    ],
+    "adrs/0082-charter-r8-goals-read-snapshots.md": [
+      "gate_set_manifest"
+    ],
+    "adrs/0083-charter-r10-noun-verb-contracts.md": [
+      "gate_set_manifest"
+    ],
+    "adrs/0084-charter-r11-one-definition-per-meaning.md": [
+      "gate_set_manifest"
+    ],
+    "adrs/0085-charter-r12-contracts-versioned.md": [
+      "gate_set_manifest"
+    ],
+    "adrs/0086-charter-r14-goal-calls-via-public-contract.md": [
+      "gate_set_manifest"
+    ],
+    "adrs/0087-charter-r15-shared-logic-on-noun.md": [
+      "gate_set_manifest"
+    ],
+    "adrs/0088-charter-r16-goal-is-use-case.md": [
+      "gate_set_manifest"
+    ],
+    "adrs/0089-charter-r17-no-workflow-citizen.md": [
+      "gate_set_manifest"
+    ],
+    "adrs/0090-charter-r18-compensation-in-calling-goal.md": [
+      "gate_set_manifest"
+    ],
+    "adrs/0091-charter-r19-no-hand-authored-exec-graph.md": [
+      "gate_set_manifest"
+    ],
+    "adrs/0092-charter-r21-generated-impact.md": [
+      "gate_set_manifest"
+    ],
+    "adrs/0093-charter-r22-superseded-adrs-marked.md": [
+      "gate_set_manifest"
+    ],
+    "adrs/0094-charter-r23-gate-noun-field-writes.md": [
+      "gate_set_manifest"
+    ],
+    "adrs/0095-charter-r24-gate-copied-adjectives.md": [
+      "gate_set_manifest"
+    ],
+    "adrs/0096-charter-r25-noun-adjective-tests.md": [
+      "gate_set_manifest"
+    ],
+    "adrs/0097-charter-r32-taint-one-boundary.md": [
+      "gate_set_manifest"
+    ],
+    "adrs/0098-charter-r33-no-escape-hatch-mutation.md": [
+      "gate_set_manifest"
+    ],
+    "adrs/0099-agent-noun-package-structure.md": [
+      "gate_set_manifest"
+    ],
+    "adrs/0100-produce-not-audit.md": [
+      "gate_set_manifest"
+    ],
+    "adrs/0101-audit-roles-no-shipping.md": [
+      "gate_set_manifest"
+    ],
+    "adrs/0102-charter-systems-section.md": [
+      "gate_set_manifest"
+    ],
+    "adrs/0103-mandate-inheritance.md": [
+      "gate_set_manifest"
+    ],
+    "adrs/0104-no-required-model.md": [
+      "gate_set_manifest"
+    ],
+    "adrs/0105-two-rule-corpora.md": [
+      "gate_set_manifest"
+    ],
+    "adrs/0106-bind-or-remove-published-rule.md": [
+      "gate_set_manifest"
+    ],
     "adrs/ACTIVE.md": [
       "gate_set_manifest"
     ],
@@ -637,7 +762,43 @@
     "adrs/README.md": [
       "gate_set_manifest"
     ],
+    "adrs/history/0001-zero-variance-integrity-1.md": [
+      "gate_set_manifest",
+      "owner_sidecar"
+    ],
+    "adrs/history/0002-p2-scope-1.md": [
+      "gate_set_manifest",
+      "owner_sidecar"
+    ],
+    "adrs/history/0003-systems-extension-agent-nouns-1.md": [
+      "gate_set_manifest",
+      "owner_sidecar"
+    ],
+    "adrs/history/0004-produce-fitness-handoff-1.md": [
+      "gate_set_manifest",
+      "owner_sidecar"
+    ],
+    "adrs/history/0005-ssot-exit-evidence-1.md": [
+      "gate_set_manifest",
+      "owner_sidecar"
+    ],
+    "adrs/history/0006-contract-change-notice-1.md": [
+      "gate_set_manifest",
+      "owner_sidecar"
+    ],
     "adrs/history/0007-tags-primitives-reduced-adrs-1.md": [
+      "gate_set_manifest",
+      "owner_sidecar"
+    ],
+    "adrs/history/0008-no-noun-inheritance-1.md": [
+      "gate_set_manifest",
+      "owner_sidecar"
+    ],
+    "adrs/history/0009-primitive-interior-functions-1.md": [
+      "gate_set_manifest",
+      "owner_sidecar"
+    ],
+    "adrs/history/0010-gate-after-every-generate-1.md": [
       "gate_set_manifest",
       "owner_sidecar"
     ],
@@ -649,6 +810,14 @@
       "gate_set_manifest",
       "owner_sidecar"
     ],
+    "adrs/history/0013-requirements-preflight-1.md": [
+      "gate_set_manifest",
+      "owner_sidecar"
+    ],
+    "adrs/history/0014-semver-upgrade-steps-and-noop-migrations-1.md": [
+      "gate_set_manifest",
+      "owner_sidecar"
+    ],
     "adrs/history/0015-distribution-lock-and-version-store-1.md": [
       "gate_set_manifest",
       "owner_sidecar"
@@ -656,11 +825,35 @@
     "adrs/history/0015-distribution-lock-and-version-store-1.md.asc": [
       "gate_set_manifest"
     ],
+    "adrs/history/0015-distribution-lock-and-version-store-2.md": [
+      "gate_set_manifest",
+      "owner_sidecar"
+    ],
+    "adrs/history/0016-hub-carries-no-product-requirements-1.md": [
+      "gate_set_manifest",
+      "owner_sidecar"
+    ],
+    "adrs/history/0017-human-command-surface-1.md": [
+      "gate_set_manifest",
+      "owner_sidecar"
+    ],
+    "adrs/history/0018-human-cli-interview-on-gap-1.md": [
+      "gate_set_manifest",
+      "owner_sidecar"
+    ],
     "adrs/history/0019-guided-orchestration-1.md": [
       "gate_set_manifest",
       "owner_sidecar"
     ],
+    "adrs/history/0020-human-vs-agent-commands-1.md": [
+      "gate_set_manifest",
+      "owner_sidecar"
+    ],
     "adrs/history/0021-verify-fast-and-deep-1.md": [
+      "gate_set_manifest",
+      "owner_sidecar"
+    ],
+    "adrs/history/0021-verify-fast-and-deep-2.md": [
       "gate_set_manifest",
       "owner_sidecar"
     ],
@@ -671,6 +864,10 @@
     "adrs/history/0022-hub-release-fail-early-1.md.asc": [
       "gate_set_manifest"
     ],
+    "adrs/history/0023-rule-instance-trace-and-instant-audit-scope-1.md": [
+      "gate_set_manifest",
+      "owner_sidecar"
+    ],
     "adrs/history/0024-nlc-factory-spine-1.md": [
       "gate_set_manifest",
       "owner_sidecar"
@@ -680,6 +877,17 @@
       "owner_sidecar"
     ],
     "adrs/history/0025-belief-no-blame-climb-1.md.asc": [
+      "gate_set_manifest"
+    ],
+    "adrs/history/0025-belief-no-blame-climb-2.md": [
+      "gate_set_manifest",
+      "owner_sidecar"
+    ],
+    "adrs/history/0026-promote-x1-x3-runners-1.md": [
+      "gate_set_manifest",
+      "owner_sidecar"
+    ],
+    "adrs/history/0027-emit-from-prose-1.md": [
       "gate_set_manifest"
     ],
     "adrs/history/0028-closed-atomic-verb-set-and-policy-adr-lineage-1.md": [
@@ -702,11 +910,38 @@
     "adrs/history/0029-adr-lineage-active-set-and-bind-snapshot-2.md": [
       "gate_set_manifest"
     ],
+    "adrs/history/0030-pipeline-wiring-1.md": [
+      "gate_set_manifest"
+    ],
+    "adrs/history/0031-charter-ratification-program-1.md": [
+      "gate_set_manifest",
+      "owner_sidecar"
+    ],
+    "adrs/history/0032-charter-ownership-and-mutation-1.md": [
+      "gate_set_manifest",
+      "owner_sidecar"
+    ],
+    "adrs/history/0033-charter-contracts-1.md": [
+      "gate_set_manifest",
+      "owner_sidecar"
+    ],
+    "adrs/history/0034-charter-goal-shape-and-composition-1.md": [
+      "gate_set_manifest",
+      "owner_sidecar"
+    ],
     "adrs/history/0035-charter-knowledge-and-enforcement-1.md": [
       "gate_set_manifest",
       "owner_sidecar"
     ],
     "adrs/history/0036-inference-only-human-surface-1.md": [
+      "gate_set_manifest",
+      "owner_sidecar"
+    ],
+    "adrs/history/0037-charter-non-r-surfaces-1.md": [
+      "gate_set_manifest",
+      "owner_sidecar"
+    ],
+    "adrs/history/0038-no-memory-in-process-1.md": [
       "gate_set_manifest",
       "owner_sidecar"
     ],
@@ -727,6 +962,22 @@
     ],
     "adrs/history/0040-process-preflight-remediation-1.md.asc": [
       "gate_set_manifest"
+    ],
+    "adrs/history/0040-process-preflight-remediation-2.md": [
+      "gate_set_manifest",
+      "owner_sidecar"
+    ],
+    "adrs/history/0041-product-completion-scope-1.md": [
+      "gate_set_manifest",
+      "owner_sidecar"
+    ],
+    "adrs/history/0042-rule-ir-hub-product-boundary-1.md": [
+      "gate_set_manifest",
+      "owner_sidecar"
+    ],
+    "adrs/history/0043-uc14-composable-adopt-boundary-1.md": [
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/history/0044-hub-release-production-trunk-1.md": [
       "gate_set_manifest",
@@ -783,6 +1034,10 @@
     "adrs/history/0050-evidence-identity-content-not-history-1.md.asc": [
       "gate_set_manifest"
     ],
+    "adrs/history/0050-evidence-identity-content-not-history-2.md": [
+      "gate_set_manifest",
+      "owner_sidecar"
+    ],
     "adrs/history/0051-hub-own-produce-principles-1.md": [
       "gate_set_manifest",
       "owner_sidecar"
@@ -815,6 +1070,10 @@
     "adrs/history/0053-0051-0052-text-retrofit-1.md.asc": [
       "gate_set_manifest"
     ],
+    "adrs/history/0054-published-skill-author-contract-1.md": [
+      "gate_set_manifest",
+      "owner_sidecar"
+    ],
     "adrs/history/0055-staged-activation-of-gate-machinery-1.md": [
       "gate_set_manifest",
       "owner_sidecar"
@@ -845,11 +1104,19 @@
       "gate_set_manifest",
       "owner_sidecar"
     ],
+    "adrs/history/0058-harness-and-model-agnostic-1.md": [
+      "gate_set_manifest",
+      "owner_sidecar"
+    ],
     "adrs/history/0059-adr-revision-and-history-1.md": [
       "gate_set_manifest",
       "owner_sidecar"
     ],
     "adrs/history/0059-adr-revision-and-history-2.md": [
+      "gate_set_manifest",
+      "owner_sidecar"
+    ],
+    "adrs/history/0060-install-scope-and-path-dispatch-1.md": [
       "gate_set_manifest",
       "owner_sidecar"
     ],
@@ -1434,9 +1701,6 @@
       "gate_set_manifest"
     ],
     "integrity/LEXICON.md": [
-      "gate_set_manifest"
-    ],
-    "integrity/PRINCIPLES.md": [
       "gate_set_manifest"
     ],
     "integrity/QUALITY_METRIC.md": [
@@ -2048,6 +2312,9 @@
     "tools/assert-adr-approval-mismatch-fails.py": [
       "gate_set_manifest"
     ],
+    "tools/assert-adr-decision-point-overlap-fails.py": [
+      "gate_set_manifest"
+    ],
     "tools/assert-adr-detached-sig-fails.py": [
       "gate_set_manifest"
     ],
@@ -2163,6 +2430,9 @@
       "gate_set_manifest"
     ],
     "tools/assert-changed-missing-fails.py": [
+      "gate_set_manifest"
+    ],
+    "tools/assert-charter-r-id-adr-fails.py": [
       "gate_set_manifest"
     ],
     "tools/assert-content-only-change-does-not-trip-gate-set-signature-passes.py": [
@@ -2315,6 +2585,9 @@
     "tools/assert-landmine-file-change-triggers-landmine-passes.py": [
       "gate_set_manifest"
     ],
+    "tools/assert-last-release-hardcoded-base-fails.py": [
+      "gate_set_manifest"
+    ],
     "tools/assert-live-self-ref-direct-edit-fails.py": [
       "gate_set_manifest"
     ],
@@ -2424,6 +2697,9 @@
       "gate_set_manifest"
     ],
     "tools/assert-r4-mention-fails.py": [
+      "gate_set_manifest"
+    ],
+    "tools/assert-rca-depth-second-owner-fails.py": [
       "gate_set_manifest"
     ],
     "tools/assert-rca-packet-blame-fails.py": [
@@ -2648,6 +2924,9 @@
     "tools/assert-work-queue-json-not-ssot-fails.py": [
       "gate_set_manifest"
     ],
+    "tools/assert-workflow-implements-fails.py": [
+      "gate_set_manifest"
+    ],
     "tools/audit-binding-matrix.py": [
       "gate_set_manifest"
     ],
@@ -2813,6 +3092,9 @@
     "tools/fitness-charter-nlc-door.py": [
       "gate_set_manifest"
     ],
+    "tools/fitness-charter-r-id-adr.py": [
+      "gate_set_manifest"
+    ],
     "tools/fitness-check-inputs-declaration.py": [
       "gate_set_manifest"
     ],
@@ -2949,6 +3231,9 @@
       "gate_set_manifest"
     ],
     "tools/fitness-known-bad-ssot.py": [
+      "gate_set_manifest"
+    ],
+    "tools/fitness-last-release.py": [
       "gate_set_manifest"
     ],
     "tools/fitness-lifecycle-state-headers.py": [
@@ -6714,6 +6999,12 @@
       "gate_set_manifest"
     ],
     "tools/nouns/charter_corpus_pointer/schemas/verbs.schema.json": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/charter_r_id_adr/__init__.py": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/charter_r_id_adr/charter_r_id_adr.py": [
       "gate_set_manifest"
     ],
     "tools/nouns/check_inputs/README.md": [

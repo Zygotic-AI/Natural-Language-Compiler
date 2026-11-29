@@ -21,6 +21,7 @@ NET = ROOT / "examples" / "rca-packet-net-additive"
 KNOWN_BAD = (
     (NET / "kb1-c1-rev8.json", ("failed_level must be one of", "domain_definition must pin", "fix must be an object")),
     (NET / "kb2-s07.json", ("fix adds 1 and retires 0",)),
+    (NET / "kb3-no-upstream-offer.json", ("beyond_nlc_repo requires upstream_offer",)),
 )
 # RCA packets recorded on or after the #126 RCA are graded by the fix-net rules; older packets are history.
 EFFECTIVE = "2026-11-21"

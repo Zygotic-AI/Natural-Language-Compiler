@@ -313,8 +313,8 @@ def fails_git_changed_paths() -> int:
 def passes_git_changed_paths() -> int:
     from nouns.mandated_paths.mandated_paths import git_changed_paths
 
-    runner = _scripted([_proc(0, SHA + "\n"), _proc(0, "a.py\n"), _proc(0, ""), _proc(0, "")])
-    paths = git_changed_paths(ROOT, runner=runner)
+    runner = _scripted([_proc(0, "a.py\n"), _proc(0, ""), _proc(0, "")])
+    paths = git_changed_paths(ROOT, base=SHA, runner=runner)
     if paths != ["a.py"]:
         return _fail(f"expected [a.py] got {paths}")
     return _ok("git-changed-paths known-good")

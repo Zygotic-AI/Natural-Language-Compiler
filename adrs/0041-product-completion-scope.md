@@ -1,6 +1,8 @@
 # ADR 0041 — Hub product completion scope SSOT
 
 - Status: Accepted
+- Revision: 2
+- Decision-point: hub-pack-registry
 - Date: 2026-09-23
 - Deciders: Human manager
 - Class: F (process / product)

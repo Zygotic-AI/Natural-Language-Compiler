@@ -33,7 +33,13 @@ def _scratch_hub() -> Path:
         capture_output=True,
     )
     subprocess.run(
-        ["git", "update-ref", "refs/remotes/origin/release/v0.4.0", "HEAD"],
+        ["git", "update-ref", "refs/remotes/origin/main", "HEAD"],
+        cwd=dest,
+        check=True,
+        capture_output=True,
+    )
+    subprocess.run(
+        ["git", "tag", "v0.0.0"],
         cwd=dest,
         check=True,
         capture_output=True,

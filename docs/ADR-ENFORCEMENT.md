@@ -61,6 +61,14 @@ Every **Accepted** [ADR](../adrs/README.md) must map to **runnable** binders (to
 | 0063 | `fitness-adr-decision-point-register.py` | bound |
 | 0064 | `fitness-lifecycle-state-headers.py` + `assert-work-queue-json-not-ssot-fails.py` | bound |
 | 0065 | `fitness-type-dependency.py` + `assert-state-walk-child-drop-fails.py` | bound |
+| 0066 | `fitness-last-release.py` + `assert-last-release-hardcoded-base-fails.py` | bound |
+| 0067–0072 | `fitness-charter-r-id-adr.py` + `assert-charter-r-id-adr-fails.py` | bound |
+| 0073–0075 | `fitness-adr-0025-rca-packet.py` + `assert-rca-depth-second-owner-fails.py` | bound |
+| 0076–0098 | `fitness-charter-r-id-adr.py` + `assert-charter-r-id-adr-fails.py` | bound |
+| 0099–0102 | `fitness-agent-noun-structure.py` + `assert-agent-noun-structure-passes.py` | bound |
+| 0103 | `fitness-mandate-inheritance.py` + `assert-mandate-skill-without-registry-fails.py` | bound |
+| 0104 | `fitness-goal-write-hook.py` + `assert-goal-write-hook-landmine-passes.py` | bound |
+| 0105–0106 | `fitness-adr-0024-binder.py` + `fitness-charter-r-id-adr.py` | bound |
 
 **0007/0009:** semantic rule application and the verb-to-primitive inventory are bound. The pan-return landmine and the inventory mismatch landmine are the failing fixtures. ADR 0023 marker emit stays bound via `rule-emit` / `goal-scaffold` / verify audit.
 

@@ -2,7 +2,7 @@
 
 - Status: Proposed
 - Date: 2026-11-27
-- Revision: 2
+- Revision: 3
 - Deciders: Human manager
 - Class: F (process)
 - Corpus: nlc
@@ -16,8 +16,8 @@ Unbound prose is not a [rule](../docs/TERMS.md#rule). [Emit](../docs/TERMS.md#co
 
 ## Decision
 
-1. **One [ADR](../docs/TERMS.md#adr) list** in a repo. Two [rule](../docs/TERMS.md#rule) corpora: `nlc` (process) and `bba` (emit shape). [BBP](../docs/TERMS.md#bbp) is a BBA profile, not a third corpus. The **names** of BBP and BBA shapes are [ADR 0048](0048-executable-shape.md).
-2. **Bind or remove.** A published [rule](../docs/TERMS.md#rule) or [ADR](../docs/TERMS.md#adr) has testable [gates](../docs/TERMS.md#gate) or is deleted. Parked is legal only as a bound gap row.
+1. Two corpora — [ADR 0105](0105-two-rule-corpora.md).
+2. Bind or remove — [ADR 0106](0106-bind-or-remove-published-rule.md).
 3. A **[rule](../docs/TERMS.md#rule)** is an adopted if/then: **condition** (`if`) + **obligation** (`then`) + **[gate](../docs/TERMS.md#gate)**.
 4. **Pipeline**
    1. Plan
@@ -28,7 +28,7 @@ Unbound prose is not a [rule](../docs/TERMS.md#rule). [Emit](../docs/TERMS.md#co
    6. [Audit](../docs/TERMS.md#audit) the emit — every emit has an audit
    7. [Gates](../docs/TERMS.md#gate) of the ADRs bound to that action — [default-closed](../docs/TERMS.md#default-closed), immediately after emit
 5. Emit does **not** select [rules](../docs/TERMS.md#rule) from corpora. Selection is plan → actions → ADR bindings → reverse audit.
-6. Existing Charter **R** / **C** / **P** ids are tagged in [`integrity/rule-corpus.json`](../integrity/rule-corpus.json). No new **R** id in this ADR (R27).
+6. Corpus tags for R / C / P ids — [ADR 0105](0105-two-rule-corpora.md).
 
 ## Consequences
 

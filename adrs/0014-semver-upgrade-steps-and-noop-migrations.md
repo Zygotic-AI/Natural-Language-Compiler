@@ -1,6 +1,8 @@
 # [ADR](../docs/TERMS.md#adr) 0014 — Semver upgrade steps; explicit no-op migrations
 
 - Status: Accepted
+- Revision: 2
+- Decision-point: semver-upgrade-chain
 - Date: 2026-09-20
 - Deciders: Human manager
 - Class: F (process / distribution)

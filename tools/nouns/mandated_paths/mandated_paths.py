@@ -20,6 +20,9 @@ from nouns.gate_set.gate_set import derive_gate_set_paths
 from nouns.release_probe.release_probe import ProbeFailure, confirmed_text, run_argv
 from nouns.planit_identity.planit_identity import CANONICAL_PATH, REGISTRY_REL, content_hash
 from nouns.self_ref_set.self_ref_set import STAGING_PREFIX
+from nouns.release_tags.release_tags import last_release_merge_base
+
+# nlc:decision-point=last-release-comparison-base
 
 SNAPSHOT_REL = "integrity/mandated-paths.json"
 INSTALL_HASH_REL = "integrity/nlc-install-hashes.json"
@@ -106,12 +109,7 @@ def git_changed_paths(
     names: set[str] = set()
     merge_base = base
     if merge_base is None:
-        proc = run_argv(
-            ["git", "merge-base", "HEAD", "origin/release/v0.4.0"],
-            cwd=root,
-            runner=runner,
-        )
-        merge_base = confirmed_text(proc, empty_ok=False)
+        merge_base = last_release_merge_base(root, runner=runner)
     commands = (
         ["git", "diff", "--name-only", f"{merge_base}...HEAD"],
         ["git", "diff", "--name-only", "--cached"],

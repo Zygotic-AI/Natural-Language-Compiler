@@ -61,7 +61,7 @@ def main() -> int:
     ):
         violations.append("ADR-ENFORCEMENT must list 0024")
 
-    expected = {f"R{n}" for n in range(1, 34)} | {f"C{n}" for n in range(1, 27)}
+    expected = {f"R{n}" for n in range(1, 36) if n != 26} | {f"C{n}" for n in range(1, 27)}
     expected |= {f"P{n}" for n in range(1, 8)}
     if CORPUS.is_file():
         try:

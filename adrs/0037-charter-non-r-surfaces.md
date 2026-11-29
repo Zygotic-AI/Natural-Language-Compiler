@@ -1,6 +1,8 @@
 # ADR 0037 — Charter non-R surfaces (§6 execution order, §16 systems model)
 
 - Status: Accepted
+- Revision: 2
+- Decision-point: charter-non-r-section-ratification
 - Date: 2026-09-23
 - Deciders: Human manager
 - Class: F (process)

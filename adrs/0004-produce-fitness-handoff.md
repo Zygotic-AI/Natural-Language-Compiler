@@ -1,6 +1,8 @@
 # [ADR](../docs/TERMS.md#adr) 0004 — Produce→fitness [handoff](../docs/TERMS.md#handoff) is [default-closed](../docs/TERMS.md#default-closed)
 
 - Status: Accepted
+- Revision: 2
+- Decision-point: produce-package-handoff
 - Date: 2026-09-05
 - Deciders: Human manager; [Quality](../docs/TERMS.md#quality) Architect role; Adversarial auditor role
 - Class: F (charter/agent)

@@ -1,6 +1,8 @@
 # [ADR](../docs/TERMS.md#adr) 0005 — Task/board [SSOT exit evidence](../docs/TERMS.md#ssot-exit-evidence) required in produce packages
 
 - Status: Accepted
+- Revision: 2
+- Decision-point: ssot-exit-evidence
 - Date: 2026-09-05
 - Deciders: Human manager; [Quality](../docs/TERMS.md#quality) Architect role; Adversarial auditor role
 - Class: F (charter/agent)

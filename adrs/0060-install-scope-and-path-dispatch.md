@@ -1,8 +1,9 @@
 # ADR 0060 — Install scope (global or local) and PATH dispatch
 
 - Status: Accepted
+- Decision-point: install-scope-path-dispatch
 - Date: 2026-11-10
-- Revision: 1
+- Revision: 2
 - Deciders: Human manager
 - Ratified-by: Human manager (install into the current repo; PATH commands exec the repo copy, 2026-11-10)
 - Class: E (boundary meaning of where the hub copy lives) + C (install use-case)

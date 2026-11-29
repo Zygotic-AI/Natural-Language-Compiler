@@ -4,7 +4,7 @@
 
 | Path | Role |
 |------|------|
-| [`PRINCIPLES.md`](PRINCIPLES.md) | P1–P7 with binary audits |
+| [ADR 0001](../adrs/0001-zero-variance-integrity.md) / [0067](../adrs/0067-zero-variance-actions.md)–[0072](../adrs/0072-promote-only-when-bindable.md) | P1–P7 / R34–R35 / R27–R31 |
 | [`BOUNDARY.md`](BOUNDARY.md) | [Boundary](../docs/TERMS.md#boundary) + [Handoff](../docs/TERMS.md#handoff) [noun](../docs/TERMS.md#noun) SSOT; role-bound SOP |
 | [`BOUNDED_CONTEXT.md`](BOUNDED_CONTEXT.md) | Bounded Context [noun](../docs/TERMS.md#noun) SSOT; living system-as-is knowledge |
 | [`GATE.md`](GATE.md) | [Gate](../docs/TERMS.md#gate) [noun](../docs/TERMS.md#noun) SSOT (G1–G4, incomplete-packet hunt) |

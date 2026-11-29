@@ -1,6 +1,8 @@
 # ADR 0054 — Published-skill author contract
 
 - Status: Accepted
+- Revision: 2
+- Decision-point: published-skill-author-contract
 - Date: 2026-10-24
 - Deciders: Human manager
 - Class: F (integrity / hub produce)

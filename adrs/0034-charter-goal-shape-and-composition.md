@@ -1,11 +1,13 @@
 # ADR 0034 — Charter goal shape and composition (R13–R19)
 
 - Status: Accepted
+- Decision-point: charter-r13-one-public-entrypoint
+- Revision: 2
 - Date: 2026-09-23
 - Deciders: Human manager
 - Class: A (charter shape)
 - Corpus: bba
-- Ratifies: R13, R14, R15, R16, R17, R18, R19
+- Ratifies: R13
 
 ## Context
 
@@ -13,14 +15,15 @@ Goal shape and composition rules had binders without a dedicated ADR decision tr
 
 ## Decision
 
-Adopt charter §5.4–§5.5:
+R14–R19 live in [ADR 0086](0086-charter-r14-goal-calls-via-public-contract.md)–[ADR 0091](0091-charter-r19-no-hand-authored-exec-graph.md).
+This file keeps **R13** only.
 
-- **R13–R16:** One public entrypoint; call goals only via public contracts; noun-protected logic stays on the noun; goals are use-cases not functions.
-- **R17–R19:** No separate workflow citizen; compensation/retries in the calling goal; no hand-authored duplicate execution graphs.
+
+**R13.** One public entrypoint per goal.
 
 ## Consequences
 
-- Backlog marks R13–R19 ratified by this ADR.
+- Backlog marks R13 ratified by this ADR.
 - Binders unchanged.
 
 ## Rejected

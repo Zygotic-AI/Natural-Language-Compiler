@@ -70,5 +70,46 @@ See [ADR 0029](0029-adr-lineage-active-set-and-bind-snapshot.md).
 | 0063 | L-0063 | ADR decision-point register | 2026-11-27 |
 | 0064 | L-0064 | lifecycle state in document header | 2026-11-27 |
 | 0065 | L-0065 | type-dependency and upward walk | 2026-11-27 |
+| 0066 | L-0066 | last-release comparison base | 2026-11-28 |
+| 0067 | L-0067 | zero variance (R35) | 2026-11-28 |
+| 0068 | L-0068 | hard gates (R30) | 2026-11-28 |
+| 0069 | L-0069 | hard boundary I/O (R31) | 2026-11-28 |
+| 0070 | L-0070 | binary requirement audits (R27) | 2026-11-28 |
+| 0071 | L-0071 | binding matrix unbound fails (R28) | 2026-11-28 |
+| 0072 | L-0072 | promote only when bindable (R29) | 2026-11-28 |
+| 0073 | L-0073 | RCA names a process not a person | 2026-11-28 |
+| 0074 | L-0074 | RCA fix at the failed level | 2026-11-28 |
+| 0075 | L-0075 | patching emit without process change is a defect | 2026-11-28 |
+| 0076 | L-0076 | charter R2 | 2026-11-28 |
+| 0077 | L-0077 | charter R3 | 2026-11-28 |
+| 0078 | L-0078 | charter R4 | 2026-11-28 |
+| 0079 | L-0079 | charter R5 | 2026-11-28 |
+| 0080 | L-0080 | charter R6 | 2026-11-28 |
+| 0081 | L-0081 | charter R7 | 2026-11-28 |
+| 0082 | L-0082 | charter R8 | 2026-11-28 |
+| 0083 | L-0083 | charter R10 | 2026-11-28 |
+| 0084 | L-0084 | charter R11 | 2026-11-28 |
+| 0085 | L-0085 | charter R12 | 2026-11-28 |
+| 0086 | L-0086 | charter R14 | 2026-11-28 |
+| 0087 | L-0087 | charter R15 | 2026-11-28 |
+| 0088 | L-0088 | charter R16 | 2026-11-28 |
+| 0089 | L-0089 | charter R17 | 2026-11-28 |
+| 0090 | L-0090 | charter R18 | 2026-11-28 |
+| 0091 | L-0091 | charter R19 | 2026-11-28 |
+| 0092 | L-0092 | charter R21 | 2026-11-28 |
+| 0093 | L-0093 | charter R22 | 2026-11-28 |
+| 0094 | L-0094 | charter R23 | 2026-11-28 |
+| 0095 | L-0095 | charter R24 | 2026-11-28 |
+| 0096 | L-0096 | charter R25 | 2026-11-28 |
+| 0097 | L-0097 | charter R32 | 2026-11-28 |
+| 0098 | L-0098 | charter R33 | 2026-11-28 |
+| 0099 | L-0099 | agent noun package structure | 2026-11-28 |
+| 0100 | L-0100 | produce is not audit | 2026-11-28 |
+| 0101 | L-0101 | audit roles have no shipping authority | 2026-11-28 |
+| 0102 | L-0102 | charter systems section | 2026-11-28 |
+| 0103 | L-0103 | mandate inheritance | 2026-11-28 |
+| 0104 | L-0104 | no required model | 2026-11-28 |
+| 0105 | L-0105 | two rule corpora | 2026-11-28 |
+| 0106 | L-0106 | bind or remove published rule | 2026-11-28 |
 
 When an ADR is superseded, remove it from this table and add its successor. Update INDEX status in the same change.

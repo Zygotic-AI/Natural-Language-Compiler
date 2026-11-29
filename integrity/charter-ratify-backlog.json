@@ -8,199 +8,205 @@
       "id": "R1",
       "status": "ratified",
       "ratifying_adr": "0032",
-      "notes": "tranche-1"
+      "notes": "one R-id one ADR"
     },
     {
       "id": "R2",
       "status": "ratified",
-      "ratifying_adr": "0032",
-      "notes": "tranche-1"
+      "ratifying_adr": "0076",
+      "notes": "one R-id one ADR"
     },
     {
       "id": "R3",
       "status": "ratified",
-      "ratifying_adr": "0032",
-      "notes": "tranche-1"
+      "ratifying_adr": "0077",
+      "notes": "one R-id one ADR"
     },
     {
       "id": "R4",
       "status": "ratified",
-      "ratifying_adr": "0032",
-      "notes": "tranche-1"
+      "ratifying_adr": "0078",
+      "notes": "one R-id one ADR"
     },
     {
       "id": "R5",
       "status": "ratified",
-      "ratifying_adr": "0032",
-      "notes": "tranche-1"
+      "ratifying_adr": "0079",
+      "notes": "one R-id one ADR"
     },
     {
       "id": "R6",
       "status": "ratified",
-      "ratifying_adr": "0032",
-      "notes": "tranche-1"
+      "ratifying_adr": "0080",
+      "notes": "one R-id one ADR"
     },
     {
       "id": "R7",
       "status": "ratified",
-      "ratifying_adr": "0032",
-      "notes": "tranche-1"
+      "ratifying_adr": "0081",
+      "notes": "one R-id one ADR"
     },
     {
       "id": "R8",
       "status": "ratified",
-      "ratifying_adr": "0032",
-      "notes": "tranche-1"
+      "ratifying_adr": "0082",
+      "notes": "one R-id one ADR"
     },
     {
       "id": "R9",
       "status": "ratified",
       "ratifying_adr": "0033",
-      "notes": "tranche-1"
+      "notes": "one R-id one ADR"
     },
     {
       "id": "R10",
       "status": "ratified",
-      "ratifying_adr": "0033",
-      "notes": "tranche-1"
+      "ratifying_adr": "0083",
+      "notes": "one R-id one ADR"
     },
     {
       "id": "R11",
       "status": "ratified",
-      "ratifying_adr": "0033",
-      "notes": "tranche-1"
+      "ratifying_adr": "0084",
+      "notes": "one R-id one ADR"
     },
     {
       "id": "R12",
       "status": "ratified",
-      "ratifying_adr": "0033",
-      "notes": "tranche-1"
+      "ratifying_adr": "0085",
+      "notes": "one R-id one ADR"
     },
     {
       "id": "R13",
       "status": "ratified",
       "ratifying_adr": "0034",
-      "notes": "tranche-1"
+      "notes": "one R-id one ADR"
     },
     {
       "id": "R14",
       "status": "ratified",
-      "ratifying_adr": "0034",
-      "notes": "tranche-1"
+      "ratifying_adr": "0086",
+      "notes": "one R-id one ADR"
     },
     {
       "id": "R15",
       "status": "ratified",
-      "ratifying_adr": "0034",
-      "notes": "tranche-1"
+      "ratifying_adr": "0087",
+      "notes": "one R-id one ADR"
     },
     {
       "id": "R16",
       "status": "ratified",
-      "ratifying_adr": "0034",
-      "notes": "tranche-1"
+      "ratifying_adr": "0088",
+      "notes": "one R-id one ADR"
     },
     {
       "id": "R17",
       "status": "ratified",
-      "ratifying_adr": "0034",
-      "notes": "tranche-1"
+      "ratifying_adr": "0089",
+      "notes": "one R-id one ADR"
     },
     {
       "id": "R18",
       "status": "ratified",
-      "ratifying_adr": "0034",
-      "notes": "tranche-1"
+      "ratifying_adr": "0090",
+      "notes": "one R-id one ADR"
     },
     {
       "id": "R19",
       "status": "ratified",
-      "ratifying_adr": "0034",
-      "notes": "tranche-1"
+      "ratifying_adr": "0091",
+      "notes": "one R-id one ADR"
     },
     {
       "id": "R20",
       "status": "ratified",
       "ratifying_adr": "0035",
-      "notes": "tranche-1"
+      "notes": "one R-id one ADR"
     },
     {
       "id": "R21",
       "status": "ratified",
-      "ratifying_adr": "0035",
-      "notes": "tranche-1"
+      "ratifying_adr": "0092",
+      "notes": "one R-id one ADR"
     },
     {
       "id": "R22",
       "status": "ratified",
-      "ratifying_adr": "0035",
-      "notes": "tranche-1"
+      "ratifying_adr": "0093",
+      "notes": "one R-id one ADR"
     },
     {
       "id": "R23",
       "status": "ratified",
-      "ratifying_adr": "0035",
-      "notes": "tranche-1"
+      "ratifying_adr": "0094",
+      "notes": "one R-id one ADR"
     },
     {
       "id": "R24",
       "status": "ratified",
-      "ratifying_adr": "0035",
-      "notes": "tranche-1"
+      "ratifying_adr": "0095",
+      "notes": "one R-id one ADR"
     },
     {
       "id": "R25",
       "status": "ratified",
-      "ratifying_adr": "0035",
-      "notes": "tranche-1"
-    },
-    {
-      "id": "R26",
-      "status": "ratified",
-      "ratifying_adr": "0001",
-      "notes": "ADR 0001 integrity"
+      "ratifying_adr": "0096",
+      "notes": "one R-id one ADR"
     },
     {
       "id": "R27",
       "status": "ratified",
-      "ratifying_adr": "0001",
-      "notes": "ADR 0001 integrity"
+      "ratifying_adr": "0070",
+      "notes": "one R-id one ADR"
     },
     {
       "id": "R28",
       "status": "ratified",
-      "ratifying_adr": "0001",
-      "notes": "ADR 0001 integrity"
+      "ratifying_adr": "0071",
+      "notes": "one R-id one ADR"
     },
     {
       "id": "R29",
       "status": "ratified",
-      "ratifying_adr": "0001",
-      "notes": "ADR 0001 integrity"
+      "ratifying_adr": "0072",
+      "notes": "one R-id one ADR"
     },
     {
       "id": "R30",
       "status": "ratified",
-      "ratifying_adr": "0001",
-      "notes": "ADR 0001 integrity"
+      "ratifying_adr": "0068",
+      "notes": "one R-id one ADR"
     },
     {
       "id": "R31",
       "status": "ratified",
-      "ratifying_adr": "0001",
-      "notes": "ADR 0001 integrity"
+      "ratifying_adr": "0069",
+      "notes": "one R-id one ADR"
     },
     {
       "id": "R32",
       "status": "ratified",
-      "ratifying_adr": "0035",
-      "notes": "tranche-1"
+      "ratifying_adr": "0097",
+      "notes": "one R-id one ADR"
     },
     {
       "id": "R33",
       "status": "ratified",
-      "ratifying_adr": "0035",
-      "notes": "tranche-1"
+      "ratifying_adr": "0098",
+      "notes": "one R-id one ADR"
+    },
+    {
+      "id": "R34",
+      "status": "ratified",
+      "ratifying_adr": "0001",
+      "notes": "one R-id one ADR"
+    },
+    {
+      "id": "R35",
+      "status": "ratified",
+      "ratifying_adr": "0067",
+      "notes": "one R-id one ADR"
     }
   ],
   "open_count": 0,
@@ -209,13 +215,13 @@
       "id": "process-section-6-order",
       "status": "ratified",
       "ratifying_adr": "0037",
-      "notes": "§6 → ADR 0010/0019/0024/0030 + Planit"
+      "notes": "\u00a76 \u2192 ADR 0010/0019/0024/0030 + Planit"
     },
     {
       "id": "systems-section-16-ship-roles",
       "status": "ratified",
       "ratifying_adr": "0037",
-      "notes": "§16 → ADR 0003/0004/0005/0020/0021 + VERIFY-AND-SHIP"
+      "notes": "\u00a716 \u2192 ADR 0003/0004/0005/0020/0021 + VERIFY-AND-SHIP"
     }
   ]
 }

@@ -191,6 +191,6 @@ For changes that add or modify Bounded Contexts:
 - [Charter](../docs/TERMS.md#charter) §16: Systems model — [agent nouns](../docs/TERMS.md#agent-noun), [boundary](../docs/TERMS.md#boundary) artifacts
 - [`BOUNDARY.md`](BOUNDARY.md): [Boundary](../docs/TERMS.md#boundary) [noun](../docs/TERMS.md#noun) — stages that own adjectives
 - [`GATE.md`](GATE.md): [Gate](../docs/TERMS.md#gate) [noun](../docs/TERMS.md#noun) — binary enforcement checkpoints
-- [`PRINCIPLES.md`](PRINCIPLES.md): P4 — hard [boundary](../docs/TERMS.md#boundary) I/O declarations
+- [ADR 0069](../adrs/0069-hard-boundary-io.md): P4 — hard [boundary](../docs/TERMS.md#boundary) I/O declarations
 - [`../DESCRIBE.md`](../DESCRIBE.md): Project memory file — durable facts for agents
 - [`../adrs/`](../adrs/): Decision records — why X was chosen over Y

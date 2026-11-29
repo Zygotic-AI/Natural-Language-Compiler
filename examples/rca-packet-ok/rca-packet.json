@@ -21,10 +21,13 @@
   },
   "certified_by": "role:human-manager",
   "recorded_at": "2026-09-23",
+  "nlc_boundary_stop": true,
+  "beyond_nlc_repo": false,
+  "upstream_offer": "",
   "failed_level": "Standard",
   "domain_definition": {
     "path": "adrs/0021-verify-fast-and-deep.md",
-    "sha256": "438045253198bc22abb53d31f38d5876ab4bc8861aaa16f9ed64343edda93c91"
+    "sha256": "35bbeffe3f6a7c45b06804faf209dc28a1ea811d696b889ba9cb37f0447a685a"
   },
   "fix": {
     "level": "Standard",

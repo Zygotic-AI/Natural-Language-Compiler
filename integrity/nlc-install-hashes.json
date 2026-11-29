@@ -3,7 +3,7 @@
   "files": {
     "scripts/install.sh": "a96049b4e8276344b7dac521820e6c5e62608dc286dcf4e1a83606fc83bd843b",
     "scripts/install.ps1": "fee265cd40e51410f9f8987d878796420bd954b84851937e393fe9ecab3c7e96",
-    "CHARTER.md": "235d76054a74a87ea1bcbb36b9062e2a8ba6d2483737feeff83635e3a269ed6b",
+    "CHARTER.md": "6208f650842419f52ca06b548f92807991557113aff75e8466a5d1d13c61039c",
     "tools/ci_fitness.py": "790298b9486a842c48158139d05a27514c2d698b17a8a02d3d76d27ca5f0d69a",
     "tools/ci-fitness.ps1": "44169448bfb5625af1a4bb66d8994ff2101dc8cc0dd1f8edea11d69af1514ac8",
     "tools/nlc_requirements.py": "71053b4596bef7192b260ad3cd8dfb118428b9b35ad80e954dae74e879dc151d",

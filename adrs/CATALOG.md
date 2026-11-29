@@ -69,3 +69,44 @@ See [ADR 0029](0029-adr-lineage-active-set-and-bind-snapshot.md).
 | 0063 | One named decision point per ADR; overlap fails | active | L-0063 |
 | 0064 | Lifecycle state lives in the document header | active | L-0064 |
 | 0065 | Type-dependency file and upward fingerprint walk | active | L-0065 |
+| 0066 | Last-release comparison base is newest v*.*.* tag on main | active | L-0066 |
+| 0067 | Zero variance (R35) | active | L-0067 |
+| 0068 | Hard gates complete/incomplete (R30) | active | L-0068 |
+| 0069 | Hard boundary I/O (R31) | active | L-0069 |
+| 0070 | Binary requirement audits (R27) | active | L-0070 |
+| 0071 | Binding matrix unbound fails (R28) | active | L-0071 |
+| 0072 | Promote only when bindable (R29) | active | L-0072 |
+| 0073 | RCA names a process, not a person | active | L-0073 |
+| 0074 | RCA fix at the failed level | active | L-0074 |
+| 0075 | Patching emit without process change is a defect | active | L-0075 |
+| 0076 | Charter R2 | active | L-0076 |
+| 0077 | Charter R3 | active | L-0077 |
+| 0078 | Charter R4 | active | L-0078 |
+| 0079 | Charter R5 | active | L-0079 |
+| 0080 | Charter R6 | active | L-0080 |
+| 0081 | Charter R7 | active | L-0081 |
+| 0082 | Charter R8 | active | L-0082 |
+| 0083 | Charter R10 | active | L-0083 |
+| 0084 | Charter R11 | active | L-0084 |
+| 0085 | Charter R12 | active | L-0085 |
+| 0086 | Charter R14 | active | L-0086 |
+| 0087 | Charter R15 | active | L-0087 |
+| 0088 | Charter R16 | active | L-0088 |
+| 0089 | Charter R17 | active | L-0089 |
+| 0090 | Charter R18 | active | L-0090 |
+| 0091 | Charter R19 | active | L-0091 |
+| 0092 | Charter R21 | active | L-0092 |
+| 0093 | Charter R22 | active | L-0093 |
+| 0094 | Charter R23 | active | L-0094 |
+| 0095 | Charter R24 | active | L-0095 |
+| 0096 | Charter R25 | active | L-0096 |
+| 0097 | Charter R32 | active | L-0097 |
+| 0098 | Charter R33 | active | L-0098 |
+| 0099 | Agent noun package structure | active | L-0099 |
+| 0100 | Produce is not audit | active | L-0100 |
+| 0101 | Audit roles have no shipping authority | active | L-0101 |
+| 0102 | Charter systems section | active | L-0102 |
+| 0103 | Mandate inheritance | active | L-0103 |
+| 0104 | No required model or agent provider | active | L-0104 |
+| 0105 | Two rule corpora | active | L-0105 |
+| 0106 | Bind or remove published rule | active | L-0106 |

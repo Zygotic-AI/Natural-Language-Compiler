@@ -71,7 +71,7 @@ Edits under `docs/history/`, `docs/rca/`, and `reviews/` are provenance, not gat
 
 | Layer | Id | Statement |
 |---|---|---|
-| **Principle** | Integrity P3 — Hard gates | “Every step and every [action](../docs/TERMS.md#action) has a hard [gate](../docs/TERMS.md#gate). The [gate](../docs/TERMS.md#gate) outcome is only **complete** or **incomplete**.” ([`integrity/PRINCIPLES.md`](../integrity/PRINCIPLES.md) lines 20–22) |
+| **Principle** | Integrity P3 — Hard gates | “Every step and every [action](../docs/TERMS.md#action) has a hard [gate](../docs/TERMS.md#gate). The [gate](../docs/TERMS.md#gate) outcome is only **complete** or **incomplete**.” ([ADR 0068](0068-hard-gates-complete-incomplete.md) lines 20–22) |
 | **Principle** | Charter R30 | “Every prescribed step or [action](../docs/TERMS.md#action) has a hard [gate](../docs/TERMS.md#gate) whose only outcomes are complete or incomplete, with evidence.” ([`CHARTER.md`](../CHARTER.md) line 297) |
 | **Policy** | **P-GATE-SET-RATIFY** | Gate-set member bytes are ratified; content hash change requires human manager receipt before merge. |
 | **Standard** | **S-GATE-SET-REGISTRY** | The in-force registry is the signed gate-set manifest `integrity/gate-set-baseline.manifest.sha256` plus its OpenPGP sidecar. |
@@ -126,4 +126,4 @@ Edits under `docs/history/`, `docs/rca/`, and `reviews/` are provenance, not gat
 - [ADR 0047](history/0047-adr-approval-receipts-1.md) — prior hash-receipt model (superseded)
 - [ADR 0050](0050-evidence-identity-content-not-history.md) — verdict pure function of tree + gate set
 - [`MANIFESTO.md`](../MANIFESTO.md) — dogfood and gate thesis
-- [`integrity/PRINCIPLES.md`](../integrity/PRINCIPLES.md) — P2, P3, P7
+- [ADR 0068](0068-hard-gates-complete-incomplete.md) — P2, P3, P7

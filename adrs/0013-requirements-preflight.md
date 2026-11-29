@@ -1,6 +1,8 @@
 # [ADR](../docs/TERMS.md#adr) 0013 — Requirements preflight (fail fast, list all)
 
 - Status: Accepted
+- Revision: 2
+- Decision-point: requirements-preflight
 - Date: 2026-09-20
 - Deciders: Human manager
 - Class: F (process / tooling)

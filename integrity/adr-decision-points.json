@@ -4,32 +4,32 @@
   "points": [
     {
       "adr": "0001",
-      "decision_point": "ADR-0001",
+      "decision_point": "stand-alone-bbp-branding",
       "path": "adrs/0001-zero-variance-integrity.md"
     },
     {
       "adr": "0002",
-      "decision_point": "ADR-0002",
+      "decision_point": "p2-scope",
       "path": "adrs/0002-p2-scope.md"
     },
     {
       "adr": "0003",
-      "decision_point": "ADR-0003",
+      "decision_point": "systems-bbp-vocabulary",
       "path": "adrs/0003-systems-extension-agent-nouns.md"
     },
     {
       "adr": "0004",
-      "decision_point": "ADR-0004",
+      "decision_point": "produce-package-handoff",
       "path": "adrs/0004-produce-fitness-handoff.md"
     },
     {
       "adr": "0005",
-      "decision_point": "ADR-0005",
+      "decision_point": "ssot-exit-evidence",
       "path": "adrs/0005-ssot-exit-evidence.md"
     },
     {
       "adr": "0006",
-      "decision_point": "ADR-0006",
+      "decision_point": "contract-change-notice-loudness",
       "path": "adrs/0006-contract-change-notice.md"
     },
     {
@@ -39,17 +39,17 @@
     },
     {
       "adr": "0008",
-      "decision_point": "ADR-0008",
+      "decision_point": "no-noun-inheritance",
       "path": "adrs/0008-no-noun-inheritance.md"
     },
     {
       "adr": "0009",
-      "decision_point": "ADR-0009",
+      "decision_point": "primitive-interior-functions",
       "path": "adrs/0009-primitive-interior-functions.md"
     },
     {
       "adr": "0010",
-      "decision_point": "ADR-0010",
+      "decision_point": "gate-after-every-generate",
       "path": "adrs/0010-gate-after-every-generate.md"
     },
     {
@@ -64,32 +64,32 @@
     },
     {
       "adr": "0013",
-      "decision_point": "ADR-0013",
+      "decision_point": "requirements-preflight",
       "path": "adrs/0013-requirements-preflight.md"
     },
     {
       "adr": "0014",
-      "decision_point": "ADR-0014",
+      "decision_point": "semver-upgrade-chain",
       "path": "adrs/0014-semver-upgrade-steps-and-noop-migrations.md"
     },
     {
       "adr": "0015",
-      "decision_point": "ADR-0015",
+      "decision_point": "distribution-lock-version-store",
       "path": "adrs/0015-distribution-lock-and-version-store.md"
     },
     {
       "adr": "0016",
-      "decision_point": "ADR-0016",
+      "decision_point": "no-built-in-compliance",
       "path": "adrs/0016-hub-carries-no-product-requirements.md"
     },
     {
       "adr": "0017",
-      "decision_point": "ADR-0017",
+      "decision_point": "jargon-free-human-surface",
       "path": "adrs/0017-human-command-surface.md"
     },
     {
       "adr": "0018",
-      "decision_point": "ADR-0018",
+      "decision_point": "interview-on-gap",
       "path": "adrs/0018-human-cli-interview-on-gap.md"
     },
     {
@@ -99,17 +99,17 @@
     },
     {
       "adr": "0020",
-      "decision_point": "ADR-0020",
+      "decision_point": "human-shell-vs-agent-tools",
       "path": "adrs/0020-human-vs-agent-commands.md"
     },
     {
       "adr": "0021",
-      "decision_point": "ADR-0021",
+      "decision_point": "verify-fast-and-deep",
       "path": "adrs/0021-verify-fast-and-deep.md"
     },
     {
       "adr": "0023",
-      "decision_point": "ADR-0023",
+      "decision_point": "rule-instance-trace",
       "path": "adrs/0023-rule-instance-trace-and-instant-audit-scope.md"
     },
     {
@@ -119,17 +119,17 @@
     },
     {
       "adr": "0025",
-      "decision_point": "ADR-0025",
+      "decision_point": "rca-depth",
       "path": "adrs/0025-belief-no-blame-climb.md"
     },
     {
       "adr": "0026",
-      "decision_point": "ADR-0026",
+      "decision_point": "pipeline-x-runners",
       "path": "adrs/0026-promote-x1-x3-runners.md"
     },
     {
       "adr": "0027",
-      "decision_point": "ADR-0027",
+      "decision_point": "emit-from-prose",
       "path": "adrs/0027-emit-from-prose.md"
     },
     {
@@ -144,32 +144,32 @@
     },
     {
       "adr": "0030",
-      "decision_point": "ADR-0030",
+      "decision_point": "pipeline-wiring-order",
       "path": "adrs/0030-pipeline-wiring.md"
     },
     {
       "adr": "0031",
-      "decision_point": "ADR-0031",
+      "decision_point": "charter-ratification-program",
       "path": "adrs/0031-charter-ratification-program.md"
     },
     {
       "adr": "0032",
-      "decision_point": "ADR-0032",
+      "decision_point": "charter-r1-noun-rule-home",
       "path": "adrs/0032-charter-ownership-and-mutation.md"
     },
     {
       "adr": "0033",
-      "decision_point": "ADR-0033",
+      "decision_point": "charter-r9-goal-entrypoint-contracts",
       "path": "adrs/0033-charter-contracts.md"
     },
     {
       "adr": "0034",
-      "decision_point": "ADR-0034",
+      "decision_point": "charter-r13-one-public-entrypoint",
       "path": "adrs/0034-charter-goal-shape-and-composition.md"
     },
     {
       "adr": "0035",
-      "decision_point": "charter-r20-r25-r32-r33",
+      "decision_point": "charter-r20-charter-contracts-code-agree",
       "path": "adrs/0035-charter-knowledge-and-enforcement.md"
     },
     {
@@ -179,12 +179,12 @@
     },
     {
       "adr": "0037",
-      "decision_point": "ADR-0037",
+      "decision_point": "charter-non-r-section-ratification",
       "path": "adrs/0037-charter-non-r-surfaces.md"
     },
     {
       "adr": "0038",
-      "decision_point": "ADR-0038",
+      "decision_point": "no-memory-in-process",
       "path": "adrs/0038-no-memory-in-process.md"
     },
     {
@@ -194,22 +194,22 @@
     },
     {
       "adr": "0040",
-      "decision_point": "ADR-0040",
+      "decision_point": "process-preflight-remediation",
       "path": "adrs/0040-process-preflight-remediation.md"
     },
     {
       "adr": "0041",
-      "decision_point": "ADR-0041",
+      "decision_point": "hub-pack-registry",
       "path": "adrs/0041-product-completion-scope.md"
     },
     {
       "adr": "0042",
-      "decision_point": "ADR-0042",
+      "decision_point": "rule-ir-hub-product-boundary",
       "path": "adrs/0042-rule-ir-hub-product-boundary.md"
     },
     {
       "adr": "0043",
-      "decision_point": "ADR-0043",
+      "decision_point": "uc14-composable-adopt-boundary",
       "path": "adrs/0043-uc14-composable-adopt-boundary.md"
     },
     {
@@ -224,7 +224,7 @@
     },
     {
       "adr": "0050",
-      "decision_point": "ADR-0050",
+      "decision_point": "evidence-identity-content",
       "path": "adrs/0050-evidence-identity-content-not-history.md"
     },
     {
@@ -239,7 +239,7 @@
     },
     {
       "adr": "0054",
-      "decision_point": "ADR-0054",
+      "decision_point": "published-skill-author-contract",
       "path": "adrs/0054-published-skill-author-contract.md"
     },
     {
@@ -254,7 +254,7 @@
     },
     {
       "adr": "0058",
-      "decision_point": "ADR-0058",
+      "decision_point": "no-harness-hooks",
       "path": "adrs/0058-harness-and-model-agnostic.md"
     },
     {
@@ -264,7 +264,7 @@
     },
     {
       "adr": "0060",
-      "decision_point": "ADR-0060",
+      "decision_point": "install-scope-path-dispatch",
       "path": "adrs/0060-install-scope-and-path-dispatch.md"
     },
     {
@@ -291,6 +291,211 @@
       "adr": "0065",
       "decision_point": "lifecycle-state-computation",
       "path": "adrs/0065-type-dependency-and-upward-walk.md"
+    },
+    {
+      "adr": "0066",
+      "decision_point": "last-release-comparison-base",
+      "path": "adrs/0066-last-release-comparison-base.md"
+    },
+    {
+      "adr": "0067",
+      "decision_point": "zero-variance-actions",
+      "path": "adrs/0067-zero-variance-actions.md"
+    },
+    {
+      "adr": "0068",
+      "decision_point": "hard-gates-complete-incomplete",
+      "path": "adrs/0068-hard-gates-complete-incomplete.md"
+    },
+    {
+      "adr": "0069",
+      "decision_point": "hard-boundary-io",
+      "path": "adrs/0069-hard-boundary-io.md"
+    },
+    {
+      "adr": "0070",
+      "decision_point": "binary-requirement-audits",
+      "path": "adrs/0070-binary-requirement-audits.md"
+    },
+    {
+      "adr": "0071",
+      "decision_point": "binding-matrix-unbound-fails",
+      "path": "adrs/0071-binding-matrix-unbound-fails.md"
+    },
+    {
+      "adr": "0072",
+      "decision_point": "promote-only-when-bindable",
+      "path": "adrs/0072-promote-only-when-bindable.md"
+    },
+    {
+      "adr": "0073",
+      "decision_point": "rca-no-blame",
+      "path": "adrs/0073-rca-no-blame.md"
+    },
+    {
+      "adr": "0074",
+      "decision_point": "rca-fix-at-failed-level",
+      "path": "adrs/0074-rca-fix-at-failed-level.md"
+    },
+    {
+      "adr": "0075",
+      "decision_point": "rca-patch-emit-is-defect",
+      "path": "adrs/0075-rca-patch-emit-is-defect.md"
+    },
+    {
+      "adr": "0076",
+      "decision_point": "charter-r2-cross-noun-is-goal",
+      "path": "adrs/0076-charter-r2-cross-noun-is-goal.md"
+    },
+    {
+      "adr": "0077",
+      "decision_point": "charter-r3-no-glue-on-convenient-noun",
+      "path": "adrs/0077-charter-r3-no-glue-on-convenient-noun.md"
+    },
+    {
+      "adr": "0078",
+      "decision_point": "charter-r4-verb-needs-adjectives",
+      "path": "adrs/0078-charter-r4-verb-needs-adjectives.md"
+    },
+    {
+      "adr": "0079",
+      "decision_point": "charter-r5-noun-fields-private",
+      "path": "adrs/0079-charter-r5-noun-fields-private.md"
+    },
+    {
+      "adr": "0080",
+      "decision_point": "charter-r6-mutation-via-public-verb",
+      "path": "adrs/0080-charter-r6-mutation-via-public-verb.md"
+    },
+    {
+      "adr": "0081",
+      "decision_point": "charter-r7-nouns-never-call-goals",
+      "path": "adrs/0081-charter-r7-nouns-never-call-goals.md"
+    },
+    {
+      "adr": "0082",
+      "decision_point": "charter-r8-goals-read-snapshots",
+      "path": "adrs/0082-charter-r8-goals-read-snapshots.md"
+    },
+    {
+      "adr": "0083",
+      "decision_point": "charter-r10-noun-verb-contracts",
+      "path": "adrs/0083-charter-r10-noun-verb-contracts.md"
+    },
+    {
+      "adr": "0084",
+      "decision_point": "charter-r11-one-definition-per-meaning",
+      "path": "adrs/0084-charter-r11-one-definition-per-meaning.md"
+    },
+    {
+      "adr": "0085",
+      "decision_point": "charter-r12-contracts-versioned",
+      "path": "adrs/0085-charter-r12-contracts-versioned.md"
+    },
+    {
+      "adr": "0086",
+      "decision_point": "charter-r14-goal-calls-via-public-contract",
+      "path": "adrs/0086-charter-r14-goal-calls-via-public-contract.md"
+    },
+    {
+      "adr": "0087",
+      "decision_point": "charter-r15-shared-logic-on-noun",
+      "path": "adrs/0087-charter-r15-shared-logic-on-noun.md"
+    },
+    {
+      "adr": "0088",
+      "decision_point": "charter-r16-goal-is-use-case",
+      "path": "adrs/0088-charter-r16-goal-is-use-case.md"
+    },
+    {
+      "adr": "0089",
+      "decision_point": "charter-r17-no-workflow-citizen",
+      "path": "adrs/0089-charter-r17-no-workflow-citizen.md"
+    },
+    {
+      "adr": "0090",
+      "decision_point": "charter-r18-compensation-in-calling-goal",
+      "path": "adrs/0090-charter-r18-compensation-in-calling-goal.md"
+    },
+    {
+      "adr": "0091",
+      "decision_point": "charter-r19-no-hand-authored-exec-graph",
+      "path": "adrs/0091-charter-r19-no-hand-authored-exec-graph.md"
+    },
+    {
+      "adr": "0092",
+      "decision_point": "charter-r21-generated-impact",
+      "path": "adrs/0092-charter-r21-generated-impact.md"
+    },
+    {
+      "adr": "0093",
+      "decision_point": "charter-r22-superseded-adrs-marked",
+      "path": "adrs/0093-charter-r22-superseded-adrs-marked.md"
+    },
+    {
+      "adr": "0094",
+      "decision_point": "charter-r23-gate-noun-field-writes",
+      "path": "adrs/0094-charter-r23-gate-noun-field-writes.md"
+    },
+    {
+      "adr": "0095",
+      "decision_point": "charter-r24-gate-copied-adjectives",
+      "path": "adrs/0095-charter-r24-gate-copied-adjectives.md"
+    },
+    {
+      "adr": "0096",
+      "decision_point": "charter-r25-noun-adjective-tests",
+      "path": "adrs/0096-charter-r25-noun-adjective-tests.md"
+    },
+    {
+      "adr": "0097",
+      "decision_point": "charter-r32-taint-one-boundary",
+      "path": "adrs/0097-charter-r32-taint-one-boundary.md"
+    },
+    {
+      "adr": "0098",
+      "decision_point": "charter-r33-no-escape-hatch-mutation",
+      "path": "adrs/0098-charter-r33-no-escape-hatch-mutation.md"
+    },
+    {
+      "adr": "0099",
+      "decision_point": "agent-noun-package-structure",
+      "path": "adrs/0099-agent-noun-package-structure.md"
+    },
+    {
+      "adr": "0100",
+      "decision_point": "produce-not-audit",
+      "path": "adrs/0100-produce-not-audit.md"
+    },
+    {
+      "adr": "0101",
+      "decision_point": "audit-roles-no-shipping",
+      "path": "adrs/0101-audit-roles-no-shipping.md"
+    },
+    {
+      "adr": "0102",
+      "decision_point": "charter-systems-section",
+      "path": "adrs/0102-charter-systems-section.md"
+    },
+    {
+      "adr": "0103",
+      "decision_point": "mandate-inheritance",
+      "path": "adrs/0103-mandate-inheritance.md"
+    },
+    {
+      "adr": "0104",
+      "decision_point": "no-required-model",
+      "path": "adrs/0104-no-required-model.md"
+    },
+    {
+      "adr": "0105",
+      "decision_point": "two-rule-corpora",
+      "path": "adrs/0105-two-rule-corpora.md"
+    },
+    {
+      "adr": "0106",
+      "decision_point": "bind-or-remove-published-rule",
+      "path": "adrs/0106-bind-or-remove-published-rule.md"
     }
   ]
 }

@@ -1,6 +1,8 @@
 # ADR 0031 — Charter ratification program
 
 - Status: Accepted
+- Revision: 2
+- Decision-point: charter-ratification-program
 - Date: 2026-09-23
 - Deciders: Human manager
 - Class: F (process)
@@ -12,15 +14,14 @@ Charter **R** rules are in force via the [binding matrix](../docs/TERMS.md#bindi
 
 ## Decision
 
-1. **Every charter rule eventually has a ratifying ADR** (one ADR may cover a coherent cluster of R ids).
-2. **Backlog SSOT:** [`integrity/charter-ratify-backlog.json`](../integrity/charter-ratify-backlog.json) lists each published R id, covering ADR (or `open`), and notes. Closing A1 full means zero `open` rows.
-3. **No new R id** without a binder and a backlog row pointing at a ratifying ADR (or an explicit parked gap row). Do not mint R ids that are unbindable (R27 / R29).
-4. **Tranche execution is legal:** partial ratification is MET for the program leaf when the backlog exists, ADR 0031 is Accepted, and at least one tranche of previously bare rules is cited from CHARTER document control. Remaining `open` rows stay soft-green residual — not fake-closed.
+1. **Every published charter R-id has exactly one ratifying ADR.** An ADR that ratifies an R-id names exactly that one R-id (`Ratifies: R12`). ADRs that do not ratify an R-id are exempt (D.3).
+2. **Backlog SSOT:** [`integrity/charter-ratify-backlog.json`](../integrity/charter-ratify-backlog.json) lists each published R id and its covering ADR. R26 is retired and must not appear.
+3. **No new R id** without a binder and a backlog row pointing at its one ratifying ADR (or an explicit parked gap row).
+4. **Two-way check:** `tools/fitness-charter-r-id-adr.py` fails when a published R-id has zero or many ratifying ADRs, or when a ratifying ADR lists more than one R-id. There is no wording-drift check; the charter remains the source of R text.
 
 ## Consequences
 
-- First tranche ADRs: 0032–0035 (ownership/mutation, contracts, goals, knowledge/enforcement).
-- R26–R31 remain ratified by [ADR 0001](0001-zero-variance-integrity.md) (already named).
+- R-id owners are the split ADRs (0032 keeps R1; 0033 keeps R9; 0034 keeps R13; 0035 keeps R20; 0001 keeps branding as R34; 0067–0072 hold R35 and R30–R31 / R27–R29).
 - Process/belief layers already named: [ADR 0024](0024-nlc-factory-spine.md), [ADR 0025](0025-belief-no-blame-climb.md).
 - FINDINGS A1 retargets to “backlog remains” until `open` is empty.
 

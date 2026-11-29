@@ -1,6 +1,8 @@
 # [ADR](../docs/TERMS.md#adr) 0017 — Human surface (menu, language, and entry)
 
 - Status: Accepted
+- Revision: 2
+- Decision-point: jargon-free-human-surface
 - Date: 2026-09-20
 - Deciders: Human manager
 - Class: F (product UX)

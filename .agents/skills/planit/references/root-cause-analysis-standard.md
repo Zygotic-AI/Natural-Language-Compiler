@@ -1,6 +1,10 @@
 # Root cause analysis (RCA) standard
 
-Normative rules for finding **one preventive change** after a failure — in **this vault**, in **consumer repositories**, and in **agent sessions** compiled from vault prompts and skills.
+Implements: rca-depth
+
+**Depth** is ADR 0025 (`adrs/0025-belief-no-blame-climb.md` in this hub): climb as far upstream as you can, stop at the NLC repo boundary, then the (a)/(b)/(c) offer. This file is how to run an RCA, not a second owner of depth.
+
+Normative procedure for finding **one preventive change** after a failure — in this hub, in consumer repositories, and in agent sessions.
 
 **Core question (required output):**
 

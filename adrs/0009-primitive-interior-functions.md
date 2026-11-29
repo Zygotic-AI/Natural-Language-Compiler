@@ -1,6 +1,8 @@
 # [ADR](../docs/TERMS.md#adr) 0009 — Primitives are interior functions, not verbs
 
 - Status: Accepted
+- Revision: 2
+- Decision-point: primitive-interior-functions
 - Date: 2026-09-16
 - Deciders: Human manager
 - Class: F (charter extension)

@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+# nlc:decision-point=last-release-comparison-base
+
+import re
 import subprocess
 from pathlib import Path
 
@@ -13,6 +16,11 @@ from nouns.release_probe.release_probe import (  # noqa: E402
 )
 
 BOUNDARY = "bba-emit"
+_HARDCODED_BASE = re.compile(
+    r"origin/release/v0\.[34]|refs/remotes/origin/release/v0\.[34]|DEFAULT_BASE_REFS"
+)
+_MERGE_BASE_CALL = re.compile(r"merge-base")
+_SHARED_NAME = "last_release_merge_base"
 
 HUB_ROOT = Path(__file__).resolve().parents[3]
 
@@ -125,11 +133,13 @@ def tag_version(tag: str) -> str:
     return tag.lstrip("v")
 
 
-def reachable_tags(to_ref: str = "HEAD", root: Path | None = None) -> list[str]:
+def reachable_tags(
+    to_ref: str = "HEAD", root: Path | None = None, runner: object | None = None
+) -> list[str]:
     return [
         t
-        for t in list_version_tags(root)
-        if tag_exists(t, root) and tag_is_ancestor(t, to_ref, root)
+        for t in list_version_tags(root, runner=runner)
+        if tag_exists(t, root, runner=runner) and tag_is_ancestor(t, to_ref, root, runner=runner)
     ]
 
 
@@ -182,3 +192,62 @@ def previous_shipped_tag(
 def parse_semver(version: str) -> tuple[int, int, int]:
     parts = version.lstrip("v").split(".")
     return (int(parts[0]), int(parts[1]), int(parts[2]))
+
+
+def production_main_ref(root: Path | None = None, runner: object | None = None) -> str:
+    """Ref for tagged production (ADR 0044): origin/main, else main."""
+    here = root or HUB_ROOT
+    for ref in ("origin/main", "refs/remotes/origin/main", "main"):
+        proc = _git("rev-parse", "-q", "--verify", f"{ref}^{{commit}}", root=here, runner=runner)
+        if confirmed_exists(proc, require_stdout=True):
+            return ref
+    raise ProbeFailure(
+        "cannot resolve main for last-release (0044 tagged production)",
+        kind="empty",
+    )
+
+
+def last_release_tag(root: Path | None = None, runner: object | None = None) -> str:
+    """Newest v*.*.* tag reachable from main, including when HEAD is a release branch."""
+    here = root or HUB_ROOT
+    main_ref = production_main_ref(here, runner=runner)
+    tags = reachable_tags(to_ref=main_ref, root=here, runner=runner)
+    if not tags:
+        raise ProbeFailure(f"no v*.*.* tag reachable from {main_ref}", kind="empty")
+    return tags[0]
+
+
+def last_release_merge_base(root: Path | None = None, runner: object | None = None) -> str:
+    """merge-base(HEAD, last-release tag on main). Fail-closed; no hardcoded fallback."""
+    here = root or HUB_ROOT
+    tag = last_release_tag(here, runner=runner)
+    proc = _git("merge-base", "HEAD", tag, root=here, runner=runner)
+    return confirmed_text(proc, empty_ok=False)
+
+
+def last_release_errors(root: Path) -> list[str]:
+    """NOT_MET when last-release cannot resolve, or a tools file hardcodes a comparison base."""
+    errors: list[str] = []
+    try:
+        tag = last_release_tag(root)
+        base = last_release_merge_base(root)
+        if not tag or not base:
+            errors.append("last-release tag or merge-base empty")
+    except ProbeFailure as exc:
+        errors.append(f"last-release unresolved: {exc}")
+    tools = root / "tools"
+    if not tools.is_dir():
+        return errors
+    skip = {"release_tags.py"}
+    for path in tools.rglob("*.py"):
+        if path.name in skip or "__pycache__" in path.parts:
+            continue
+        if path.name.startswith("assert-") or "assert_" in path.parts:
+            continue
+        text = path.read_text(encoding="utf-8", errors="replace")
+        if not _MERGE_BASE_CALL.search(text):
+            continue
+        if _HARDCODED_BASE.search(text) and _SHARED_NAME not in text:
+            rel = path.relative_to(root).as_posix()
+            errors.append(f"{rel}: merge-base comparison must call last_release_merge_base")
+    return errors

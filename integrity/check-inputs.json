@@ -38,6 +38,14 @@
       ]
     },
     {
+      "label": "assert-adr-decision-point-overlap-fails",
+      "script": "tools/assert-adr-decision-point-overlap-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-adr-decision-point-overlap-fails.py"
+      ]
+    },
+    {
       "label": "assert-adr-detached-sig-fails",
       "script": "tools/assert-adr-detached-sig-fails.py",
       "kind": "landmine",
@@ -489,6 +497,14 @@
       ]
     },
     {
+      "label": "assert-charter-r-id-adr-fails",
+      "script": "tools/assert-charter-r-id-adr-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-charter-r-id-adr-fails.py"
+      ]
+    },
+    {
       "label": "assert-contract-change-detects-c21-fails",
       "script": "tools/assert-contract-change-detects-c21-fails.py",
       "kind": "landmine",
@@ -736,6 +752,14 @@
         "tools/nouns/assert_invoice_violation_fails/assert_invoice_violation_fails.py",
         "tools/nouns/assert_invoice_violation_fails/fields.txt",
         "tools/nouns/assert_invoice_violation_fails/schemas/verbs.schema.json"
+      ]
+    },
+    {
+      "label": "assert-last-release-hardcoded-base-fails",
+      "script": "tools/assert-last-release-hardcoded-base-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-last-release-hardcoded-base-fails.py"
       ]
     },
     {
@@ -1020,6 +1044,14 @@
         "tools/nouns/assert_r4_mention_fails/assert_r4_mention_fails.py",
         "tools/nouns/assert_r4_mention_fails/fields.txt",
         "tools/nouns/assert_r4_mention_fails/schemas/verbs.schema.json"
+      ]
+    },
+    {
+      "label": "assert-rca-depth-second-owner-fails",
+      "script": "tools/assert-rca-depth-second-owner-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-rca-depth-second-owner-fails.py"
       ]
     },
     {
@@ -1646,6 +1678,14 @@
         "tools/assert-work-queue-json-not-ssot-fails.py",
         "tools/nouns/assert_work_queue_json_not_ssot_fails/__init__.py",
         "tools/nouns/assert_work_queue_json_not_ssot_fails/assert_work_queue_json_not_ssot_fails.py"
+      ]
+    },
+    {
+      "label": "assert-workflow-implements-fails",
+      "script": "tools/assert-workflow-implements-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-workflow-implements-fails.py"
       ]
     },
     {
@@ -4888,6 +4928,14 @@
       ]
     },
     {
+      "label": "tools/assert-adr-decision-point-overlap-fails.py",
+      "script": "tools/assert-adr-decision-point-overlap-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-adr-decision-point-overlap-fails.py"
+      ]
+    },
+    {
       "label": "tools/assert-adr-detached-sig-fails.py",
       "script": "tools/assert-adr-detached-sig-fails.py",
       "kind": "landmine",
@@ -5339,6 +5387,14 @@
       ]
     },
     {
+      "label": "tools/assert-charter-r-id-adr-fails.py",
+      "script": "tools/assert-charter-r-id-adr-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-charter-r-id-adr-fails.py"
+      ]
+    },
+    {
       "label": "tools/assert-contract-change-detects-c21-fails.py",
       "script": "tools/assert-contract-change-detects-c21-fails.py",
       "kind": "landmine",
@@ -5586,6 +5642,14 @@
         "tools/nouns/assert_invoice_violation_fails/assert_invoice_violation_fails.py",
         "tools/nouns/assert_invoice_violation_fails/fields.txt",
         "tools/nouns/assert_invoice_violation_fails/schemas/verbs.schema.json"
+      ]
+    },
+    {
+      "label": "tools/assert-last-release-hardcoded-base-fails.py",
+      "script": "tools/assert-last-release-hardcoded-base-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-last-release-hardcoded-base-fails.py"
       ]
     },
     {
@@ -5870,6 +5934,14 @@
         "tools/nouns/assert_r4_mention_fails/assert_r4_mention_fails.py",
         "tools/nouns/assert_r4_mention_fails/fields.txt",
         "tools/nouns/assert_r4_mention_fails/schemas/verbs.schema.json"
+      ]
+    },
+    {
+      "label": "tools/assert-rca-depth-second-owner-fails.py",
+      "script": "tools/assert-rca-depth-second-owner-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-rca-depth-second-owner-fails.py"
       ]
     },
     {
@@ -6424,6 +6496,14 @@
         "tools/assert-work-queue-json-not-ssot-fails.py",
         "tools/nouns/assert_work_queue_json_not_ssot_fails/__init__.py",
         "tools/nouns/assert_work_queue_json_not_ssot_fails/assert_work_queue_json_not_ssot_fails.py"
+      ]
+    },
+    {
+      "label": "tools/assert-workflow-implements-fails.py",
+      "script": "tools/assert-workflow-implements-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-workflow-implements-fails.py"
       ]
     }
   ]

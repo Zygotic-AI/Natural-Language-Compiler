@@ -683,3 +683,17 @@ Content-SHA256: 400bc33b2289e07f723cd2a2c718c05cf8183f9ab0d361c537fa4cf7ca2db48f
 Decision: Accepted
 Date: 2026-11-28
 Summary: Ratify ADR 0060 - Install scope (global or local) and PATH dispatch.
+
+Repo: Zygotic-AI/Natural-Language-Compiler
+Document: adrs/0027-emit-from-prose.md
+Content-SHA256: 0b690f090672dc734af073d7ea62e08e60d7caf3196526df08632f55710751da
+Decision: Accepted
+Date: 2026-11-28
+Summary: Ratify ADR 0027 - Emit-from-prose compiler.
+
+Repo: Zygotic-AI/Natural-Language-Compiler
+Document: adrs/0030-pipeline-wiring.md
+Content-SHA256: 3c8fc5850dede3deafe7d563b67f01ebcd428e339b7d08a7847f4b0f571204dc
+Decision: Accepted
+Date: 2026-11-28
+Summary: Ratify ADR 0030 - Pipeline wiring (X1/X2/X3/X5/X6).

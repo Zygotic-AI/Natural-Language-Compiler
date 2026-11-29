@@ -16,7 +16,7 @@ Split from a parent record so this file owns one in-force decision (ADR 0063). U
 
 ## Decision
 
-derive-mandated-paths.py is the one derived list of mandated paths. Touching a listed path without moving its pins in the same change is a produce-time refuse. A regenerated-but-unsigned manifest is INCOMPLETE produce, not a finished step.
+derive-mandated-paths.py is the one derived list of mandated paths. Touching a listed path without moving its pins in the same change is a produce-time refuse. A regenerated-but-unsigned manifest is INCOMPLETE produce, not a finished step. Identity on `.nlc/planit-change-evidence.json` is the Planit skill path and hash fields ([ADR 0107](0107-check-tests-exactly-its-claim.md)), not every byte of the file.
 
 ## Consequences
 

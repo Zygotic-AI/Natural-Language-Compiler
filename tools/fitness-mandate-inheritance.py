@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 """Adapter for nouns.fitness_mandate_inheritance.fitness_mandate_inheritance."""
+
+# nlc:decision-point=check-tests-exactly-its-claim
+# nlc:decision-point=mandate-inheritance
 from __future__ import annotations
 
 import sys

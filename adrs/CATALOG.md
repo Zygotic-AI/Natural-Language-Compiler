@@ -110,3 +110,4 @@ See [ADR 0029](0029-adr-lineage-active-set-and-bind-snapshot.md).
 | 0104 | No required model or agent provider | active | L-0104 |
 | 0105 | Two rule corpora | active | L-0105 |
 | 0106 | Bind or remove published rule | active | L-0106 |
+| 0107 | Check tests exactly its claim (R36) | active | L-0107 |

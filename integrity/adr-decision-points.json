@@ -496,6 +496,11 @@
       "adr": "0106",
       "decision_point": "bind-or-remove-published-rule",
       "path": "adrs/0106-bind-or-remove-published-rule.md"
+    },
+    {
+      "adr": "0107",
+      "decision_point": "check-tests-exactly-its-claim",
+      "path": "adrs/0107-check-tests-exactly-its-claim.md"
     }
   ]
 }

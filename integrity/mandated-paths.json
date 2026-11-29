@@ -750,6 +750,9 @@
     "adrs/0106-bind-or-remove-published-rule.md": [
       "gate_set_manifest"
     ],
+    "adrs/0107-check-tests-exactly-its-claim.md": [
+      "gate_set_manifest"
+    ],
     "adrs/ACTIVE.md": [
       "gate_set_manifest"
     ],
@@ -1937,6 +1940,9 @@
     "integrity/audits/A-R33.md": [
       "gate_set_manifest"
     ],
+    "integrity/audits/A-R36.md": [
+      "gate_set_manifest"
+    ],
     "integrity/audits/A-R4.md": [
       "gate_set_manifest"
     ],
@@ -2474,6 +2480,12 @@
     "tools/assert-escape-hatch-violation-fails.py": [
       "gate_set_manifest"
     ],
+    "tools/assert-evidence-identity-sha-mismatch-fails.py": [
+      "gate_set_manifest"
+    ],
+    "tools/assert-evidence-source-tree-only-passes.py": [
+      "gate_set_manifest"
+    ],
     "tools/assert-executable-kernel-exempt-fails.py": [
       "gate_set_manifest"
     ],
@@ -2835,6 +2847,9 @@
       "gate_set_manifest"
     ],
     "tools/assert-skill-author-check-fails.py": [
+      "gate_set_manifest"
+    ],
+    "tools/assert-skill-bytes-without-registry-fails.py": [
       "gate_set_manifest"
     ],
     "tools/assert-sql-escape-fails.py": [
@@ -5048,6 +5063,18 @@
     "tools/nouns/assert_escape_hatch_violation_fails/schemas/verbs.schema.json": [
       "gate_set_manifest"
     ],
+    "tools/nouns/assert_evidence_identity_sha_mismatch_fails/__init__.py": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/assert_evidence_identity_sha_mismatch_fails/assert_evidence_identity_sha_mismatch_fails.py": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/assert_evidence_source_tree_only_passes/__init__.py": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/assert_evidence_source_tree_only_passes/assert_evidence_source_tree_only_passes.py": [
+      "gate_set_manifest"
+    ],
     "tools/nouns/assert_field_write_bypass_fails/__init__.py": [
       "gate_set_manifest"
     ],
@@ -6489,6 +6516,12 @@
       "gate_set_manifest"
     ],
     "tools/nouns/assert_skill_author_check_fails/fields.txt": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/assert_skill_bytes_without_registry_fails/__init__.py": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/assert_skill_bytes_without_registry_fails/assert_skill_bytes_without_registry_fails.py": [
       "gate_set_manifest"
     ],
     "tools/nouns/assert_sql_escape_fails/README.md": [

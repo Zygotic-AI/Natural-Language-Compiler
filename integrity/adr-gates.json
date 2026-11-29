@@ -404,6 +404,10 @@
     "0106": {
       "gate": "tools/fitness-adr-0024-binder.py",
       "fixture": "tools/assert-charter-r-id-adr-fails.py"
+    },
+    "0107": {
+      "gate": "tools/fitness-mandate-inheritance.py",
+      "fixture": "tools/assert-evidence-identity-sha-mismatch-fails.py"
     }
   },
   "constraints": {

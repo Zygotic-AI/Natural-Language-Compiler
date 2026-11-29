@@ -207,6 +207,12 @@
       "status": "ratified",
       "ratifying_adr": "0067",
       "notes": "one R-id one ADR"
+    },
+    {
+      "id": "R36",
+      "status": "ratified",
+      "ratifying_adr": "0107",
+      "notes": "one R-id one ADR"
     }
   ],
   "open_count": 0,

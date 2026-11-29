@@ -816,6 +816,15 @@
       "audit_def": "adrs/0067-zero-variance-actions.md",
       "binder": "tools/audit-binding-matrix.py",
       "status": "bound"
+    },
+    {
+      "id": "R36",
+      "statement": "A check must test exactly what it claims, no more and no less; a failing gate is first checked against its own claim before anything else is changed to satisfy it.",
+      "surface": "in-force",
+      "audit_id": "A-R36",
+      "audit_def": "integrity/audits/A-R36.md",
+      "binder": "tools/fitness-mandate-inheritance.py",
+      "status": "bound"
     }
   ]
 }

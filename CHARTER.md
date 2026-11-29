@@ -80,7 +80,7 @@ These letters on [requirement](docs/TERMS.md#requirement) ids are not interchang
 
 | Prefix | Stands for | What it is |
 |--------|------------|------------|
-| **P** | Principle | How *this practice [hub](docs/TERMS.md#hub)* stays honest (P1–P7; law is the R34/R35 and R27–R31 ADRs). |
+| **P** | Principle | How *this practice [hub](docs/TERMS.md#hub)* stays honest (P1–P7; law is the R34–R36 and R27–R31 ADRs). |
 | **R** | [Requirement](docs/TERMS.md#requirement) | A [charter](docs/TERMS.md#charter) design [rule](docs/TERMS.md#rule) the emit must obey (R1–R33). |
 | **C** | Confirmation | A per-change checklist item the [confirmer](docs/TERMS.md#confirmer) scores PASS/FAIL/N/A (C1–C24). |
 | **S** / **CS** | Systems / confirmation-systems | Agent-noun package structure (identity, verbs, handoff). |
@@ -283,11 +283,13 @@ Rules are written so an implementing agent can confirm or fail them. “Should�
 
 ### 5.8 Practice [integrity](docs/TERMS.md#integrity) (zero variance)
 
-Ratified per R-id: branding [ADR 0001](adrs/0001-zero-variance-integrity.md) (R34); [zero variance](docs/TERMS.md#zero-variance) [ADR 0067](adrs/0067-zero-variance-actions.md) (R35); hard gates [ADR 0068](adrs/0068-hard-gates-complete-incomplete.md) (R30); hard [boundary](docs/TERMS.md#boundary) I/O [ADR 0069](adrs/0069-hard-boundary-io.md) (R31); binary audits [ADR 0070](adrs/0070-binary-requirement-audits.md) (R27); unbound-matrix [ADR 0071](adrs/0071-binding-matrix-unbound-fails.md) (R28); promote [ADR 0072](adrs/0072-promote-only-when-bindable.md) (R29). P2 scope: [`adrs/0002-p2-scope.md`](adrs/0002-p2-scope.md). Matrix: [`integrity/binding-matrix.json`](integrity/binding-matrix.json). R26 (P1–P7 bundle) is retired.
+Ratified per R-id: branding [ADR 0001](adrs/0001-zero-variance-integrity.md) (R34); [zero variance](docs/TERMS.md#zero-variance) [ADR 0067](adrs/0067-zero-variance-actions.md) (R35); exact-claim checks [ADR 0107](adrs/0107-check-tests-exactly-its-claim.md) (R36); hard gates [ADR 0068](adrs/0068-hard-gates-complete-incomplete.md) (R30); hard [boundary](docs/TERMS.md#boundary) I/O [ADR 0069](adrs/0069-hard-boundary-io.md) (R31); binary audits [ADR 0070](adrs/0070-binary-requirement-audits.md) (R27); unbound-matrix [ADR 0071](adrs/0071-binding-matrix-unbound-fails.md) (R28); promote [ADR 0072](adrs/0072-promote-only-when-bindable.md) (R29). P2 scope: [`adrs/0002-p2-scope.md`](adrs/0002-p2-scope.md). Matrix: [`integrity/binding-matrix.json`](integrity/binding-matrix.json). R26 (P1–P7 bundle) is retired.
 
 **R34.** Stand-alone [BBP](docs/TERMS.md#bbp) branding: copy and re/unbrand useful shapes; do not import foreign brand packages into [integrity](docs/TERMS.md#integrity).
 
 **R35.** [Zero variance](docs/TERMS.md#zero-variance): every [action](docs/TERMS.md#action) by human or agent that changes this practice or an adopting system under [BBP](docs/TERMS.md#bbp) is dictated and prescribed. Informal judgment calls that skip a prescribed [gate](docs/TERMS.md#gate) are failures.
+
+**R36.** A check must test exactly what it claims, no more and no less; a failing gate is first checked against its own claim before anything else is changed to satisfy it.
 
 **R27.** Every published [requirement](docs/TERMS.md#requirement) in this repo appears in the [binding matrix](docs/TERMS.md#binding-matrix) with an [audit](docs/TERMS.md#audit) id. [Audit](docs/TERMS.md#audit) `A-BINDING-COVERAGE` fails and lists any missing id.
 

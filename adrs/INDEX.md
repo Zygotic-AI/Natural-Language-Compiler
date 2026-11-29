@@ -118,6 +118,7 @@ See [ADR 0029](0029-adr-lineage-active-set-and-bind-snapshot.md) and [ADR 0059](
 | 0104 | 2026-11-28 | no required model or agent provider | active | — | L-0104 |
 | 0105 | 2026-11-28 | two rule corpora | active | — | L-0105 |
 | 0106 | 2026-11-28 | bind or remove published rule | active | — | L-0106 |
+| 0107 | 2026-11-29 | check tests exactly its claim | active | — | L-0107 |
 
 ## Lineage format
 

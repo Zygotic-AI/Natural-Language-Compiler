@@ -114,4 +114,5 @@ Deciders are role names (CG-R4). Who holds a role is attribution (`CONTRIBUTORS.
 | [`0104-no-required-model.md`](0104-no-required-model.md) | No required model or agent provider | Proposed |
 | [`0105-two-rule-corpora.md`](0105-two-rule-corpora.md) | Two rule corpora | Proposed |
 | [`0106-bind-or-remove-published-rule.md`](0106-bind-or-remove-published-rule.md) | Bind or remove | Proposed |
+| [`0107-check-tests-exactly-its-claim.md`](0107-check-tests-exactly-its-claim.md) | Check tests exactly its claim (R36) | Proposed |
 

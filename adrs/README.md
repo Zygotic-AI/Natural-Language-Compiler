@@ -69,4 +69,5 @@ Deciders are role names (CG-R4). Who holds a role is attribution (`CONTRIBUTORS.
 | [`0059-adr-revision-and-history.md`](0059-adr-revision-and-history.md) | ADR revision and history | Accepted |
 | [`0060-install-scope-and-path-dispatch.md`](0060-install-scope-and-path-dispatch.md) | Install scope (global or local) and PATH dispatch | Accepted |
 | [`0061-release-in-seven-steps.md`](0061-release-in-seven-steps.md) | Release in seven steps | Accepted |
+| [`0062-identity-locked-skill-bytes.md`](0062-identity-locked-skill-bytes.md) | Lazy-load must not change identity-locked skill bytes | Accepted |
 

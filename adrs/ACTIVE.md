@@ -64,5 +64,6 @@ See [ADR 0029](0029-adr-lineage-active-set-and-bind-snapshot.md).
 | 0059 | L-0059 | session | 2026-11-07 |
 | 0060 | L-0060 | session | 2026-11-10 |
 | 0061 | L-0061 | issue #126 release in seven steps | 2026-11-21 |
+| 0062 | L-0062 | session | 2026-12-12 |
 
 When an ADR is superseded, remove it from this table and add its successor. Update INDEX status in the same change.

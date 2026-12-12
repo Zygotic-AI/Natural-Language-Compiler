@@ -55,6 +55,7 @@ Every **Accepted** [ADR](../adrs/README.md) must map to **runnable** binders (to
 | 0059 | `fitness-adr-history.py` + `assert-adr-history-fails.py` | bound |
 | 0060 | `fitness-install-scope.py` + `assert-install-local-dispatch-passes.py` + local-pin / outside-repo landmines | bound |
 | 0061 | `nlc_release_tag_gate` noun + `assert-tag-digest-signature-required-fails.py` (ADR 0061) | bound |
+| 0062 | `fitness-install-scope.py` + `assert-install-planit-identity-passes.py` | bound |
 
 **0007/0009:** semantic rule application and the verb-to-primitive inventory are bound. The pan-return landmine and the inventory mismatch landmine are the failing fixtures. ADR 0023 marker emit stays bound via `rule-emit` / `goal-scaffold` / verify audit.
 

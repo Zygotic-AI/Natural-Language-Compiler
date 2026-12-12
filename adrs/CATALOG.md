@@ -65,3 +65,4 @@ See [ADR 0029](0029-adr-lineage-active-set-and-bind-snapshot.md).
 | 0059 | ADR revision and history | active | L-0059 |
 | 0060 | Install scope (global or local) and PATH dispatch | active | L-0060 |
 | 0061 | Release in seven steps | active | L-0061 |
+| 0062 | Lazy-load must not change identity-locked skill bytes | active | L-0062 |

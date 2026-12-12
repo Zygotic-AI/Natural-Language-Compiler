@@ -194,6 +194,8 @@ if not root.is_dir():
     raise SystemExit(0)
 pat = re.compile(r"(?m)^disable-model-invocation:[ \t]*.*$")
 for skill in sorted(root.rglob("SKILL.md")):
+    if skill.as_posix().endswith("planit/SKILL.md"):
+        continue
     text = skill.read_text(encoding="utf-8")
     lines = text.splitlines(keepends=True)
     if not lines or lines[0].strip() != "---":
@@ -215,6 +217,32 @@ for skill in sorted(root.rglob("SKILL.md")):
     skill.write_text("".join(lines[:1]) + fm + "".join(lines[end:]), encoding="utf-8")
 '@ | & $Py @Va
     if ($LASTEXITCODE -ne 0) { throw 'skill invocation flag rewrite failed' }
+}
+
+function Confirm-InstalledPlanitIdentity {
+    param([string]$Loaded)
+    Write-Host '  verify: installed Planit identity'
+    if (-not (Test-Path -LiteralPath $Loaded)) {
+        Write-Host 'The installed Planit bytes do not match integrity/planit-skill-registry.json.' -ForegroundColor Red
+        [Console]::Error.WriteLine('INSTALL:NOT_MET installed Planit bytes do not match integrity/planit-skill-registry.json')
+        exit 1
+    }
+    $prevHub = $env:NLC_HUB
+    $env:NLC_HUB = Join-Path $InstallRoot 'hub'
+    $Va = @()
+    if ($Py -eq 'py') { $Va += '-3' }
+    $Va += (Join-Path $InstallRoot 'hub\tools\nlc.py')
+    $Va += 'planit-identity'
+    $Va += '--loaded'
+    $Va += $Loaded
+    & $Py @Va
+    $code = $LASTEXITCODE
+    if ($null -ne $prevHub) { $env:NLC_HUB = $prevHub } else { Remove-Item Env:NLC_HUB -ErrorAction SilentlyContinue }
+    if ($code -ne 0) {
+        Write-Host 'The installed Planit bytes do not match integrity/planit-skill-registry.json.' -ForegroundColor Red
+        [Console]::Error.WriteLine('INSTALL:NOT_MET installed Planit bytes do not match integrity/planit-skill-registry.json')
+        exit 1
+    }
 }
 
 # ADR 0054: same CLI on the copied hub skills tree, not mixed destination skills.
@@ -258,27 +286,6 @@ if (Test-Path -LiteralPath $CursorHome) {
     Write-Host '  cursor: copied repo-local BBP + planit skills'
 }
 
-if (-not $env:NLC_SKIP_VERIFY) {
-    $Verify = Join-Path $HubDest 'tools\nlc-install-verify.py'
-    if (Test-Path -LiteralPath $Verify) {
-        Write-Host '  verify: hub file hashes'
-        $Py = if (Get-Command python -ErrorAction SilentlyContinue) { 'python' } else { 'py' }
-        $Va = @()
-        if ($Py -eq 'py') { $Va += '-3' }
-        $Va += $Verify
-        $Va += $HubDest
-        & $Py @Va
-        if ($LASTEXITCODE -ne 0) {
-            Write-Host 'Install could not verify the compiler file fingerprints.' -ForegroundColor Red
-            Write-Host "  What's wrong: hub files do not match published fingerprints"
-            Write-Host '  Fix: re-run install from a clean checkout, or repair the hub tree.'
-            Write-Host '  Optional: NLC_SKIP_VERIFY=1 only if you accept running an unverified hub.'
-            [Console]::Error.WriteLine('INSTALL:NOT_MET hub verify failed')
-            exit 1
-        }
-    }
-}
-
 if ($TempDir -and (Test-Path -LiteralPath $TempDir)) {
     Remove-Item -LiteralPath $TempDir -Recurse -Force
 }
@@ -320,6 +327,34 @@ if add:
     $DestCmd = Join-Path $RepoRoot 'nlc.cmd'
     if (-not (Test-Path -LiteralPath $DestCmd) -and (Test-Path -LiteralPath $AdopterCmd)) {
         Copy-Item -LiteralPath $AdopterCmd -Destination $DestCmd -Force
+    }
+}
+
+$AgentsPlanit = Join-Path $AgentsSkills 'planit\SKILL.md'
+Confirm-InstalledPlanitIdentity -Loaded $AgentsPlanit
+$CursorPlanit = Join-Path $CursorSkills 'planit\SKILL.md'
+if (Test-Path -LiteralPath $CursorPlanit) {
+    Confirm-InstalledPlanitIdentity -Loaded $CursorPlanit
+}
+
+if (-not $env:NLC_SKIP_VERIFY) {
+    $Verify = Join-Path $HubDest 'tools\nlc-install-verify.py'
+    if (Test-Path -LiteralPath $Verify) {
+        Write-Host '  verify: hub file hashes'
+        $Py = if (Get-Command python -ErrorAction SilentlyContinue) { 'python' } else { 'py' }
+        $Va = @()
+        if ($Py -eq 'py') { $Va += '-3' }
+        $Va += $Verify
+        $Va += $HubDest
+        & $Py @Va
+        if ($LASTEXITCODE -ne 0) {
+            Write-Host 'Install could not verify the compiler file fingerprints.' -ForegroundColor Red
+            Write-Host "  What's wrong: hub files do not match published fingerprints"
+            Write-Host '  Fix: re-run install from a clean checkout, or repair the hub tree.'
+            Write-Host '  Optional: NLC_SKIP_VERIFY=1 only if you accept running an unverified hub.'
+            [Console]::Error.WriteLine('INSTALL:NOT_MET hub verify failed')
+            exit 1
+        }
     }
 }
 

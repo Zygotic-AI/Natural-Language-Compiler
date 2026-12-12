@@ -165,6 +165,8 @@ if not root.is_dir():
     raise SystemExit(0)
 pat = re.compile(r"(?m)^disable-model-invocation:[ \t]*.*$")
 for skill in sorted(root.rglob("SKILL.md")):
+    if skill.as_posix().endswith("planit/SKILL.md"):
+        continue
     text = skill.read_text(encoding="utf-8")
     lines = text.splitlines(keepends=True)
     if not lines or lines[0].strip() != "---":
@@ -185,6 +187,27 @@ for skill in sorted(root.rglob("SKILL.md")):
         fm += f"disable-model-invocation: {value}\n"
     skill.write_text("".join(lines[:1]) + fm + "".join(lines[end:]), encoding="utf-8")
 PY
+}
+
+# Dest Planit bytes must match integrity/planit-skill-registry.json. Not optional.
+verify_installed_planit_identity() {
+  local loaded="$1"
+  echo "  verify: installed Planit identity"
+  if [[ ! -f "${loaded}" ]]; then
+    echo "The installed Planit bytes do not match integrity/planit-skill-registry.json." >&2
+    echo "INSTALL:NOT_MET installed Planit bytes do not match integrity/planit-skill-registry.json" >&2
+    exit 1
+  fi
+  if [[ "${SCOPE}" == "local" && -n "${REPO_ROOT}" && -x "${REPO_ROOT}/nlc" ]]; then
+    if ( cd "${REPO_ROOT}" && ./nlc planit-identity --loaded "${loaded}" ); then
+      return 0
+    fi
+  elif NLC_HUB="${INSTALL_ROOT}/hub" python3 "${INSTALL_ROOT}/hub/tools/nlc.py" planit-identity --loaded "${loaded}"; then
+    return 0
+  fi
+  echo "The installed Planit bytes do not match integrity/planit-skill-registry.json." >&2
+  echo "INSTALL:NOT_MET installed Planit bytes do not match integrity/planit-skill-registry.json" >&2
+  exit 1
 }
 
 # ADR 0054: same CLI on the copied hub skills tree, not mixed destination skills.
@@ -235,18 +258,6 @@ if [[ -d "${CURSOR_HOME}" ]]; then
   echo "  cursor: copied repo-local BBP + planit skills"
 fi
 
-if [[ -z "${NLC_SKIP_VERIFY:-}" ]] && [[ -f "${INSTALL_ROOT}/hub/tools/nlc-install-verify.py" ]]; then
-  echo "  verify: hub file hashes"
-  python3 "${INSTALL_ROOT}/hub/tools/nlc-install-verify.py" "${INSTALL_ROOT}/hub" || {
-    echo "Install could not verify the compiler file fingerprints." >&2
-    echo "  What's wrong: hub files do not match published fingerprints" >&2
-    echo "  Fix: re-run install from a clean checkout, or repair the hub tree." >&2
-    echo "  Optional: NLC_SKIP_VERIFY=1 only if you accept running an unverified hub." >&2
-    echo "INSTALL:NOT_MET hub verify failed" >&2
-    exit 1
-  }
-fi
-
 if [[ -f "${INSTALL_ROOT}/current" ]]; then
   echo "  hub version: $(tr -d '\n' < "${INSTALL_ROOT}/current")"
 fi
@@ -285,6 +296,23 @@ PY
   if [[ ! -e "${REPO_ROOT}/nlc.cmd" && -f "${src_root}/templates/adopter/nlc.cmd" ]]; then
     cp "${src_root}/templates/adopter/nlc.cmd" "${REPO_ROOT}/nlc.cmd"
   fi
+fi
+
+verify_installed_planit_identity "${AGENTS_SKILLS}/planit/SKILL.md"
+if [[ -f "${CURSOR_SKILLS}/planit/SKILL.md" ]]; then
+  verify_installed_planit_identity "${CURSOR_SKILLS}/planit/SKILL.md"
+fi
+
+if [[ -z "${NLC_SKIP_VERIFY:-}" ]] && [[ -f "${INSTALL_ROOT}/hub/tools/nlc-install-verify.py" ]]; then
+  echo "  verify: hub file hashes"
+  python3 "${INSTALL_ROOT}/hub/tools/nlc-install-verify.py" "${INSTALL_ROOT}/hub" || {
+    echo "Install could not verify the compiler file fingerprints." >&2
+    echo "  What's wrong: hub files do not match published fingerprints" >&2
+    echo "  Fix: re-run install from a clean checkout, or repair the hub tree." >&2
+    echo "  Optional: NLC_SKIP_VERIFY=1 only if you accept running an unverified hub." >&2
+    echo "INSTALL:NOT_MET hub verify failed" >&2
+    exit 1
+  }
 fi
 
 BIN_DIR="${HOME}/.local/bin"

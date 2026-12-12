@@ -25,15 +25,20 @@ if ($ReqMissing.Count -gt 0) {
     exit 1
 }
 
+function Test-InstallHasKeyboard {
+    # Keyboard = an interactive Windows host and not CI. irm | iex always
+    # redirects stdin, so a redirected input stream is not the keyboard.
+    if ($env:CI) { return $false }
+    if (-not [Environment]::UserInteractive) { return $false }
+    return $true
+}
+
 $Scope = $env:NLC_INSTALL_SCOPE
 if ($Local) { $Scope = 'local' }
 elseif ($Global) { $Scope = 'global' }
 if ($Scope) { $Scope = $Scope.Trim().ToLowerInvariant() }
 if (-not $Scope) {
-    if ($env:CI) {
-        $Scope = 'global'
-    }
-    elseif ([Environment]::UserInteractive -and -not [Console]::IsInputRedirected -and -not [Console]::IsOutputRedirected) {
+    if (Test-InstallHasKeyboard) {
         Write-Host 'Install where?'
         Write-Host '  global — this user (~/.local/share/nlc, ~/.agents/skills)'
         Write-Host '  local  — this repo (.nlc/hub, ./nlc)'
@@ -52,11 +57,10 @@ if ($Scope -ne 'global' -and $Scope -ne 'local') {
     exit 1
 }
 
-# Same interactive rule as install scope: a pipe or CI must not block on a prompt.
+# Same keyboard test as install scope. CI or a non-interactive host takes Enter defaults.
 $Lazy = $false
-if (-not $env:CI -and [Environment]::UserInteractive -and -not [Console]::IsInputRedirected -and -not [Console]::IsOutputRedirected) {
-    Write-Host 'Lazy-load skills (disable-model-invocation)? y/N ' -NoNewline
-    $entered = [Console]::ReadLine()
+if (Test-InstallHasKeyboard) {
+    $entered = Read-Host 'Lazy-load skills (disable-model-invocation)? y/N'
     if ($entered) {
         $token = $entered.Trim().ToLowerInvariant()
         if ($token -eq 'y' -or $token -eq 'yes') { $Lazy = $true }
@@ -101,6 +105,11 @@ $CursorSkillsRepo = @('bbp-confirmer', 'bbp-proposer', 'bbp-recorder', 'bbp-revi
 Write-Host 'Natural Language Compiler — install'
 Write-Host "  scope: $Scope"
 Write-Host "  lazy-load: $LazyText"
+if (Test-InstallHasKeyboard) {
+    Write-Host '  keyboard: console'
+} else {
+    Write-Host '  keyboard: none'
+}
 Write-Host "  target: $InstallRoot"
 Write-Host "  skills: $AgentsSkills"
 

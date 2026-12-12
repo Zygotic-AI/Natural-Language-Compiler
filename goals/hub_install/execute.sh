@@ -26,6 +26,14 @@ requirements_preflight() {
 }
 requirements_preflight
 
+# Keyboard = a real /dev/tty and not CI. The documented curl | bash always has
+# piped stdin, so stdin being a TTY is not the keyboard.
+install_has_keyboard() {
+  [[ -z "${CI:-}" ]] || return 1
+  [[ -c /dev/tty && -r /dev/tty && -w /dev/tty ]] || return 1
+  return 0
+}
+
 SCOPE="${NLC_INSTALL_SCOPE:-}"
 for arg in "$@"; do
   case "$arg" in
@@ -35,16 +43,14 @@ for arg in "$@"; do
 done
 SCOPE="$(printf '%s' "${SCOPE}" | tr '[:upper:]' '[:lower:]' | tr -d '[:space:]')"
 if [[ -z "${SCOPE}" ]]; then
-  if [[ -z "${CI:-}" && -t 0 ]]; then
-    echo "Install where?"
-    echo "  global — this user (~/.local/share/nlc, ~/.agents/skills)"
-    echo "  local  — this repo (.nlc/hub, ./nlc)"
-    printf "global or local [global]: "
-    if [[ -r /dev/tty ]]; then
-      read -r SCOPE < /dev/tty || SCOPE=global
-    else
-      SCOPE=global
-    fi
+  if install_has_keyboard; then
+    {
+      echo "Install where?"
+      echo "  global — this user (~/.local/share/nlc, ~/.agents/skills)"
+      echo "  local  — this repo (.nlc/hub, ./nlc)"
+      printf "global or local [global]: "
+    } > /dev/tty
+    read -r SCOPE < /dev/tty || SCOPE=global
   fi
   SCOPE="$(printf '%s' "${SCOPE:-global}" | tr '[:upper:]' '[:lower:]' | tr -d '[:space:]')"
 fi
@@ -56,14 +62,12 @@ if [[ "${SCOPE}" != "global" && "${SCOPE}" != "local" ]]; then
   exit 1
 fi
 
-# Same interactive rule as install scope: a pipe or CI must not block on a prompt.
+# Same keyboard test as install scope. CI or no /dev/tty takes Enter defaults.
 LAZY=false
-if [[ -z "${CI:-}" && -t 0 ]]; then
-  printf 'Lazy-load skills (disable-model-invocation)? y/N '
+if install_has_keyboard; then
+  printf 'Lazy-load skills (disable-model-invocation)? y/N ' > /dev/tty
   lazy_ans=""
-  if [[ -r /dev/tty ]]; then
-    read -r lazy_ans < /dev/tty || lazy_ans=""
-  fi
+  read -r lazy_ans < /dev/tty || lazy_ans=""
   lazy_ans="$(printf '%s' "${lazy_ans}" | tr '[:upper:]' '[:lower:]' | tr -d '[:space:]')"
   case "${lazy_ans}" in
     y|yes) LAZY=true ;;
@@ -113,6 +117,11 @@ trap cleanup EXIT
 echo "Natural Language Compiler — install"
 echo "  scope: ${SCOPE}"
 echo "  lazy-load: ${LAZY}"
+if install_has_keyboard; then
+  echo "  keyboard: /dev/tty"
+else
+  echo "  keyboard: none"
+fi
 echo "  target: ${INSTALL_ROOT}"
 echo "  skills: ${AGENTS_SKILLS}"
 

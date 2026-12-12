@@ -430,6 +430,10 @@ def run_ci_fitness_suite(*, include_releasable_verify: bool = False) -> int:
         [sys.executable, str(TOOLS / "assert-install-planit-identity-passes.py")],
     )
     run(
+        "assert-install-curl-pipe-prompts",
+        [sys.executable, str(TOOLS / "assert-install-curl-pipe-prompts-passes.py")],
+    )
+    run(
         "assert-install-local-dispatch",
         [sys.executable, str(TOOLS / "assert-install-local-dispatch-passes.py")],
     )

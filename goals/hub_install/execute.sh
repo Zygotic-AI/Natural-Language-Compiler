@@ -26,6 +26,14 @@ requirements_preflight() {
 }
 requirements_preflight
 
+# Keyboard = a real /dev/tty and not CI. The documented curl | bash always has
+# piped stdin, so stdin being a TTY is not the keyboard.
+install_has_keyboard() {
+  [[ -z "${CI:-}" ]] || return 1
+  [[ -c /dev/tty && -r /dev/tty && -w /dev/tty ]] || return 1
+  return 0
+}
+
 SCOPE="${NLC_INSTALL_SCOPE:-}"
 for arg in "$@"; do
   case "$arg" in
@@ -35,16 +43,14 @@ for arg in "$@"; do
 done
 SCOPE="$(printf '%s' "${SCOPE}" | tr '[:upper:]' '[:lower:]' | tr -d '[:space:]')"
 if [[ -z "${SCOPE}" ]]; then
-  if [[ -z "${CI:-}" && -t 0 ]]; then
-    echo "Install where?"
-    echo "  global — this user (~/.local/share/nlc, ~/.agents/skills)"
-    echo "  local  — this repo (.nlc/hub, ./nlc)"
-    printf "global or local [global]: "
-    if [[ -r /dev/tty ]]; then
-      read -r SCOPE < /dev/tty || SCOPE=global
-    else
-      SCOPE=global
-    fi
+  if install_has_keyboard; then
+    {
+      echo "Install where?"
+      echo "  global — this user (~/.local/share/nlc, ~/.agents/skills)"
+      echo "  local  — this repo (.nlc/hub, ./nlc)"
+      printf "global or local [global]: "
+    } > /dev/tty
+    read -r SCOPE < /dev/tty || SCOPE=global
   fi
   SCOPE="$(printf '%s' "${SCOPE:-global}" | tr '[:upper:]' '[:lower:]' | tr -d '[:space:]')"
 fi
@@ -56,14 +62,12 @@ if [[ "${SCOPE}" != "global" && "${SCOPE}" != "local" ]]; then
   exit 1
 fi
 
-# Same interactive rule as install scope: a pipe or CI must not block on a prompt.
+# Same keyboard test as install scope. CI or no /dev/tty takes Enter defaults.
 LAZY=false
-if [[ -z "${CI:-}" && -t 0 ]]; then
-  printf 'Lazy-load skills (disable-model-invocation)? y/N '
+if install_has_keyboard; then
+  printf 'Lazy-load skills (disable-model-invocation)? y/N ' > /dev/tty
   lazy_ans=""
-  if [[ -r /dev/tty ]]; then
-    read -r lazy_ans < /dev/tty || lazy_ans=""
-  fi
+  read -r lazy_ans < /dev/tty || lazy_ans=""
   lazy_ans="$(printf '%s' "${lazy_ans}" | tr '[:upper:]' '[:lower:]' | tr -d '[:space:]')"
   case "${lazy_ans}" in
     y|yes) LAZY=true ;;
@@ -113,6 +117,11 @@ trap cleanup EXIT
 echo "Natural Language Compiler — install"
 echo "  scope: ${SCOPE}"
 echo "  lazy-load: ${LAZY}"
+if install_has_keyboard; then
+  echo "  keyboard: /dev/tty"
+else
+  echo "  keyboard: none"
+fi
 echo "  target: ${INSTALL_ROOT}"
 echo "  skills: ${AGENTS_SKILLS}"
 
@@ -165,6 +174,8 @@ if not root.is_dir():
     raise SystemExit(0)
 pat = re.compile(r"(?m)^disable-model-invocation:[ \t]*.*$")
 for skill in sorted(root.rglob("SKILL.md")):
+    if skill.as_posix().endswith("planit/SKILL.md"):
+        continue
     text = skill.read_text(encoding="utf-8")
     lines = text.splitlines(keepends=True)
     if not lines or lines[0].strip() != "---":
@@ -185,6 +196,27 @@ for skill in sorted(root.rglob("SKILL.md")):
         fm += f"disable-model-invocation: {value}\n"
     skill.write_text("".join(lines[:1]) + fm + "".join(lines[end:]), encoding="utf-8")
 PY
+}
+
+# Dest Planit bytes must match integrity/planit-skill-registry.json. Not optional.
+verify_installed_planit_identity() {
+  local loaded="$1"
+  echo "  verify: installed Planit identity"
+  if [[ ! -f "${loaded}" ]]; then
+    echo "The installed Planit bytes do not match integrity/planit-skill-registry.json." >&2
+    echo "INSTALL:NOT_MET installed Planit bytes do not match integrity/planit-skill-registry.json" >&2
+    exit 1
+  fi
+  if [[ "${SCOPE}" == "local" && -n "${REPO_ROOT}" && -x "${REPO_ROOT}/nlc" ]]; then
+    if ( cd "${REPO_ROOT}" && ./nlc planit-identity --loaded "${loaded}" ); then
+      return 0
+    fi
+  elif NLC_HUB="${INSTALL_ROOT}/hub" python3 "${INSTALL_ROOT}/hub/tools/nlc.py" planit-identity --loaded "${loaded}"; then
+    return 0
+  fi
+  echo "The installed Planit bytes do not match integrity/planit-skill-registry.json." >&2
+  echo "INSTALL:NOT_MET installed Planit bytes do not match integrity/planit-skill-registry.json" >&2
+  exit 1
 }
 
 # ADR 0054: same CLI on the copied hub skills tree, not mixed destination skills.
@@ -235,18 +267,6 @@ if [[ -d "${CURSOR_HOME}" ]]; then
   echo "  cursor: copied repo-local BBP + planit skills"
 fi
 
-if [[ -z "${NLC_SKIP_VERIFY:-}" ]] && [[ -f "${INSTALL_ROOT}/hub/tools/nlc-install-verify.py" ]]; then
-  echo "  verify: hub file hashes"
-  python3 "${INSTALL_ROOT}/hub/tools/nlc-install-verify.py" "${INSTALL_ROOT}/hub" || {
-    echo "Install could not verify the compiler file fingerprints." >&2
-    echo "  What's wrong: hub files do not match published fingerprints" >&2
-    echo "  Fix: re-run install from a clean checkout, or repair the hub tree." >&2
-    echo "  Optional: NLC_SKIP_VERIFY=1 only if you accept running an unverified hub." >&2
-    echo "INSTALL:NOT_MET hub verify failed" >&2
-    exit 1
-  }
-fi
-
 if [[ -f "${INSTALL_ROOT}/current" ]]; then
   echo "  hub version: $(tr -d '\n' < "${INSTALL_ROOT}/current")"
 fi
@@ -285,6 +305,23 @@ PY
   if [[ ! -e "${REPO_ROOT}/nlc.cmd" && -f "${src_root}/templates/adopter/nlc.cmd" ]]; then
     cp "${src_root}/templates/adopter/nlc.cmd" "${REPO_ROOT}/nlc.cmd"
   fi
+fi
+
+verify_installed_planit_identity "${AGENTS_SKILLS}/planit/SKILL.md"
+if [[ -f "${CURSOR_SKILLS}/planit/SKILL.md" ]]; then
+  verify_installed_planit_identity "${CURSOR_SKILLS}/planit/SKILL.md"
+fi
+
+if [[ -z "${NLC_SKIP_VERIFY:-}" ]] && [[ -f "${INSTALL_ROOT}/hub/tools/nlc-install-verify.py" ]]; then
+  echo "  verify: hub file hashes"
+  python3 "${INSTALL_ROOT}/hub/tools/nlc-install-verify.py" "${INSTALL_ROOT}/hub" || {
+    echo "Install could not verify the compiler file fingerprints." >&2
+    echo "  What's wrong: hub files do not match published fingerprints" >&2
+    echo "  Fix: re-run install from a clean checkout, or repair the hub tree." >&2
+    echo "  Optional: NLC_SKIP_VERIFY=1 only if you accept running an unverified hub." >&2
+    echo "INSTALL:NOT_MET hub verify failed" >&2
+    exit 1
+  }
 fi
 
 BIN_DIR="${HOME}/.local/bin"

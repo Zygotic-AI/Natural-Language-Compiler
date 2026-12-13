@@ -15,6 +15,8 @@ LANDMINES = (
     "assert-install-local-pin-passes.py",
     "assert-install-local-outside-repo-fails.py",
     "assert-install-foreign-skills-passes.py",
+    "assert-install-planit-identity-passes.py",
+    "assert-install-curl-pipe-prompts-passes.py",
 )
 
 
@@ -39,9 +41,14 @@ def main() -> int:
                 "--global",
                 "NLC_INSTALL_SCOPE",
                 "/dev/tty",
+                "install_has_keyboard",
+                "-c /dev/tty",
                 "rev-parse --show-toplevel",
                 "skills_staging",
                 "Lazy-load skills (disable-model-invocation)? y/N",
+                "planit/SKILL.md",
+                "planit-identity",
+                "installed Planit bytes do not match integrity/planit-skill-registry.json",
             ),
         ),
         (
@@ -50,9 +57,13 @@ def main() -> int:
             (
                 "NLC_INSTALL_SCOPE",
                 "local",
+                "Test-InstallHasKeyboard",
                 "SkillsStaging",
                 "nlc-launcher.cmd",
                 "Lazy-load skills (disable-model-invocation)? y/N",
+                "planit/SKILL.md",
+                "planit-identity",
+                "installed Planit bytes do not match integrity/planit-skill-registry.json",
             ),
         ),
         (
@@ -74,10 +85,26 @@ def main() -> int:
         for needle in needles:
             if needle not in text:
                 violations.append(f"{rel} missing {needle!r}")
+    if "[[ -t 0 ]]" in sh or "&& -t 0" in sh:
+        violations.append("execute.sh still treats stdin TTY as the keyboard")
+    if "[Console]::IsInputRedirected" in ps1:
+        violations.append("execute.ps1 still treats redirected stdin as no keyboard")
     if "bash \"${skill_check_goal}\" --root \"${AGENTS_SKILLS}\"" in sh:
         violations.append("execute.sh still grades mixed AGENTS_SKILLS")
     if "--root $AgentsSkills" in ps1 and "SkillsStaging" not in ps1:
         violations.append("execute.ps1 still grades mixed AgentsSkills")
+    skip_idx = sh.find('if [[ -z "${NLC_SKIP_VERIFY:-}" ]]')
+    identity_call = sh.find('verify_installed_planit_identity "${AGENTS_SKILLS}/planit/SKILL.md"')
+    if identity_call < 0:
+        violations.append("execute.sh must run planit-identity on the destination Planit file")
+    elif skip_idx >= 0 and identity_call > skip_idx:
+        violations.append("execute.sh must not hide Planit identity behind NLC_SKIP_VERIFY")
+    ps_skip = ps1.find("if (-not $env:NLC_SKIP_VERIFY)")
+    ps_identity = ps1.find("Confirm-InstalledPlanitIdentity -Loaded $AgentsPlanit")
+    if ps_identity < 0:
+        violations.append("execute.ps1 must run planit-identity on the destination Planit file")
+    elif ps_skip >= 0 and ps_identity > ps_skip:
+        violations.append("execute.ps1 must not hide Planit identity behind NLC_SKIP_VERIFY")
     for v in violations:
         print(f"VIOLATION {v}")
     if violations:

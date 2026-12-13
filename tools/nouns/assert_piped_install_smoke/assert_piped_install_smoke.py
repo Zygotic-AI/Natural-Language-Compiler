@@ -21,6 +21,7 @@ def main() -> int:
         **os.environ,
         "NLC_RAW_BASE": f"file://{ROOT}",
         "NLC_INSTALL_ROOT": "/tmp/nlc-piped-install-smoke-root",
+        "CI": "1",
     }
     proc = subprocess.run(
         ["bash", "-c", f'curl -fsSL "file://{INSTALL}" | bash -s'],
@@ -37,6 +38,10 @@ def main() -> int:
         return 1
     if "goals/hub_install/execute.sh: No such file" in out or "/tmp/goals/hub_install" in out:
         print("ASSERT:FAIL piped install still uses broken thin-entrypoint path")
+        return 1
+    if "Install where?" in out or "Lazy-load skills" in out:
+        print("ASSERT:FAIL piped install prompted while CI=1")
+        print(out[-600:])
         return 1
     print("ASSERT:PASS piped install.sh bootstraps execute.sh")
     return 0

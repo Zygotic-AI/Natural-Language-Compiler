@@ -73,6 +73,7 @@ See [ADR 0029](0029-adr-lineage-active-set-and-bind-snapshot.md) and [ADR 0059](
 | 0059 | 2026-11-07 | ADR revision and history | active | — | L-0059 |
 | 0060 | 2026-11-10 | install scope global or local; PATH nlc execs the repo copy | active | — | L-0060 |
 | 0061 | 2026-11-21 | issue #126 release in seven steps | active | — | L-0061 |
+| 0062 | 2026-12-12 | session | active | — | L-0062 |
 
 ## Lineage format
 

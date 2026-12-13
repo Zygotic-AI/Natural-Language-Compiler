@@ -534,6 +534,10 @@
       "gate_set_manifest",
       "owner_sidecar"
     ],
+    "adrs/0062-identity-locked-skill-bytes.md": [
+      "gate_set_manifest",
+      "owner_sidecar"
+    ],
     "adrs/ACTIVE.md": [
       "gate_set_manifest"
     ],
@@ -692,6 +696,10 @@
       "owner_sidecar"
     ],
     "adrs/history/0059-adr-revision-and-history-1.md": [
+      "gate_set_manifest",
+      "owner_sidecar"
+    ],
+    "adrs/history/0060-install-scope-and-path-dispatch-1.md": [
       "gate_set_manifest",
       "owner_sidecar"
     ],
@@ -2102,6 +2110,9 @@
     "tools/assert-impact-graph-generated.py": [
       "gate_set_manifest"
     ],
+    "tools/assert-install-curl-pipe-prompts-passes.py": [
+      "gate_set_manifest"
+    ],
     "tools/assert-install-foreign-skills-passes.py": [
       "gate_set_manifest"
     ],
@@ -2112,6 +2123,9 @@
       "gate_set_manifest"
     ],
     "tools/assert-install-local-pin-passes.py": [
+      "gate_set_manifest"
+    ],
+    "tools/assert-install-planit-identity-passes.py": [
       "gate_set_manifest"
     ],
     "tools/assert-install-verify-passes.py": [
@@ -4793,6 +4807,15 @@
     "tools/nouns/assert_impact_graph_generated/schemas/verbs.schema.json": [
       "gate_set_manifest"
     ],
+    "tools/nouns/assert_install_curl_pipe_prompts_passes/README.md": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/assert_install_curl_pipe_prompts_passes/__init__.py": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/assert_install_curl_pipe_prompts_passes/assert_install_curl_pipe_prompts_passes.py": [
+      "gate_set_manifest"
+    ],
     "tools/nouns/assert_install_foreign_skills_passes/README.md": [
       "gate_set_manifest"
     ],
@@ -4863,6 +4886,15 @@
       "gate_set_manifest"
     ],
     "tools/nouns/assert_install_local_pin_passes/schemas/verbs.schema.json": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/assert_install_planit_identity_passes/README.md": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/assert_install_planit_identity_passes/__init__.py": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/assert_install_planit_identity_passes/assert_install_planit_identity_passes.py": [
       "gate_set_manifest"
     ],
     "tools/nouns/assert_install_verify_passes/README.md": [

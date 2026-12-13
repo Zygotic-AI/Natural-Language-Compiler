@@ -224,6 +224,10 @@
     "0061": {
       "gate": "tools/nouns/nlc_release_tag_gate/nlc_release_tag_gate.py",
       "fixture": "tools/assert-tag-digest-signature-required-fails.py"
+    },
+    "0062": {
+      "gate": "tools/fitness-install-scope.py",
+      "fixture": "tools/assert-install-planit-identity-passes.py"
     }
   },
   "constraints": {

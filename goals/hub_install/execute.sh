@@ -48,11 +48,11 @@ if [[ -z "${SCOPE}" ]]; then
       echo "Install where?"
       echo "  global — this user (~/.local/share/nlc, ~/.agents/skills)"
       echo "  local  — this repo (.nlc/hub, ./nlc)"
-      printf "global or local [global]: "
+      printf "global or local [local]: "
     } > /dev/tty
-    read -r SCOPE < /dev/tty || SCOPE=global
+    read -r SCOPE < /dev/tty || SCOPE=local
   fi
-  SCOPE="$(printf '%s' "${SCOPE:-global}" | tr '[:upper:]' '[:lower:]' | tr -d '[:space:]')"
+  SCOPE="$(printf '%s' "${SCOPE:-local}" | tr '[:upper:]' '[:lower:]' | tr -d '[:space:]')"
 fi
 if [[ "${SCOPE}" != "global" && "${SCOPE}" != "local" ]]; then
   echo "Install can't continue — install place must be global or local." >&2
@@ -63,15 +63,15 @@ if [[ "${SCOPE}" != "global" && "${SCOPE}" != "local" ]]; then
 fi
 
 # Same keyboard test as install scope. CI or no /dev/tty takes Enter defaults.
-LAZY=false
+LAZY=true
 if install_has_keyboard; then
-  printf 'Lazy-load skills (disable-model-invocation)? y/N ' > /dev/tty
+  printf 'Lazy-load skills (disable-model-invocation)? Y/n ' > /dev/tty
   lazy_ans=""
   read -r lazy_ans < /dev/tty || lazy_ans=""
   lazy_ans="$(printf '%s' "${lazy_ans}" | tr '[:upper:]' '[:lower:]' | tr -d '[:space:]')"
   case "${lazy_ans}" in
-    y|yes) LAZY=true ;;
-    *) LAZY=false ;;
+    n|no) LAZY=false ;;
+    *) LAZY=true ;;
   esac
 fi
 
@@ -121,6 +121,7 @@ if install_has_keyboard; then
   echo "  keyboard: /dev/tty"
 else
   echo "  keyboard: none"
+  echo "  no keyboard: not prompting; scope=${SCOPE} lazy-load=${LAZY}"
 fi
 echo "  target: ${INSTALL_ROOT}"
 echo "  skills: ${AGENTS_SKILLS}"

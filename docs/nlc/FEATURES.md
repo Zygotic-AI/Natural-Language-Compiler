@@ -37,7 +37,7 @@ Companion maps (what the practice *does*, live gaps, task log): [`docs/JOBS-TO-B
 | **Planet** | The NLC execution path that builds artifacts (compile / planit / leaf skills). Product story for how produced work is audited and accounted for — not a second product name for the hub repo. |
 | **Artifact manifest** | JSON that accompanies a work product and describes it. Post-production audit consumes the manifest **and** the work product. |
 | **Run-level index** | One JSON per Planet run that contains or indexes every artifact manifest from that run. |
-| **Lazy-load skills** | The install question `Lazy-load skills (disable-model-invocation)? y/N`. `y` or `yes` writes `disable-model-invocation: true` on skills that install copies (slash-only). Enter, `n`, or any other answer writes `false` (the model may invoke them). Planit (`planit/SKILL.md`) is identity-locked: install copies it unchanged. |
+| **Lazy-load skills** | The install question `Lazy-load skills (disable-model-invocation)? Y/n`. Enter, `y`, `yes`, or any other answer except `n` / `no` writes `disable-model-invocation: true` on skills that install copies (slash-only). `n` or `no` writes `false` (the model may invoke them). Planit (`planit/SKILL.md`) is identity-locked: install copies it unchanged. |
 
 ---
 
@@ -112,7 +112,7 @@ The public site (naturallanguagecoding.ai / naturallanguagecompiler.ai) uses the
 
 | Feature | What the customer gets | Why it is here |
 | ------- | ---------------------- | -------------- |
-| Lazy-load skills | On a keyboard the installer asks `Lazy-load skills (disable-model-invocation)? y/N`. Enter, `n`, or any other answer writes `disable-model-invocation: false` on the skills this install copies. `y` or `yes` writes `true`. `CI` set, or no `/dev/tty`, does not ask and writes `false`. Skills already in the folder that this install did not copy stay as they are. Hub source skills stay `true`. Planit (`planit/SKILL.md`) is identity-locked and is not rewritten. | Auto-invoke is the install default. Slash-only lazy load is the opt-in. The repo copy stays slash-only until install applies the choice. |
+| Lazy-load skills | On a keyboard the installer asks `Lazy-load skills (disable-model-invocation)? y/N`. Enter, `n`, or any other answer writes `disable-model-invocation: false` on the skills this install copies. `y` or `yes` writes `true`. `CI` set, or no `/dev/tty`, does not ask and writes `false`. Skills already in the folder that this install did not copy stay as they are. Hub source skills stay `true`. Planit (`planit/SKILL.md`) is identity-locked and is not rewritten. | Auto-invoke was the install default on this tag. Slash-only lazy load was the opt-in. Enter defaults later became local + lazy-on (issue #185). |
 | Product story pack | Feature narratives, operator flows, and the concept graph for what is already tagged and what is still upcoming | One story file, so a later reader does not re-derive the order. Upcoming items stay upcoming. |
 | Client verify follows stage | Bind-ready packet is prove before compile. Fingerprints after compile. Hub `release-audit` is ship-check. Fail text is ADR 0018. | v0.8.0 pin on an uncompiled app failed prove for missing `goals/` and fingerprints. That delivered no value. |
 | Hub prove is the commit | Hub `./nlc verify` / `ci_fitness.py` is NOT_MET while `git status --porcelain` is non-empty. | Local MET then GitHub red: content-tree stamp hashed `git ls-files` before `git add` (`c321b42`). Docs and regen checklists did not make prove and CI the same object. |
@@ -131,7 +131,13 @@ The public site (naturallanguagecoding.ai / naturallanguagecompiler.ai) uses the
 | Feature | What the customer gets | Why it is here |
 | ------- | ---------------------- | -------------- |
 | Identity-locked Planit at install | Lazy-load does not rewrite `planit/SKILL.md`. After the copy, install runs `./nlc planit-identity --loaded` on the destination Planit copies. Non-zero is `INSTALL:NOT_MET`. Other hub skills still follow the lazy-load flag. Hub source Planit and the registry stay the published bytes. | The skill install tells you to run must pass the identity check. A piped install was rewriting Planit and still printing `INSTALL:MET`. One ignored frontmatter line is enough to load a different skill and still pass. Shipped as v0.9.1, not a new install mode. |
-| Keyboard install prompts | The documented `curl \| bash` from a keyboard asks **global** or **local**, then lazy-load. Answers are read from `/dev/tty` (Windows: console `Read-Host`). `CI` set, or no usable `/dev/tty`, takes the Enter defaults (global, lazy N) and does not hang. Flags skip the questions. | The advertised one-liner always has piped stdin. Gating on stdin TTY made that install never ask. Keyboard is `/dev/tty`, not file descriptor 0. Shipped as v0.9.1. |
+| Keyboard install prompts | The documented `curl \| bash` from a keyboard asks **global** or **local**, then lazy-load. Answers are read from `/dev/tty` (Windows: console `Read-Host`). `CI` set, or no usable `/dev/tty`, takes the Enter defaults and does not hang. Flags skip the questions. | The advertised one-liner always has piped stdin. Gating on stdin TTY made that install never ask. Keyboard is `/dev/tty`, not file descriptor 0. Shipped as v0.9.1. Enter defaults later became local + lazy-on (issue #185). |
+
+### On main after v0.9.1
+
+| Feature | What the customer gets | Why it is here |
+| ------- | ---------------------- | -------------- |
+| Install Enter defaults | Keyboard Enter, and no-keyboard (`CI` or no `/dev/tty`), take **local** and lazy-load **yes**. No-keyboard prints `no keyboard: not prompting; scope=… lazy-load=…`. Flags still skip the questions. Local still needs a git repo. | Issue #185. Interactive still prompts every option. Detection stays `/dev/tty` so documented `curl \| bash` from a keyboard still asks. |
 
 ---
 

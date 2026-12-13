@@ -18,7 +18,7 @@ Do not treat [`HOLES.md`](HOLES.md), root [`TODO`](TODO), or [`docs/USE-CASES.md
 
 `last_pass_tree_hash:` see [`integrity/hub-content-tree-hash.txt`](integrity/hub-content-tree-hash.txt) (ADR 0050 content fingerprint; not a commit id).
 
-Last pass (26-12-13). FEATURES Released lists identity-lock and keyboard prompts under v0.9.1 (the tag that shipped them). Inference: [`integrity/full-nlc-audit-inference-record.json`](integrity/full-nlc-audit-inference-record.json). UC14/16/20 expansion remains parked. README diagrams are in the README product picture.
+Last pass (26-12-13). Install Enter defaults are local + lazy-on (issue #185). Keyboard detection stays `/dev/tty`. Inference: [`integrity/full-nlc-audit-inference-record.json`](integrity/full-nlc-audit-inference-record.json). UC14/16/20 expansion remains parked. README diagrams are in the README product picture.
 
 ---
 

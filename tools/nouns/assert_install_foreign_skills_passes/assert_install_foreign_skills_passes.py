@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 EXECUTE = ROOT / "goals" / "hub_install" / "execute.sh"
-PROMPT = "Lazy-load skills (disable-model-invocation)? y/N"
+PROMPT = "Lazy-load skills (disable-model-invocation)? Y/n"
 FOREIGN_SKILL_BODY = """---
 name: abbie-command
 description: Use when invoking /abbie-command or working with get_template, run_model,
@@ -123,8 +123,8 @@ def _assert_install_ok(label: str, home: Path, store: Path, proc: subprocess.Com
         return f"{label}: author check still graded foreign skills\n{out[-1600:]}"
     if PROMPT in out:
         return f"{label}: prompted while non-interactive"
-    if "lazy-load: false" not in out:
-        return f"{label}: missing lazy-load: false\n{out[-800:]}"
+    if "lazy-load: true" not in out:
+        return f"{label}: missing lazy-load: true\n{out[-800:]}"
     planit = home / ".agents" / "skills" / "planit" / "SKILL.md"
     foreign = home / ".agents" / "skills" / "abbie-command" / "SKILL.md"
     if not planit.is_file():

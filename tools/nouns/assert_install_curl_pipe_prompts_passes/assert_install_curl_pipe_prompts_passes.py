@@ -12,6 +12,7 @@ BOUNDARY = "bba-emit"
 
 import os
 import pty
+import subprocess
 import sys
 import tempfile
 import time
@@ -19,8 +20,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 EXECUTE = ROOT / "goals" / "hub_install" / "execute.sh"
-SCOPE_PROMPT = b"global or local [global]:"
-LAZY_PROMPT = b"Lazy-load skills (disable-model-invocation)? y/N"
+SCOPE_PROMPT = b"global or local [local]:"
+LAZY_PROMPT = b"Lazy-load skills (disable-model-invocation)? Y/n"
 
 
 def _install_env(home: Path, store: Path) -> dict[str, str]:
@@ -36,7 +37,7 @@ def _install_env(home: Path, store: Path) -> dict[str, str]:
     return env
 
 
-def _run_pipe_stdin_with_keyboard(home: Path, store: Path) -> tuple[int, str]:
+def _run_pipe_stdin_with_keyboard(home: Path, store: Path, repo: Path) -> tuple[int, str]:
     env = _install_env(home, store)
     pid, fd = pty.fork()
     if pid == 0:
@@ -44,7 +45,7 @@ def _run_pipe_stdin_with_keyboard(home: Path, store: Path) -> tuple[int, str]:
         os.dup2(r, 0)
         os.close(r)
         os.close(w)
-        os.chdir(str(ROOT))
+        os.chdir(str(repo))
         os.execvpe("bash", ["bash", str(EXECUTE)], env)
         os._exit(127)
     os.set_blocking(fd, False)
@@ -66,7 +67,7 @@ def _run_pipe_stdin_with_keyboard(home: Path, store: Path) -> tuple[int, str]:
                 os.write(fd, b"\n")
                 sent_scope = True
             if sent_scope and not sent_lazy and LAZY_PROMPT in buf:
-                os.write(fd, b"n\n")
+                os.write(fd, b"\n")
                 sent_lazy = True
         wpid, st = os.waitpid(pid, os.WNOHANG)
         if wpid != 0:
@@ -99,15 +100,18 @@ def main() -> int:
         base = Path(tmp)
         home = base / "home"
         store = base / "store"
+        repo = base / "app"
         home.mkdir()
-        code, out = _run_pipe_stdin_with_keyboard(home, store)
+        repo.mkdir()
+        subprocess.run(["git", "init"], cwd=str(repo), check=True, capture_output=True)
+        code, out = _run_pipe_stdin_with_keyboard(home, store, repo)
         if code != 0:
             print(f"ASSERT:FAIL curl|bash keyboard: install exit {code}\n{out[-1600:]}")
             return 1
         if "Install where?" not in out:
             print(f"ASSERT:FAIL curl|bash keyboard: scope prompt missing\n{out[-800:]}")
             return 1
-        if "Lazy-load skills (disable-model-invocation)? y/N" not in out:
+        if "Lazy-load skills (disable-model-invocation)? Y/n" not in out:
             print(f"ASSERT:FAIL curl|bash keyboard: lazy-load prompt missing\n{out[-800:]}")
             return 1
         if "keyboard: /dev/tty" not in out:
@@ -116,11 +120,11 @@ def main() -> int:
         if "INSTALL:NOT_MET" in out:
             print(f"ASSERT:FAIL curl|bash keyboard: INSTALL:NOT_MET\n{out[-1600:]}")
             return 1
-        if "scope: global" not in out:
-            print(f"ASSERT:FAIL curl|bash keyboard: Enter must pick global\n{out[-800:]}")
+        if "scope: local" not in out:
+            print(f"ASSERT:FAIL curl|bash keyboard: Enter must pick local\n{out[-800:]}")
             return 1
-        if "lazy-load: false" not in out:
-            print(f"ASSERT:FAIL curl|bash keyboard: Enter must pick lazy-load false\n{out[-800:]}")
+        if "lazy-load: true" not in out:
+            print(f"ASSERT:FAIL curl|bash keyboard: Enter must pick lazy-load true\n{out[-800:]}")
             return 1
     print("ASSERT:PASS curl | bash at a keyboard prompts")
     return 0

@@ -17,6 +17,7 @@ LANDMINES = (
     "assert-install-foreign-skills-passes.py",
     "assert-install-planit-identity-passes.py",
     "assert-install-curl-pipe-prompts-passes.py",
+    "assert-install-noninteractive-defaults-passes.py",
 )
 
 
@@ -45,7 +46,10 @@ def main() -> int:
                 "-c /dev/tty",
                 "rev-parse --show-toplevel",
                 "skills_staging",
-                "Lazy-load skills (disable-model-invocation)? y/N",
+                "Lazy-load skills (disable-model-invocation)? Y/n",
+                "global or local [local]:",
+                "no keyboard: not prompting;",
+                "SCOPE:-local",
                 "planit/SKILL.md",
                 "planit-identity",
                 "installed Planit bytes do not match integrity/planit-skill-registry.json",
@@ -60,7 +64,9 @@ def main() -> int:
                 "Test-InstallHasKeyboard",
                 "SkillsStaging",
                 "nlc-launcher.cmd",
-                "Lazy-load skills (disable-model-invocation)? y/N",
+                "Lazy-load skills (disable-model-invocation)? Y/n",
+                "global or local [local]",
+                "no keyboard: not prompting;",
                 "planit/SKILL.md",
                 "planit-identity",
                 "installed Planit bytes do not match integrity/planit-skill-registry.json",

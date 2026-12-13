@@ -133,11 +133,11 @@ The public site (naturallanguagecoding.ai / naturallanguagecompiler.ai) uses the
 | Identity-locked Planit at install | Lazy-load does not rewrite `planit/SKILL.md`. After the copy, install runs `./nlc planit-identity --loaded` on the destination Planit copies. Non-zero is `INSTALL:NOT_MET`. Other hub skills still follow the lazy-load flag. Hub source Planit and the registry stay the published bytes. | The skill install tells you to run must pass the identity check. A piped install was rewriting Planit and still printing `INSTALL:MET`. One ignored frontmatter line is enough to load a different skill and still pass. Shipped as v0.9.1, not a new install mode. |
 | Keyboard install prompts | The documented `curl \| bash` from a keyboard asks **global** or **local**, then lazy-load. Answers are read from `/dev/tty` (Windows: console `Read-Host`). `CI` set, or no usable `/dev/tty`, takes the Enter defaults and does not hang. Flags skip the questions. | The advertised one-liner always has piped stdin. Gating on stdin TTY made that install never ask. Keyboard is `/dev/tty`, not file descriptor 0. Shipped as v0.9.1. Enter defaults later became local + lazy-on (issue #185). |
 
-### On main after v0.9.1
+### v0.9.2
 
 | Feature | What the customer gets | Why it is here |
 | ------- | ---------------------- | -------------- |
-| Install Enter defaults | Keyboard Enter, and no-keyboard (`CI` or no `/dev/tty`), take **local** and lazy-load **yes**. No-keyboard prints `no keyboard: not prompting; scope=… lazy-load=…`. Flags still skip the questions. Local still needs a git repo. | Issue #185. Interactive still prompts every option. Detection stays `/dev/tty` so documented `curl \| bash` from a keyboard still asks. |
+| Install Enter defaults | Keyboard Enter, and no-keyboard (`CI` or no `/dev/tty`), take **local** and lazy-load **yes**. No-keyboard prints `no keyboard: not prompting; scope=… lazy-load=…`. Flags still skip the questions. Local still needs a git repo. | Issue #185. Interactive still prompts every option. Detection stays `/dev/tty` so documented `curl \| bash` from a keyboard still asks. Shipped as v0.9.2. |
 
 ---
 

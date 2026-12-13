@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 EXECUTE = ROOT / "goals" / "hub_install" / "execute.sh"
-PROMPT = "Lazy-load skills (disable-model-invocation)? y/N"
+PROMPT = "Lazy-load skills (disable-model-invocation)? Y/n"
 REGISTRY = ROOT / "integrity" / "planit-skill-registry.json"
 
 
@@ -111,10 +111,10 @@ def _test_noninteractive_local(base: Path) -> str | None:
         return f"noninteractive local: agents planit hash {_file_hash(agents)} != {expected}"
     if _file_hash(cursor) != expected:
         return f"noninteractive local: cursor planit hash {_file_hash(cursor)} != {expected}"
-    if _invocation_flag(_other_skill(repo)) != "false":
+    if _invocation_flag(_other_skill(repo)) != "true":
         return (
             "noninteractive local: other hub skill flag "
-            f"{_invocation_flag(_other_skill(repo))!r}, expected 'false'"
+            f"{_invocation_flag(_other_skill(repo))!r}, expected 'true'"
         )
     met = _run_identity(repo, agents)
     met_out = (met.stdout or "") + (met.stderr or "")

@@ -23,6 +23,7 @@ LANDMINES = (
     "assert-install-foreign-skills-passes.py",
     "assert-install-planit-identity-passes.py",
     "assert-install-curl-pipe-prompts-passes.py",
+    "assert-install-noninteractive-defaults-passes.py",
 )
 
 

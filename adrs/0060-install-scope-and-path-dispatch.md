@@ -2,15 +2,15 @@
 
 - Status: Accepted
 - Date: 2026-11-10
-- Revision: 2
+- Revision: 3
 - Deciders: Human manager
-- Ratified-by: Human manager (install into the current repo; PATH commands exec the repo copy, 2026-11-10; keyboard is `/dev/tty` not stdin, 2026-12-12)
+- Ratified-by: Human manager (install into the current repo; PATH commands exec the repo copy, 2026-11-10; keyboard is `/dev/tty` not stdin, 2026-12-12; Enter defaults are local + lazy-on, 2026-12-13)
 - Class: E (boundary meaning of where the hub copy lives) + C (install use-case)
 - Corpus: nlc
 - Amends: [ADR 0015](0015-distribution-lock-and-version-store.md) (`store: project` layout and operator contract)
 - Related: [ADR 0018](0018-human-cli-interview-on-gap.md) (gap copy), [ADR 0054](0054-published-skill-author-contract.md) (author check on the hub copied tree), [ADR 0062](0062-identity-locked-skill-bytes.md) (identity-locked Planit bytes)
 - Product story and reasons: [`docs/nlc/FEATURES.md`](../docs/nlc/FEATURES.md)
-- Version class of this change: **patch** (documented `curl | bash` from a keyboard must prompt; no new install mode)
+- Version class of this change: **patch** (same two questions; which value Enter and no-keyboard take)
 
 ## Context
 
@@ -20,13 +20,15 @@ The operator contract for the pin is: the installer prompts **global** or **loca
 
 Revision 1 gated that prompt on stdin being a terminal (`-t 0` / `IsInputRedirected`). The only advertised install is `curl | bash` (and `irm | iex`). That command always has piped stdin, so the advertised install never prompted. Answers already go to `/dev/tty`. The gate must be the same device.
 
+Revision 2 kept Enter defaults as global and lazy-off. [Issue 185](https://github.com/Zygotic-AI/Natural-Language-Compiler/issues/185) (install: prompt every option at a keyboard; otherwise take local + lazy-load without asking) is the product choice for those defaults. Keyboard detection stays `/dev/tty`.
+
 ## Decision
 
 1. **Two install scopes.** `global` — user store, `~/.local/bin` shim, overlay hub skills into `~/.agents/skills`. `local` — hub bytes under `<repo>/.nlc` (`store: project`, `store_path: .nlc`), `./nlc` in that repo if missing, overlay hub skills into `<repo>/.agents/skills`. Local does not write the user-store hub or `~/.agents/skills`. Both scopes still install or refresh the PATH shim so dispatch works.
 
-2. **How scope and lazy-load are chosen.** `--global` / `--local` or `NLC_INSTALL_SCOPE=global|local` win for scope. **Keyboard** is: `CI` unset **and** `/dev/tty` is a usable character device (Windows: `CI` unset and `UserInteractive`). Stdin being a pipe is not “no keyboard.” If scope flags are empty and there is a keyboard, prompt on `/dev/tty` (Windows: `Read-Host` / console), not on stdin: global or local. Enter or empty is **global**. The lazy-load question uses the same keyboard test; Enter, `n`, or any other answer is **false**. If there is no keyboard (`CI` set, or no usable `/dev/tty` / non-interactive host), take those Enter defaults without a prompt.
+2. **How scope and lazy-load are chosen.** `--global` / `--local` or `NLC_INSTALL_SCOPE=global|local` win for scope. **Keyboard** is: `CI` unset **and** `/dev/tty` is a usable character device (Windows: `CI` unset and `UserInteractive`). Stdin being a pipe is not “no keyboard.” If scope flags are empty and there is a keyboard, prompt on `/dev/tty` (Windows: `Read-Host` / console), not on stdin: global or local. Enter or empty is **local**. The lazy-load question uses the same keyboard test; Enter, `y`, `yes`, or any other answer except `n` / `no` is **true**. If there is no keyboard (`CI` set, or no usable `/dev/tty` / non-interactive host), take those Enter defaults without a prompt, and print the resolved `scope` and `lazy-load` as taken.
 
-3. **Local needs a current repo.** Git worktree root walking from cwd. If none: refuse with problem + fix (cd into a repo, `git init`, or `--global`). Do not write a hub into an unrooted directory.
+3. **Local needs a current repo.** Git worktree root walking from cwd. If none: refuse with problem + fix (cd into a repo, `git init`, or `--global`). Do not write a hub into an unrooted directory. No-keyboard default local therefore fails outside a git repo unless `--global` / `NLC_INSTALL_SCOPE=global` is set.
 
 4. **PATH dispatch.** Identity of “the global version” is the installed path (`~/.local/bin/nlc` or `nlc.cmd`), not the script text. If this process is that shim, walk up from cwd. If `nlc` / `nlc.cmd` exists and is not this shim, `exec` it with unmodified argv. Else if `.nlc/lock.json` has `store: project` and that store’s `hub/tools/nlc.py` exists, exec that Python with `--project` the lock’s repo and the same argv. Failed exec is `NOT_MET`, not silent fall-back. The repo copy must not apply the PATH-shim check (no recursion). `NLC_HUB` does not skip this dispatch on the global shim.
 
@@ -43,6 +45,7 @@ Revision 1 gated that prompt on stdin being a terminal (`-t 0` / `IsInputRedirec
 - Hub clone `./nlc` already is a repo version; PATH `nlc` inside that clone execs it.
 - Documented `curl | bash` from a keyboard asks. CI and cron set `CI` (or have no `/dev/tty`) and take defaults.
 - Tests that must not prompt set `CI=1`. Capture of stdout is not “no keyboard.”
+- First-run `curl | bash` outside a git repo: type **global**, or pass `--global`. Enter (local) refuses without a worktree.
 
 ## Rejected
 
@@ -52,13 +55,12 @@ Revision 1 gated that prompt on stdin being a terminal (`-t 0` / `IsInputRedirec
 - Grading mixed destination skills after install.
 - Letting `NLC_HUB` skip PATH dispatch when the binary is the global shim.
 - Identity = “this file contains dispatch code” (a copied launcher in `./nlc` would loop).
-- Changing Enter defaults to local + lazy-on (a later product choice, not this keyboard fix).
 
 ## Proposal (G-PROPOSE)
 
 - **Change class:** E + C
 - **Nouns / verbs / goals touched:** distribution lock (`store`), `goals/hub_install`, PATH launchers, adopter `./nlc`
-- **Adjectives that must hold:** documented `curl | bash` from a keyboard prompts; `CI` or no `/dev/tty` takes Enter defaults without hanging; local pin survives a later global upgrade; author check still runs on the hub copy
-- **Non-goals:** workspace-root shared store; committing hub bytes; changing global overlay when the operator picked global; flipping Enter defaults
-- **Tests:** `fitness-install-scope.py`; `assert-install-curl-pipe-prompts-passes.py`; `assert-install-local-dispatch-passes.py`; `assert-install-local-outside-repo-fails.py`; `assert-install-foreign-skills-passes.py`
-- **Impact:** PATH `nlc` in a locally pinned repo runs that hub; the documented one-liner asks when a person is at the keyboard
+- **Adjectives that must hold:** documented `curl | bash` from a keyboard prompts; `CI` or no `/dev/tty` takes Enter defaults (local, lazy-on) without hanging and prints them; local pin survives a later global upgrade; author check still runs on the hub copy
+- **Non-goals:** workspace-root shared store; committing hub bytes; changing global overlay when the operator picked global
+- **Tests:** `fitness-install-scope.py`; `assert-install-curl-pipe-prompts-passes.py`; `assert-install-noninteractive-defaults-passes.py`; `assert-install-local-dispatch-passes.py`; `assert-install-local-outside-repo-fails.py`; `assert-install-foreign-skills-passes.py`
+- **Impact:** PATH `nlc` in a locally pinned repo runs that hub; the documented one-liner asks when a person is at the keyboard; no-keyboard install pins the current repo and lazy-loads copied skills

@@ -703,6 +703,10 @@
       "gate_set_manifest",
       "owner_sidecar"
     ],
+    "adrs/history/0060-install-scope-and-path-dispatch-2.md": [
+      "gate_set_manifest",
+      "owner_sidecar"
+    ],
     "adrs/owner-approvals/0061-release-flow.approval.asc": [
       "gate_set_manifest"
     ],
@@ -2129,6 +2133,9 @@
       "gate_set_manifest"
     ],
     "tools/assert-install-local-pin-passes.py": [
+      "gate_set_manifest"
+    ],
+    "tools/assert-install-noninteractive-defaults-passes.py": [
       "gate_set_manifest"
     ],
     "tools/assert-install-planit-identity-passes.py": [
@@ -4892,6 +4899,9 @@
       "gate_set_manifest"
     ],
     "tools/nouns/assert_install_local_pin_passes/schemas/verbs.schema.json": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/assert_install_noninteractive_defaults_passes/assert_install_noninteractive_defaults_passes.py": [
       "gate_set_manifest"
     ],
     "tools/nouns/assert_install_planit_identity_passes/README.md": [

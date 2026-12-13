@@ -796,6 +796,12 @@ The documented `curl | bash` from a keyboard asks global/local and lazy-load. Ke
 
 - ✔ Prompt when `CI` is unset and `/dev/tty` is a usable terminal; read answers from `/dev/tty`; refuse stdin TTY as the keyboard gate. @done(26-12-12 21:15)
 
+## Done — install Enter defaults local + lazy-on ([ADR 0060](adrs/0060-install-scope-and-path-dispatch.md) revision 3)
+
+Keyboard Enter, and no-keyboard (`CI` or no `/dev/tty`), take **local** and lazy-load **yes**. No-keyboard prints the values taken. Detection stays `/dev/tty`.
+
+- ✔ Issue #185: prompt every option at a keyboard; no keyboard takes local + lazy-load and prints them. @done(26-12-13 03:20)
+
 ## Next milestone — full requirement import
 
 - ☐ A **policy / standard / etc** becomes accepted goals and if/then constraints, each citing source, page, and line. See FEATURES.md “Full requirement import.”

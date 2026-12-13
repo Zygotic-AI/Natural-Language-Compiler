@@ -42,11 +42,11 @@ if (-not $Scope) {
         Write-Host 'Install where?'
         Write-Host '  global — this user (~/.local/share/nlc, ~/.agents/skills)'
         Write-Host '  local  — this repo (.nlc/hub, ./nlc)'
-        $entered = Read-Host 'global or local [global]'
-        if ([string]::IsNullOrWhiteSpace($entered)) { $Scope = 'global' } else { $Scope = $entered.Trim().ToLowerInvariant() }
+        $entered = Read-Host 'global or local [local]'
+        if ([string]::IsNullOrWhiteSpace($entered)) { $Scope = 'local' } else { $Scope = $entered.Trim().ToLowerInvariant() }
     }
     else {
-        $Scope = 'global'
+        $Scope = 'local'
     }
 }
 if ($Scope -ne 'global' -and $Scope -ne 'local') {
@@ -58,12 +58,12 @@ if ($Scope -ne 'global' -and $Scope -ne 'local') {
 }
 
 # Same keyboard test as install scope. CI or a non-interactive host takes Enter defaults.
-$Lazy = $false
+$Lazy = $true
 if (Test-InstallHasKeyboard) {
-    $entered = Read-Host 'Lazy-load skills (disable-model-invocation)? y/N'
+    $entered = Read-Host 'Lazy-load skills (disable-model-invocation)? Y/n'
     if ($entered) {
         $token = $entered.Trim().ToLowerInvariant()
-        if ($token -eq 'y' -or $token -eq 'yes') { $Lazy = $true }
+        if ($token -eq 'n' -or $token -eq 'no') { $Lazy = $false }
     }
 }
 $LazyText = if ($Lazy) { 'true' } else { 'false' }
@@ -109,6 +109,7 @@ if (Test-InstallHasKeyboard) {
     Write-Host '  keyboard: console'
 } else {
     Write-Host '  keyboard: none'
+    Write-Host "  no keyboard: not prompting; scope=$Scope lazy-load=$LazyText"
 }
 Write-Host "  target: $InstallRoot"
 Write-Host "  skills: $AgentsSkills"

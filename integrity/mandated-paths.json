@@ -823,6 +823,9 @@
     "docs/adoption/RELEASE-v0.9.0.md": [
       "gate_set_manifest"
     ],
+    "docs/adoption/RELEASE-v0.9.1.md": [
+      "gate_set_manifest"
+    ],
     "docs/adoption/RELEASE.md": [
       "gate_set_manifest"
     ],
@@ -1775,6 +1778,9 @@
       "gate_set_manifest"
     ],
     "migrations/0.8.0_to_0.9.0/migration.yaml": [
+      "gate_set_manifest"
+    ],
+    "migrations/0.9.0_to_0.9.1/migration.yaml": [
       "gate_set_manifest"
     ],
     "migrations/README.md": [

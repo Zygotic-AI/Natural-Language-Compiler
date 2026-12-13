@@ -121,8 +121,17 @@ The public site (naturallanguagecoding.ai / naturallanguagecompiler.ai) uses the
 
 | Feature | What the customer gets | Why it is here |
 | ------- | ---------------------- | -------------- |
-| Identity-locked Planit at install | Lazy-load does not rewrite `planit/SKILL.md`. After the copy, install runs `./nlc planit-identity --loaded` on the destination Planit copies. Non-zero is `INSTALL:NOT_MET`. Other hub skills still follow the lazy-load flag. Hub source Planit and the registry stay the published bytes. | The skill install tells you to run must pass the identity check. A piped install was rewriting Planit and still printing `INSTALL:MET`. One ignored frontmatter line is enough to load a different skill and still pass. This is a patch on the 0.9.0 line, not a new install mode. |
-| Keyboard install prompts | The documented `curl \| bash` from a keyboard asks **global** or **local**, then lazy-load. Answers are read from `/dev/tty` (Windows: console `Read-Host`). `CI` set, or no usable `/dev/tty`, takes the Enter defaults (global, lazy N) and does not hang. Flags skip the questions. | The advertised one-liner always has piped stdin. Gating on stdin TTY made that install never ask. Keyboard is `/dev/tty`, not file descriptor 0. This is a patch on the 0.9.0 line. |
+| Working from an issue | `AGENTS.md` tells an agent to treat the issue body and the human’s comments as the words, post one result comment, and stop. | Relay bot text was being mixed with the human. |
+| Client verify packet | Packet before compile. Fail text is ADR 0018. | A pin on an uncompiled app failed prove and delivered no value. |
+| One owned Planit | The hub has one in-repo Planit. | A second copy under zyprompt drifted. |
+| Hub release in seven commands | `./release validate`, sign, main, tag. One owner signature after validate. GitHub Release from the tag. | The previous release surface was several overlapping commands. One sequence, nothing else in a release. |
+
+### v0.9.1
+
+| Feature | What the customer gets | Why it is here |
+| ------- | ---------------------- | -------------- |
+| Identity-locked Planit at install | Lazy-load does not rewrite `planit/SKILL.md`. After the copy, install runs `./nlc planit-identity --loaded` on the destination Planit copies. Non-zero is `INSTALL:NOT_MET`. Other hub skills still follow the lazy-load flag. Hub source Planit and the registry stay the published bytes. | The skill install tells you to run must pass the identity check. A piped install was rewriting Planit and still printing `INSTALL:MET`. One ignored frontmatter line is enough to load a different skill and still pass. Shipped as v0.9.1, not a new install mode. |
+| Keyboard install prompts | The documented `curl \| bash` from a keyboard asks **global** or **local**, then lazy-load. Answers are read from `/dev/tty` (Windows: console `Read-Host`). `CI` set, or no usable `/dev/tty`, takes the Enter defaults (global, lazy N) and does not hang. Flags skip the questions. | The advertised one-liner always has piped stdin. Gating on stdin TTY made that install never ask. Keyboard is `/dev/tty`, not file descriptor 0. Shipped as v0.9.1. |
 
 ---
 
@@ -306,10 +315,26 @@ Everything else in Upcoming stays off the milestone list until scheduled. Enabli
 
 ## Outstanding branches
 
-Reviewed 2026-11-16. `origin` has `main` and the release lines only. No other branch name belongs, so there is no table.
+Reviewed 2026-12-13. Release lines (`release/v*`) stay. The 2026-11-16 line that origin had `main` and the release lines only was false: extra names were still on origin.
+
+| Branch | Why it is still here |
+| ------ | -------------------- |
+| `cursor/issue-144-packet-skill-parity-cb56` | Open pull request #181 against `release/v0.10.0`. Interview packet schema vs prompt-shape. Not on `v0.9.1`. |
+| `planit-143-gca` | One unique commit: `#143` planit pass 2 binding decisions. Not on `main`. |
+| `126/adr-records` | Already on `main` (`v0.9.0`). Name not deleted this pass. |
+| `126/owner-sign-block` | Already on `main` (`v0.9.0`). Name not deleted this pass. |
+| `126/release-prose` | Already on `main` (`v0.9.0`). Name not deleted this pass. |
+| `126/seven-step-commands` | Already on `main` (`v0.9.0`). Name not deleted this pass. |
+| `cursor/adr-0018-verify-rca-todo-7f9f` | Already on `main` (`v0.9.0`). Name not deleted this pass. |
+| `cursor/working-from-issue-agents-md-70fa` | Already on `main` (`v0.9.0`). Name not deleted this pass. |
+| `fix/121-one-owned-planit` | Already on `main` (`v0.9.0`). Name not deleted this pass. |
+| `rca/126-release-state-spread` | Already on `main` (`v0.9.0`). Name not deleted this pass. |
+| `v080-pin-schema-skip` | Already on `main` (`v0.8.0`). Name not deleted this pass. |
+| `v080-shipped-tag-phrase` | Already on `main` (`v0.8.0`). Name not deleted this pass. |
 
 These names were deleted because they do not belong:
 
+- `cursor/planit-identity-install-1afa`. Merged to `release/v0.9.1` as pull request #186 and tagged `v0.9.1`. The identity-lock and keyboard-prompt work is on that release.
 - `cursor/nlc-planit-identity`. The Planit identity check is already on this release. The branch only added six unchecked task-list boxes about a deleted harness hook. Those boxes were not done.
 - `cursor/fitness-binder-debug`. It would rename exempt rule id `0051:L26` to `0051:L25`. The release rule file still says `0051:L26`.
 - `cursor/o4-sync-up-review-4623`. An October review packet for the already-shipped v0.3.0 line, including `tools/fitness-sync-up-review-appendix.py`. Not an upcoming feature.

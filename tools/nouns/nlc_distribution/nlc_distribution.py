@@ -418,6 +418,24 @@ def resolve_install_root_for_lock(project_root: Path, lock: dict[str, object]) -
     return path.resolve()
 
 
+def lock_store_for_project(project_root: Path) -> str:
+    """Return lock ``store`` (``user`` | ``workspace`` | ``project``).
+
+    No lock file → ``user``. Existing ``.nlc/lock.json`` that is unreadable or
+    not an object raises ``ValueError`` (must not fall through to home skills).
+    """
+    path = project_root.resolve() / ".nlc" / "lock.json"
+    if not path.is_file():
+        return "user"
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ValueError(f"unreadable lock {path}: {exc}") from exc
+    if not isinstance(data, dict):
+        raise ValueError(f"unreadable lock {path}: not an object")
+    return str(data.get("store", "user"))
+
+
 def resolve_skills_root_for_lock(
     project_root: Path,
     lock: dict[str, object] | None = None,
@@ -427,23 +445,19 @@ def resolve_skills_root_for_lock(
     Hub checkout (this compiler repo) uses in-tree ``.agents/skills``.
     ``store: project`` uses ``<repo>/.agents/skills``.
     Otherwise ``~/.agents/skills`` (global / ``store: user`` / workspace until
-    that install exists).
+    that install exists). Unreadable lock raises ``ValueError``.
     """
     project_root = project_root.resolve()
     if (project_root / "tools" / "nlc.py").is_file() and (
         project_root / "integrity" / "nlc-install-hashes.json"
     ).is_file():
         return project_root / ".agents" / "skills"
-    data = lock
-    if data is None:
-        path = project_root / ".nlc" / "lock.json"
-        if path.is_file():
-            try:
-                data = json.loads(path.read_text(encoding="utf-8"))
-            except (OSError, json.JSONDecodeError):
-                data = {}
-        else:
-            data = {}
-    if str(data.get("store", "user")) == "project":
+    if lock is None:
+        store = lock_store_for_project(project_root)
+    else:
+        if not isinstance(lock, dict):
+            raise ValueError("lock is not an object")
+        store = str(lock.get("store", "user"))
+    if store == "project":
         return project_root / ".agents" / "skills"
     return Path.home() / ".agents" / "skills"

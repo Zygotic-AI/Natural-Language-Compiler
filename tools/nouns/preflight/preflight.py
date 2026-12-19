@@ -35,7 +35,17 @@ def preflight_issues(hub: Path, project: Path) -> list[dict[str, str]]:
             }
         )
 
-    skills_root = resolve_skills_root_for_lock(project)
+    try:
+        skills_root = resolve_skills_root_for_lock(project)
+    except ValueError:
+        issues.append(
+            {
+                "id": "lock-unreadable",
+                "problem": "The compiler lock file exists but is unreadable.",
+                "fix": "Restore a valid .nlc/lock.json, then run: ./nlc doctor",
+            }
+        )
+        return issues
     planit = skills_root / "planit" / "SKILL.md"
     interview = skills_root / "interview" / "SKILL.md"
     if not planit.is_file() or not interview.is_file():

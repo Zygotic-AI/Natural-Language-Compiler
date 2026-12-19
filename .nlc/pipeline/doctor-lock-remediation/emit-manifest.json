@@ -1,0 +1,21 @@
+{
+  "schema": "nlc-emit-manifest/v0",
+  "emit_id": "e1",
+  "action_id": "a1",
+  "artifact_path": "tools/nouns/nlc_distribution/nlc_distribution.py",
+  "bound_adr_ids": ["0060", "0015", "0018", "0030"],
+  "audit": {
+    "status": "pass",
+    "path": ".nlc/pipeline/doctor-lock-remediation/audits/e1.json"
+  },
+  "gate": {
+    "status": "pass",
+    "default": "closed"
+  },
+  "decision_trace": [
+    "one lock_store_for_project reader for skills and doctor fix",
+    "unreadable lock is ValueError, not empty dict fall-through to home"
+  ],
+  "thought_anchors": ["lock store is the local/global pin"],
+  "unused": "na"
+}

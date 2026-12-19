@@ -42,6 +42,13 @@
       "outcome": "PASS",
       "command": "python3 tools/assert-install-local-doctor-passes.py",
       "at": "2026-12-19T02:06:11Z"
+    },
+    {
+      "artifact": "tools/nouns/nlc_distribution/nlc_distribution.py",
+      "gate_id": "lock-store-for-project",
+      "outcome": "PASS",
+      "command": "python3 tools/assert-install-local-doctor-passes.py",
+      "at": "2026-12-19T02:24:55Z"
     }
   ]
 }

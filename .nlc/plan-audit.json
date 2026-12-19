@@ -34,7 +34,7 @@
     {
       "id": "lock-ssot-no-new-config",
       "result": "PASS",
-      "note": "No second local/global JSON. store user|project on .nlc/lock.json is the option. Helper lives next to resolve_install_root_for_lock."
+      "note": "No second local/global JSON. store user|project on .nlc/lock.json is the option. lock_store_for_project is the one reader; unreadable lock raises."
     },
     {
       "id": "no-launcher-rewrite",

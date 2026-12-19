@@ -89,7 +89,7 @@ The public site (naturallanguagecoding.ai / naturallanguagecompiler.ai) uses the
 | Semantic rule apply | Must/forbid on tagged Python goals | First slice. Combining across different actions is upcoming. |
 | Human ship check | `./nlc ship-check` | Promotion is human. |
 | Compiler upgrade | `./nlc upgrade` walks the version chain | Global upgrade exists. Per-repo install pin is [ADR 0060](../../adrs/0060-install-scope-and-path-dispatch.md). |
-| Install doctor | `./nlc doctor` / `doctor fix` check skills in the lock’s install place (the repo after a local pin, the home folder after a global pin) and repair that same scope | Repair without re-reading the README. A local pin that still greets “skills missing” because doctor looked in `~/.agents/skills` is a false FAIL. |
+| Install doctor | `./nlc doctor` / `doctor fix` check skills in the lock’s install place (the repo after a local pin, the home folder after a global pin) and repair that same scope. An unreadable lock is a refuse, not a home-folder check. | Repair without re-reading the README. A local pin that still greets “skills missing” because doctor looked in `~/.agents/skills` is a false FAIL. |
 | Retry idempotency checks | Fail when a retry would double-apply | Fitness, not a dashboard feature. |
 | Quality as ops vs defects | Each gate is pass or fail | No partial scores. |
 | RCA packet | Record the process miss, not a person | Climb upstream. |

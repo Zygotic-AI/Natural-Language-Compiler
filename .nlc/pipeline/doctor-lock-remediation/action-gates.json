@@ -1,0 +1,12 @@
+[
+  {
+    "adr_id": "0060",
+    "gate_cmd": "python3",
+    "args": ["tools/fitness-install-scope.py"]
+  },
+  {
+    "adr_id": "0060",
+    "gate_cmd": "python3",
+    "args": ["tools/assert-install-local-doctor-passes.py"]
+  }
+]

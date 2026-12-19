@@ -69,6 +69,49 @@ def _check_resolver_unit() -> str | None:
     return None
 
 
+def _check_unreadable_lock() -> str | None:
+    _tools_on_path()
+    from nlc_distribution import lock_store_for_project, resolve_skills_root_for_lock
+    from nlc_preflight import preflight_issues
+    from nouns.nlc_hub_cli.nlc_hub_cli import doctor_fix_command
+
+    with tempfile.TemporaryDirectory(prefix="nlc-lock-unreadable-") as tmp:
+        home = Path(tmp) / "home"
+        home.mkdir()
+        env_home = os.environ.get("HOME")
+        os.environ["HOME"] = str(home)
+        try:
+            app = Path(tmp) / "app"
+            (app / ".nlc").mkdir(parents=True)
+            (app / ".nlc" / "lock.json").write_text("{not-json", encoding="utf-8")
+            try:
+                lock_store_for_project(app)
+                return "store reader: unreadable lock must raise"
+            except ValueError:
+                pass
+            try:
+                root = resolve_skills_root_for_lock(app)
+                return f"resolver: unreadable lock must raise, got {root}"
+            except ValueError:
+                pass
+            try:
+                doctor_fix_command(app, hub=ROOT)
+                return "doctor fix: unreadable lock must raise, not --global"
+            except ValueError:
+                pass
+            issues = preflight_issues(ROOT, app)
+            if not any(i.get("id") == "lock-unreadable" for i in issues):
+                return f"preflight: unreadable lock must report lock-unreadable, got {issues}"
+            if any("Agent skills are missing" in i.get("problem", "") for i in issues):
+                return "preflight: unreadable lock must not check home skills"
+        finally:
+            if env_home is None:
+                os.environ.pop("HOME", None)
+            else:
+                os.environ["HOME"] = env_home
+    return None
+
+
 def _check_doctor_fix_argv() -> str | None:
     _tools_on_path()
     from nouns.nlc_hub_cli.nlc_hub_cli import doctor_fix_command
@@ -128,6 +171,10 @@ def main() -> int:
         print(f"ASSERT:FAIL {err}")
         return 1
     err = _check_doctor_fix_argv()
+    if err:
+        print(f"ASSERT:FAIL {err}")
+        return 1
+    err = _check_unreadable_lock()
     if err:
         print(f"ASSERT:FAIL {err}")
         return 1

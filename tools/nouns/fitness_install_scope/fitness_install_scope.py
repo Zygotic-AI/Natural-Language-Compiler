@@ -94,17 +94,17 @@ def main() -> int:
         (
             "tools/nouns/nlc_distribution/nlc_distribution.py",
             dist,
-            ("resolve_skills_root_for_lock", "store", "project"),
+            ("resolve_skills_root_for_lock", "lock_store_for_project", "store", "project"),
         ),
         (
             "tools/nouns/preflight/preflight.py",
             preflight,
-            ("resolve_skills_root_for_lock",),
+            ("resolve_skills_root_for_lock", "lock-unreadable"),
         ),
         (
             "tools/nouns/nlc_hub_cli/nlc_hub_cli.py",
             cli,
-            ("doctor_fix_command", "--local", "--global"),
+            ("doctor_fix_command", "lock_store_for_project", "--local", "--global"),
         ),
     ):
         for needle in needles:

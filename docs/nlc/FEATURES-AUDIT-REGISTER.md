@@ -60,7 +60,7 @@ Working register for [`FEATURES-AUDIT-PLAN.md`](FEATURES-AUDIT-PLAN.md). Product
 | R31 | v0.2 | Semantic rule apply | Correct | `python3 tools/assert-rule-semantic-apply-fails.py` / `...-passes.py` ASSERT:PASS; pan semantic ASSERT:PASS (UC4/UC5) | claim: Must/forbid on tagged Python goals |
 | R32 | v0.2 | Human ship check | Correct | `./nlc ship-check --help` | claim: `./nlc ship-check` |
 | R33 | v0.2 | Compiler upgrade | Correct | `./nlc upgrade --help`; ADR 0014 upgrade path | claim: `./nlc upgrade` walks the version chain |
-| R34 | v0.2 | Install doctor | Correct | `./nlc doctor` / `doctor fix` help; `python3 tools/assert-install-local-doctor-passes.py` ASSERT:PASS (skills follow lock `store`) | claim: `./nlc doctor` / `doctor fix` |
+| R34 | v0.2 | Install doctor | Correct | `./nlc doctor` / `doctor fix` help; `python3 tools/assert-install-local-doctor-passes.py` ASSERT:PASS (skills follow lock `store`; unreadable lock refuses, not home) | claim: `./nlc doctor` / `doctor fix` |
 | R35 | v0.2 | Retry idempotency checks | Correct | `tools/fitness-c15-idempotent.py`; `python3 tools/assert-c15-fails.py` ASSERT:PASS (known-bad still fails) | Fitness, not dashboard — matches FEATURES note; claim: Fail when a retry would double-apply |
 | R36 | v0.2 | Quality as ops vs defects | Correct | `integrity/GATE.md` binary PASS/FAIL; `integrity/QUALITY_METRIC.md`; DESCRIBE ops vs defects | claim: Each gate is pass or fail |
 | R37 | v0.2 | RCA packet | Correct | `docs/nlc/RCA-PACKET.md` exists | claim: Record the process miss, not a person |

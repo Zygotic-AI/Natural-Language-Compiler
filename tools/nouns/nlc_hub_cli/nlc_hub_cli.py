@@ -13,7 +13,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "tools"))
-from nlc_distribution import default_install_root, hub_active_path, read_hub_version  # noqa: E402
+from nlc_distribution import (  # noqa: E402
+    default_install_root,
+    hub_active_path,
+    lock_store_for_project,
+    read_hub_version,
+)
 from nlc_cli_help import (  # noqa: E402
     help_new,
     help_pack,
@@ -115,16 +120,10 @@ def doctor_fix_command(project: Path, *, hub: Path | None = None) -> tuple[list[
 
     ``store: project`` → ``--local`` / ``-Local`` from the app root.
     Otherwise ``--global`` / ``-Global``. Never uses the hub-copy directory as cwd.
+    Unreadable lock raises ``ValueError`` (same reader as skills: ``lock_store_for_project``).
     """
     project = project.resolve()
-    store = "user"
-    lock_path = project / ".nlc" / "lock.json"
-    if lock_path.is_file():
-        try:
-            lock = json.loads(lock_path.read_text(encoding="utf-8"))
-            store = str(lock.get("store", "user"))
-        except (OSError, json.JSONDecodeError):
-            store = "user"
+    store = lock_store_for_project(project)
     local = store == "project"
     resolved_hub = hub if hub is not None else hub_root(project)
     if os.name == "nt":
@@ -146,7 +145,13 @@ def doctor_fix_command(project: Path, *, hub: Path | None = None) -> tuple[list[
 
 def cmd_doctor_fix(args: argparse.Namespace) -> int:
     root = project_root(getattr(args, "project", None))
-    cmd = doctor_fix_command(root)
+    try:
+        cmd = doctor_fix_command(root)
+    except ValueError:
+        print("Cannot repair install.")
+        print("  What's wrong: .nlc/lock.json exists but is not readable JSON.")
+        print("  Fix: restore a valid lock, then run ./nlc doctor fix")
+        return 1
     if cmd is None:
         print("Install script not found.")
         print(f"  Fix: {INSTALL_CMD}")

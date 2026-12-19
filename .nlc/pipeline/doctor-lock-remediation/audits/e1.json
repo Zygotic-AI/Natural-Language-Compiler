@@ -1,0 +1,23 @@
+{
+  "producer_role": "bbp-proposer",
+  "adversarial_auditor_role": "bbp-reviewer",
+  "verdict": "PASS",
+  "ssot_leaf_ids": [
+    "lock-store-for-project",
+    "lock-unreadable-refuse",
+    "assert-install-local-doctor-passes"
+  ],
+  "ssot_exit_status": "unreadable-lock-refuse-not-home",
+  "findings": [
+    {
+      "id": "fail-closed-lock",
+      "result": "PASS",
+      "note": "lock_store_for_project raises on unreadable lock; preflight id lock-unreadable; doctor fix does not pass --global"
+    },
+    {
+      "id": "one-store-reader",
+      "result": "PASS",
+      "note": "preflight and doctor_fix_command both call lock_store_for_project"
+    }
+  ]
+}

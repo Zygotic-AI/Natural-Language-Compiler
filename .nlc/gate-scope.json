@@ -1,6 +1,7 @@
 {
   "schema": 1,
   "artifacts": [
+    ".nlc/pipeline/doctor-lock-remediation/emit-manifest.json",
     "adrs/history/0049-release-planner-owns-stops-1.md",
     "goals/hub_install/execute.ps1",
     "goals/hub_install/execute.sh",

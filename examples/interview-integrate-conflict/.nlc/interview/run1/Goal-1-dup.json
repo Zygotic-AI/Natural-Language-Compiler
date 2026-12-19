@@ -1,0 +1,8 @@
+{
+  "id": "Goal-1",
+  "kind": "goal",
+  "keep": true,
+  "context": "second",
+  "body": "beta",
+  "promoted": true
+}

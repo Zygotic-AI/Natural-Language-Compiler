@@ -1,0 +1,8 @@
+{
+  "id": "DK-1",
+  "kind": "knowledge_domain",
+  "keep": true,
+  "context": "fact the compile must not invent",
+  "body": "goals/ is compile emit",
+  "promoted": true
+}

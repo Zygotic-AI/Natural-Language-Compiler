@@ -1,0 +1,102 @@
+{
+  "producer_role": "bbp-proposer",
+  "adversarial_auditor_role": "bbp-reviewer",
+  "verdict": "PASS",
+  "ssot_leaf_ids": [
+    "interview-working-set-adr",
+    "goal-md-registry",
+    "gcarr-board",
+    "planit-d-manifest-gate",
+    "packet-receipt-integrate",
+    "upgrade-midflight-refuse",
+    "interview-planit-skills-staging",
+    "features-143-v010"
+  ],
+  "ssot_exit_status": "plan-audit-pass-interview-gcarr-goal1",
+  "quality_snapshot": {
+    "opportunities": 12,
+    "ops": 12,
+    "defects": 0,
+    "quality": 1.0
+  },
+  "findings": [
+    {
+      "id": "GATE-STD",
+      "result": "PASS",
+      "cite": "P3",
+      "note": "Every planned produce names a default-closed gate: schema specimen, RESULT:MET/NOT_MET, skill Gate table, CI:MET."
+    },
+    {
+      "id": "CONTROL-LIFECYCLE",
+      "result": "PASS",
+      "cite": "ADR 0055",
+      "note": "Planit SKILL.md is self-ref. Candidates under staging/interview-gcarr-goal1/. Live Planit bytes copy only on signed activate. Interview SKILL.md is not a self-ref member. New fitness scripts are not self-ref."
+    },
+    {
+      "id": "identity-adr-bind",
+      "result": "PASS",
+      "cite": "ADR 0054 ADR 0055",
+      "note": "Plan prose named 0062 for identity lock. Bind uses 0054 (author contract) and 0055 (staging activate). 0062 remains constraint-stack, not this decision."
+    },
+    {
+      "id": "charter-class-C",
+      "result": "PASS",
+      "cite": "CHARTER.md §6",
+      "note": "Process/compiler procedure. Class C may implement without Ratified-by. New ADR stays Proposed until owner signs. Not class A noun/verb."
+    },
+    {
+      "id": "no-god-noun",
+      "result": "PASS",
+      "cite": "R2",
+      "note": "Interview folder holds NLC objects. Goal MD is a registry file, not compile emit under goals/. D-list is a produce artifact, not a noun field."
+    },
+    {
+      "id": "noun-inheritance",
+      "result": "PASS",
+      "cite": "ADR 0008",
+      "note": "No domain/**/*.py in this execute."
+    },
+    {
+      "id": "primitive-io",
+      "result": "PASS",
+      "cite": "ADR 0009",
+      "note": "Fitness and CLI read/write files via existing primitive names. No raw interior I/O in goals."
+    },
+    {
+      "id": "step-disposition",
+      "result": "PASS",
+      "cite": "AWL §4",
+      "note": "s19 s20 s21 skip with reason. Remaining steps have stop predicates."
+    },
+    {
+      "id": "emit-manifest-d",
+      "result": "PASS",
+      "cite": "ADR 0030",
+      "note": "D field is d_list array on emit-manifest v0 plus sidecar d-list.json. Empty array is MET. Missing file is NOT_MET. Existing example manifests updated in the same generate."
+    },
+    {
+      "id": "upgrade-midflight",
+      "result": "PASS",
+      "cite": "ADR 0014 ADR 0018",
+      "note": "Refuse names finish, abandon, migrate. Does not invent a fourth outcome."
+    },
+    {
+      "id": "scope-goal1",
+      "result": "PASS",
+      "cite": "GitHub #143",
+      "note": "Goal-2 /release and Goal-3 Upcoming 7 stay skipped."
+    },
+    {
+      "id": "landing-line",
+      "result": "PASS",
+      "cite": "ADR 0044 ADR 0061",
+      "note": "Branch parent origin/release/v0.10.0. No PR to main."
+    }
+  ],
+  "evidence": [
+    ".nlc/pipeline/interview-gcarr-goal1/plan.json",
+    "adrs/0054-published-skill-author-contract.md",
+    "adrs/0055-staged-activation-of-gate-machinery.md",
+    "CHARTER.md"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": "Const-1",
+  "kind": "requirement",
+  "keep": true,
+  "context": "maps to requirement",
+  "body": "D-list empty array is MET",
+  "promoted": true
+}

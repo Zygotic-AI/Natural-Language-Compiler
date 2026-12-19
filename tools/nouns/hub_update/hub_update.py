@@ -5,6 +5,7 @@ from __future__ import annotations
 BOUNDARY = "bba-emit"
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -28,6 +29,40 @@ from nlc_distribution import (  # noqa: E402
 )
 from nlc_requirements import hub_tool  # noqa: E402
 
+# nlc:decision-point=interview-working-set-gcarr-goals
+
+
+def midflight_upgrade_blockers(project: Path) -> list[str]:
+    """Return refuse reasons when interview is unpromoted or Planit is in progress."""
+    blockers: list[str] = []
+    nlc = project / ".nlc"
+    if (nlc / "planit-in-progress.json").is_file():
+        blockers.append("planit-in-progress")
+    interview = nlc / "interview"
+    if interview.is_dir():
+        for path in sorted(interview.rglob("*.json")):
+            if path.name in {"gcarr-board.json", "d-list.json"}:
+                continue
+            try:
+                payload = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                blockers.append(f"unreadable {path.relative_to(project).as_posix()}")
+                continue
+            if isinstance(payload, dict) and payload.get("promoted") is not True:
+                blockers.append(f"unpromoted {path.relative_to(project).as_posix()}")
+    return blockers
+
+
+def emit_upgrade_midflight(blockers: list[str]) -> None:
+    print("Upgrade is refused while interview or Planit is still in flight.", file=sys.stderr)
+    print("  What's wrong: " + "; ".join(blockers), file=sys.stderr)
+    print("  Ask: finish, abandon, or migrate this in-flight work.", file=sys.stderr)
+    print("  Option: finish — complete interview promote / Planit prove, then upgrade.", file=sys.stderr)
+    print("  Option: abandon — remove .nlc/planit-in-progress.json or unpromoted keep-list, then upgrade.", file=sys.stderr)
+    print("  Option: migrate — carry the in-flight folder to the new hub after upgrade is allowed.", file=sys.stderr)
+    print("  Example: ./nlc maintainer guide planit-end", file=sys.stderr)
+    print("UPGRADE:NOT_MET", file=sys.stderr)
+
 
 def main() -> int:
     hub_tool()
@@ -44,6 +79,10 @@ def main() -> int:
     args = parser.parse_args()
 
     project = args.project.resolve()
+    midflight = midflight_upgrade_blockers(project)
+    if midflight:
+        emit_upgrade_midflight(midflight)
+        return 1
     try:
         lock = read_project_lock(project)
     except FileNotFoundError:

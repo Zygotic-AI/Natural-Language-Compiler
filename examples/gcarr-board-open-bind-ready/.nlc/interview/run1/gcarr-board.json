@@ -1,0 +1,6 @@
+{
+  "run_id": "run1",
+  "items": [
+    {"id": "G1", "kind": "G", "state": "open", "text": "still open"}
+  ]
+}

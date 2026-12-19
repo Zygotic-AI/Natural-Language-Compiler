@@ -1,0 +1,109 @@
+{
+  "applicable_adrs": [
+    "0010",
+    "0014",
+    "0018",
+    "0021",
+    "0024",
+    "0030",
+    "0036",
+    "0044",
+    "0054",
+    "0055",
+    "0108"
+  ],
+  "bindings": [
+    {
+      "adr_id": "0010",
+      "action_id": "a-s1"
+    },
+    {
+      "adr_id": "0014",
+      "action_id": "a-s1"
+    },
+    {
+      "adr_id": "0018",
+      "action_id": "a-s1"
+    },
+    {
+      "adr_id": "0021",
+      "action_id": "a-s1"
+    },
+    {
+      "adr_id": "0024",
+      "action_id": "a-s1"
+    },
+    {
+      "adr_id": "0030",
+      "action_id": "a-s1"
+    },
+    {
+      "adr_id": "0036",
+      "action_id": "a-s1"
+    },
+    {
+      "adr_id": "0044",
+      "action_id": "a-s1"
+    },
+    {
+      "adr_id": "0054",
+      "action_id": "a-s1"
+    },
+    {
+      "adr_id": "0055",
+      "action_id": "a-s1"
+    },
+    {
+      "adr_id": "0108",
+      "action_id": "a-s1"
+    },
+    {
+      "adr_id": "0108",
+      "action_id": "a-s6"
+    },
+    {
+      "adr_id": "0108",
+      "action_id": "a-s10"
+    },
+    {
+      "adr_id": "0108",
+      "action_id": "a-s11"
+    },
+    {
+      "adr_id": "0108",
+      "action_id": "a-s14"
+    },
+    {
+      "adr_id": "0108",
+      "action_id": "a-s15"
+    },
+    {
+      "adr_id": "0108",
+      "action_id": "a-s22"
+    },
+    {
+      "adr_id": "0108",
+      "action_id": "a-sB"
+    },
+    {
+      "adr_id": "0030",
+      "action_id": "a-s6"
+    },
+    {
+      "adr_id": "0014",
+      "action_id": "a-s10"
+    },
+    {
+      "adr_id": "0036",
+      "action_id": "a-s11"
+    },
+    {
+      "adr_id": "0055",
+      "action_id": "a-s22"
+    },
+    {
+      "adr_id": "0044",
+      "action_id": "a-s25"
+    }
+  ]
+}

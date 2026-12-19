@@ -14,6 +14,7 @@
     "gate",
     "decision_trace",
     "thought_anchors",
+    "d_list",
     "unused"
   ],
   "properties": {
@@ -63,6 +64,11 @@
       "items": { "type": "string" }
     },
     "thought_anchors": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "d_list": {
+      "description": "Planit dependency hunt (ADR 0108). JSON array; empty array means none.",
       "type": "array",
       "items": { "type": "string" }
     },

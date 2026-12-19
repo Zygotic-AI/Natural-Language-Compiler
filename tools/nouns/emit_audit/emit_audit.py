@@ -18,6 +18,7 @@ REQUIRED = (
     "gate",
     "decision_trace",
     "thought_anchors",
+    "d_list",
     "unused",
 )
 

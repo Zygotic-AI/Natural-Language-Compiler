@@ -962,6 +962,22 @@ def run_ci_fitness_suite(*, include_releasable_verify: bool = False) -> int:
         "fitness-live-self-ref-activation",
         [sys.executable, str(TOOLS / "fitness-live-self-ref-activation.py")],
     )
+    run(
+        "fitness-planit-d-list",
+        [sys.executable, str(TOOLS / "fitness-planit-d-list.py")],
+    )
+    run(
+        "fitness-goal-md",
+        [sys.executable, str(TOOLS / "fitness-goal-md.py")],
+    )
+    run(
+        "fitness-gcarr-board",
+        [sys.executable, str(TOOLS / "fitness-gcarr-board.py")],
+    )
+    run(
+        "fitness-interview-working-set",
+        [sys.executable, str(TOOLS / "fitness-interview-working-set.py")],
+    )
     # Mandate drift is inside fitness-derived-release-state (one check).
     run(
         "fitness-control-lifecycle",

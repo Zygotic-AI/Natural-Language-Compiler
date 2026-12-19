@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "nlc-gcarr-board/v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["run_id", "items"],
+  "properties": {
+    "run_id": { "type": "string", "minLength": 1 },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kind", "state", "text"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^(G|C|A|R|Rec)[0-9]+$" },
+          "kind": { "type": "string", "enum": ["G", "C", "A", "R", "Rec"] },
+          "state": { "type": "string", "enum": ["open", "resolved", "withdrawn"] },
+          "text": { "type": "string", "minLength": 1 },
+          "from": { "type": "string" }
+        }
+      }
+    }
+  }
+}

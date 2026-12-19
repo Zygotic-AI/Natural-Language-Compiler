@@ -825,6 +825,15 @@
       "audit_def": "integrity/audits/A-R36.md",
       "binder": "tools/fitness-mandate-inheritance.py",
       "status": "bound"
+    },
+    {
+      "id": "S9",
+      "statement": "Interview working folders, GCARR boards, Goal MD files, and Planit D-lists are gated. Empty D array is MET. Missing D file is not MET. blocks-execute defaults on. Packet remains a UC1 receipt.",
+      "surface": "in-force",
+      "audit_id": "A-S9",
+      "audit_def": "integrity/audits/A-S9.md",
+      "binder": "tools/fitness-planit-d-list.py",
+      "status": "bound"
     }
   ]
 }

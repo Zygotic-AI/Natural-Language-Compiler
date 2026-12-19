@@ -20,6 +20,7 @@ REQUIRED = (
     "gate",
     "decision_trace",
     "thought_anchors",
+    "d_list",
     "unused",
 )
 
@@ -62,6 +63,8 @@ def validate(data: object, schema: dict | None) -> list[str]:
         v.append("decision_trace must be a list")
     if not isinstance(data.get("thought_anchors"), list):
         v.append("thought_anchors must be a list")
+    if not isinstance(data.get("d_list"), list):
+        v.append("d_list must be a list")
     return v
 
 

@@ -16,20 +16,21 @@
     "0054",
     "0055",
     "0061",
-    "0062"
+    "0108"
   ],
   "audit": {
-    "status": "pending",
-    "path": ".nlc/pipeline/interview-gcarr-goal1/plan-audit.json"
+    "status": "pass",
+    "path": ".nlc/pipeline/interview-gcarr-goal1/plan-audit-export.json"
   },
   "gate": {
     "default": "closed",
-    "status": "plan-written-awaiting-phase-4"
+    "status": "pass"
   },
+  "d_list": [],
   "decision_trace": [
     "Goal-1 only: interview staging, GCARR, Goal MD, depends-on, D on manifest+gate, packet receipt, upgrade refuse, skills via staging",
     "D for this produce: none (empty array)",
-    "Phase 4 plan audit not in the same pass as this emit"
+    "Phase 4 plan audit PASS; d_list none"
   ],
   "thought_anchors": [
     "github#143",

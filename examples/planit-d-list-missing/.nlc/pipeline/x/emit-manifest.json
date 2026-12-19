@@ -1,0 +1,13 @@
+{
+  "schema": "nlc-emit-manifest/v0",
+  "emit_id": "missing-d",
+  "action_id": "a1",
+  "artifact_path": "examples/planit-d-list-missing/.nlc/pipeline/x/plan.json",
+  "bound_adr_ids": ["0108"],
+  "audit": {"status": "na", "path": "na"},
+  "gate": {"default": "closed", "status": "pass"},
+  "decision_trace": ["missing sidecar"],
+  "thought_anchors": ["d-list"],
+  "unused": "na",
+  "d_list": []
+}

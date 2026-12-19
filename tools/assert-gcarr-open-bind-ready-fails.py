@@ -2,25 +2,21 @@
 """Landmine: open GCARR + bind_ready is NOT_MET."""
 from __future__ import annotations
 
-import subprocess
+BOUNDARY = "bba-emit"
+
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from nouns.gcarr_board.gcarr_board import collect_errors  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
-FITNESS = ROOT / "tools" / "fitness-gcarr-board.py"
 
 
 def main() -> int:
-    proc = subprocess.run(
-        [sys.executable, str(FITNESS), str(ROOT / "examples" / "gcarr-board-open-bind-ready")],
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    out = (proc.stdout or "") + (proc.stderr or "")
-    if proc.returncode == 0 or "RESULT:NOT_MET" not in out:
+    errors = collect_errors(ROOT / "examples" / "gcarr-board-open-bind-ready")
+    if not errors:
         print("ASSERT:FAIL open GCARR + bind_ready did not NOT_MET")
-        print(out)
         return 1
     print("ASSERT:PASS open GCARR refuses bind_ready")
     return 0

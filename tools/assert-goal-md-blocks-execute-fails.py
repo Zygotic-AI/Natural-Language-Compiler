@@ -2,25 +2,21 @@
 """Landmine: blocks-execute default on refuses unproven depends-on."""
 from __future__ import annotations
 
-import subprocess
+BOUNDARY = "bba-emit"
+
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from nouns.goal_md.goal_md import collect_errors  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
-FITNESS = ROOT / "tools" / "fitness-goal-md.py"
 
 
 def main() -> int:
-    proc = subprocess.run(
-        [sys.executable, str(FITNESS), str(ROOT / "examples" / "goal-md-blocks-execute-on")],
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    out = (proc.stdout or "") + (proc.stderr or "")
-    if proc.returncode == 0 or "RESULT:NOT_MET" not in out:
+    errors = collect_errors(ROOT / "examples" / "goal-md-blocks-execute-on")
+    if not errors:
         print("ASSERT:FAIL blocks-execute default on did not NOT_MET")
-        print(out)
         return 1
     print("ASSERT:PASS blocks-execute default on refuses Planit execute")
     return 0

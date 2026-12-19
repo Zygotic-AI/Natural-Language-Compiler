@@ -2,36 +2,26 @@
 """Landmine: raw transcript keep-list is NOT_MET."""
 from __future__ import annotations
 
-import subprocess
+BOUNDARY = "bba-emit"
+
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from nouns.interview_working_set.interview_working_set import collect_errors  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
-FITNESS = ROOT / "tools" / "fitness-interview-working-set.py"
 
 
 def main() -> int:
-    bad = subprocess.run(
-        [sys.executable, str(FITNESS), str(ROOT / "examples" / "interview-transcript-as-ssot")],
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    good = subprocess.run(
-        [sys.executable, str(FITNESS), str(ROOT / "examples" / "interview-working-set-ok")],
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    bad_out = (bad.stdout or "") + (bad.stderr or "")
-    good_out = (good.stdout or "") + (good.stderr or "")
-    if bad.returncode == 0 or "RESULT:NOT_MET" not in bad_out:
+    bad = collect_errors(ROOT / "examples" / "interview-transcript-as-ssot")
+    good = collect_errors(ROOT / "examples" / "interview-working-set-ok")
+    if not bad:
         print("ASSERT:FAIL transcript-as-SSOT did not NOT_MET")
-        print(bad_out)
         return 1
-    if good.returncode != 0 or "RESULT:MET" not in good_out:
+    if good:
         print("ASSERT:FAIL keep-list specimen did not MET")
-        print(good_out)
+        print(good)
         return 1
     print("ASSERT:PASS transcript-as-SSOT refuse; keep-list MET")
     return 0

@@ -1,8 +1,11 @@
 {
   "schema": 1,
   "artifacts": [
+    ".agents/skills/rca/SKILL.md",
+    ".agents/skills/rca/references/root-cause-analysis-standard.md",
     "adrs/history/0049-release-planner-owns-stops-1.md",
     "goals/hub_install/execute.ps1",
-    "goals/hub_install/execute.sh"
+    "goals/hub_install/execute.sh",
+    "tools/nouns/validate_rca_packet/validate_rca_packet.py"
   ]
 }

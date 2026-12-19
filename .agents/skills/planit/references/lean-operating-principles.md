@@ -22,7 +22,7 @@ Normative **maintainer and agent** behavior for this vault and for workflows com
 2. If a gate fails, **fix or file** — do not defer with "user should commit" unless the only remaining step is an explicit human acceptance (e.g. KCR). Prefer **autonomous recovery** per §2 before asking a human.
 3. Do not describe a known failure as out of scope when the current task introduced or exposed it.
 
-**RCA before workaround:** When a gate fails or the same defect appears twice, run [`root-cause-analysis-standard.md`](root-cause-analysis-standard.md) before declaring done. Answer the core question — *what one deterministic, actionable thing would have prevented this error condition?* — and record non-trivial failures under `draft/rca/`. Invoke **`/local-conduct-root-cause-analysis`** (vault) or fix at the durable layer (standard, script, prompt) per standard §6.
+**RCA before workaround:** When a gate fails or the same defect appears twice, run [`/rca`](../../rca/SKILL.md) before declaring done. Answer the core question — *what one deterministic, actionable thing would have prevented this error condition?* — and record non-trivial failures under `docs/rca/` (hub) or `draft/rca/` (vault). Fix at the durable layer (standard, script, prompt) per the RCA standard.
 
 ---
 
@@ -75,7 +75,7 @@ When the user’s message (this turn or earlier in the same task thread) already
 
 ## 3. See also
 
-- [`root-cause-analysis-standard.md`](root-cause-analysis-standard.md) — One preventive change; prevention test; RCA record
+- [`/rca`](../../rca/SKILL.md) — One preventive change; constructed producer chain; prevention test; RCA record
 - [`agent-failure-modes-and-meta-prompt-patterns.md` (agent-failure-modes-and-meta-prompt-patterns.md — not bundled in this skill) — Verification, scope, completeness; premature andon §7.2
 - [`knowledge-change-review-standard.md`](knowledge-change-review-standard.md) — Human acceptance before durable writes (legitimate andon)
 - [`audited-work-loop-standard.md`](audited-work-loop-standard.md) — Seven-phase work loop; audit failure behavior; authorized-work exceptions

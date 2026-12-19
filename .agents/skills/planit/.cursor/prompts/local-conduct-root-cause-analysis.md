@@ -1,3 +1,3 @@
-# Local RCA prompt (hub)
+# Moved
 
-Same procedure as [`../../prompts/review/conduct-root-cause-analysis.md`](../../prompts/review/conduct-root-cause-analysis.md).
+Do not run RCA from this prompt. Invoke **`/rca`**. SSOT: [`.agents/skills/rca/SKILL.md`](../../../rca/SKILL.md).

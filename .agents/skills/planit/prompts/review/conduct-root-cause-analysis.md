@@ -1,3 +1,3 @@
-# Conduct root cause analysis (hub runnable)
+# Moved
 
-Follow [`.agents/skills/planit/references/root-cause-analysis-standard.md`](../../references/root-cause-analysis-standard.md) and record under `docs/rca/` when the instance is hub-scoped.
+Do not run RCA from this prompt. Invoke **`/rca`**. SSOT: [`.agents/skills/rca/SKILL.md`](../../../rca/SKILL.md).

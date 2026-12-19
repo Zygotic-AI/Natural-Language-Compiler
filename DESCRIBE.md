@@ -135,3 +135,4 @@ Release-tool existence and fact probes open a gate only when every check is a ha
 
 - Prefer promise chaining over `await`; `.catch()` instead of try/catch around chains; `async` on Promise-returning functions; JSDoc on methods (when JS/TS lands).
 - Portable agent SSOT: `.agents/` + `AGENTS.md`, not `.cursor/skills` as sole copy.
+- RCA SSOT is `.agents/skills/rca/` (`/rca`). The Planit three-line prompt is a pointer, not a second procedure. Packets recorded on or after 2026-12-19 require a constructed `producer_chain`; `fix.adds` must name the terminal producer.

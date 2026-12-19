@@ -2,8 +2,9 @@
   "ok": true,
   "scopes": [
     "default",
-    "release"
+    "release",
+    "rca"
   ],
-  "at": "2026-12-13T03:14:54Z",
+  "at": "2026-12-19T03:06:21Z",
   "product_content_sha256": "34cf7815bb92e1abc041280a67741b37952f179e0369d29c957ddd006eed079b"
 }

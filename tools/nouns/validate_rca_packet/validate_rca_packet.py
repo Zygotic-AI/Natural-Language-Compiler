@@ -147,8 +147,50 @@ def _fix_net_check(data: dict, packet_path: Path | None = None) -> list[str]:
     return bad
 
 
+CHAIN_EFFECTIVE = "2026-12-19"
+
+
+def _producer_chain_check(data: dict) -> list[str]:
+    """Constructed producer chain; stop only at the terminal producer (ADR 0025)."""
+    # nlc:rule=NLC-0025-02
+    recorded = str(data.get("recorded_at", "")).strip()
+    chain = data.get("producer_chain")
+    required = bool(recorded) and recorded >= CHAIN_EFFECTIVE
+    if chain is None:
+        if required:
+            return ["producer_chain required when recorded_at is on or after 2026-12-19"]
+        return []
+    if not isinstance(chain, list) or not chain:
+        return ["producer_chain must be a non-empty array of {output, producer}"]
+    bad: list[str] = []
+    rows: list[tuple[str, str]] = []
+    for i, item in enumerate(chain):
+        if not isinstance(item, dict):
+            bad.append(f"producer_chain[{i}] must be an object")
+            continue
+        output = str(item.get("output", "")).strip()
+        producer = str(item.get("producer", "")).strip()
+        if not output or not producer:
+            bad.append(f"producer_chain[{i}] must have output and producer")
+            continue
+        rows.append((output, producer))
+    if not rows:
+        return bad or ["producer_chain must be a non-empty array of {output, producer}"]
+    for i in range(len(rows) - 1):
+        if rows[i][1] != rows[i + 1][0]:
+            bad.append(f"producer_chain not linked: producer[{i}] must equal output[{i + 1}]")
+    terminal = rows[-1][1]
+    fix = data.get("fix")
+    if isinstance(fix, dict):
+        adds = fix.get("adds")
+        blob = " ".join(str(x) for x in adds) if isinstance(adds, list) else ""
+        if terminal and terminal not in blob:
+            bad.append("fix.adds must name the terminal producer, not a chain output")
+    return bad
+
+
 def validate_data(data: dict, packet_path: Path | None = None) -> list[str]:
-    return _schema_check(data) + _policy_check(data) + _fix_net_check(data, packet_path)
+    return _schema_check(data) + _policy_check(data) + _fix_net_check(data, packet_path) + _producer_chain_check(data)
 
 
 def main() -> int:

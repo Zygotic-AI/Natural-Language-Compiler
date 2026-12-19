@@ -1,0 +1,114 @@
+{
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Move RCA standard and record template into .agents/skills/rca/; do not wrap the Planit three-line prompt"
+    },
+    {
+      "id": "s2",
+      "description": "Upgrade the moved standard: constructed producer chain, stop test, example-only ladder, reject stopping on a produced artifact"
+    },
+    {
+      "id": "s3",
+      "description": "Author .agents/skills/rca/SKILL.md (name rca, disable-model-invocation true) whose first action is read that standard"
+    },
+    {
+      "id": "s4",
+      "description": "Copy .agents/skills/rca/ to .cursor/skills/rca/ as real files"
+    },
+    {
+      "id": "s5",
+      "description": "Retarget live references (Planit SKILL, AWL, references README, lean-operating, PLANIT-ORCHESTRATION, AGENTS.md) to /rca and the new path"
+    },
+    {
+      "id": "s6",
+      "description": "Retire the three-line conduct-root-cause-analysis prompt as an entry so it cannot remain a second SSOT"
+    },
+    {
+      "id": "s7",
+      "description": "Check self-ref/mandated for the packet validator before editing it; stage if required"
+    },
+    {
+      "id": "s8",
+      "description": "Add producer-chain validation and a known-bad packet whose fix targets a non-terminal output"
+    },
+    {
+      "id": "s9",
+      "description": "Run skill-author check and move mandated/install pins in the same change"
+    },
+    {
+      "id": "s10",
+      "description": "Write FEATURES why for this RCA climb and /rca activation"
+    },
+    {
+      "id": "s11",
+      "description": "Pipeline wire then prove landmine + fitness-adr-0025 + ci_fitness"
+    },
+    {
+      "id": "s12",
+      "description": "Recorder: ADR or no-ADR reason (0025 already names the climb unless execute finds a new decision)"
+    }
+  ],
+  "actions": [
+    {
+      "id": "a1",
+      "plan_step_id": "s1",
+      "description": "Move standard and template into skills/rca/references"
+    },
+    {
+      "id": "a2",
+      "plan_step_id": "s2",
+      "description": "Write constructed producer chain and stop test into the moved standard"
+    },
+    {
+      "id": "a3",
+      "plan_step_id": "s3",
+      "description": "Write rca SKILL.md gate and procedure"
+    },
+    {
+      "id": "a4",
+      "plan_step_id": "s4",
+      "description": "Copy rca skill tree to .cursor/skills/rca"
+    },
+    {
+      "id": "a5",
+      "plan_step_id": "s5",
+      "description": "Retarget Planit, AWL, AGENTS.md, PLANIT-ORCHESTRATION to /rca"
+    },
+    {
+      "id": "a6",
+      "plan_step_id": "s6",
+      "description": "Replace three-line prompt with pointer to /rca"
+    },
+    {
+      "id": "a7",
+      "plan_step_id": "s7",
+      "description": "Confirm packet validator is not self-ref; live edit"
+    },
+    {
+      "id": "a8",
+      "plan_step_id": "s8",
+      "description": "Validate producer_chain; known-bad non-terminal fix"
+    },
+    {
+      "id": "a9",
+      "plan_step_id": "s9",
+      "description": "Skill-author check and mandated/install pin move"
+    },
+    {
+      "id": "a10",
+      "plan_step_id": "s10",
+      "description": "FEATURES why for climb and /rca"
+    },
+    {
+      "id": "a11",
+      "plan_step_id": "s11",
+      "description": "Wire and prove packet landmine plus ci_fitness"
+    },
+    {
+      "id": "a12",
+      "plan_step_id": "s12",
+      "description": "Record no ADR, reason: ADR 0025 already names the climb"
+    }
+  ]
+}

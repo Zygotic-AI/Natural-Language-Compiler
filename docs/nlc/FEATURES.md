@@ -89,7 +89,7 @@ The public site (naturallanguagecoding.ai / naturallanguagecompiler.ai) uses the
 | Semantic rule apply | Must/forbid on tagged Python goals | First slice. Combining across different actions is upcoming. |
 | Human ship check | `./nlc ship-check` | Promotion is human. |
 | Compiler upgrade | `./nlc upgrade` walks the version chain | Global upgrade exists. Per-repo install pin is [ADR 0060](../../adrs/0060-install-scope-and-path-dispatch.md). |
-| Install doctor | `./nlc doctor` / `doctor fix` | Repair without re-reading the README. |
+| Install doctor | `./nlc doctor` / `doctor fix` check skills in the lock’s install place (the repo after a local pin, the home folder after a global pin) and repair that same scope | Repair without re-reading the README. A local pin that still greets “skills missing” because doctor looked in `~/.agents/skills` is a false FAIL. |
 | Retry idempotency checks | Fail when a retry would double-apply | Fitness, not a dashboard feature. |
 | Quality as ops vs defects | Each gate is pass or fail | No partial scores. |
 | RCA packet | Record the process miss, not a person | Climb upstream. |
@@ -106,7 +106,7 @@ The public site (naturallanguagecoding.ai / naturallanguagecompiler.ai) uses the
 | Tag-time checker signature | v0.4.1 | Owner signs the checker digest at tag | Thinner than “customer proves the whole release is unedited.” |
 | GitHub product name | v0.5.0 | Install from `Zygotic-AI/Natural-Language-Compiler` | Rename. Old name redirects. |
 | Python-first compiled systems | v0.5.0 | Python apps compile and gate; other languages are listed, not equal | Honesty until “other languages” upcoming. |
-| Install into a specific repo | after [ADR 0060](../../adrs/0060-install-scope-and-path-dispatch.md) | Installer asks global or local. Local pins `.nlc/hub` in that git repo. PATH `nlc` execs the repo copy with the same args. | Greenfield and a bad self-rewrite both need a pin that a later global upgrade does not drag. |
+| Install into a specific repo | after [ADR 0060](../../adrs/0060-install-scope-and-path-dispatch.md) | Installer asks global or local. Local pins `.nlc/hub` in that git repo. PATH `nlc` execs the repo copy with the same args. Doctor and preflight follow that pin for skills (`store` on `.nlc/lock.json`). | Greenfield and a bad self-rewrite both need a pin that a later global upgrade does not drag. |
 
 ### v0.8.0
 

@@ -802,6 +802,12 @@ Keyboard Enter, and no-keyboard (`CI` or no `/dev/tty`), take **local** and lazy
 
 - ✔ Issue #185: prompt every option at a keyboard; no keyboard takes local + lazy-load and prints them. @done(26-12-13 03:20)
 
+## Done — doctor follows lock store after local pin ([ADR 0060](adrs/0060-install-scope-and-path-dispatch.md) revision 4)
+
+`./nlc doctor` and preflight resolve skills from `.nlc/lock.json` `store`. Local pin with empty `~/.agents/skills` PASSes. `doctor fix` re-runs `--local` / `--global` from the same lock.
+
+- ✔ Landmine `assert-install-local-doctor-passes.py`: doctor PASS after local install with empty home skills; FAIL if home skills mask missing repo skills. @done(26-12-19 02:06)
+
 ## Next milestone — full requirement import
 
 - ☐ A **policy / standard / etc** becomes accepted goals and if/then constraints, each citing source, page, and line. See FEATURES.md “Full requirement import.”

@@ -2,7 +2,7 @@
 
 - Status: Accepted
 - Date: 2026-11-10
-- Revision: 3
+- Revision: 4
 - Deciders: Human manager
 - Ratified-by: Human manager (install into the current repo; PATH commands exec the repo copy, 2026-11-10; keyboard is `/dev/tty` not stdin, 2026-12-12; Enter defaults are local + lazy-on, 2026-12-13)
 - Class: E (boundary meaning of where the hub copy lives) + C (install use-case)
@@ -10,7 +10,7 @@
 - Amends: [ADR 0015](0015-distribution-lock-and-version-store.md) (`store: project` layout and operator contract)
 - Related: [ADR 0018](0018-human-cli-interview-on-gap.md) (gap copy), [ADR 0054](0054-published-skill-author-contract.md) (author check on the hub copied tree), [ADR 0062](0062-identity-locked-skill-bytes.md) (identity-locked Planit bytes)
 - Product story and reasons: [`docs/nlc/FEATURES.md`](../docs/nlc/FEATURES.md)
-- Version class of this change: **patch** (same two questions; which value Enter and no-keyboard take)
+- Version class of this change: **patch** (doctor/preflight follow lock `store`; same install questions)
 
 ## Context
 
@@ -22,6 +22,8 @@ Revision 1 gated that prompt on stdin being a terminal (`-t 0` / `IsInputRedirec
 
 Revision 2 kept Enter defaults as global and lazy-off. [Issue 185](https://github.com/Zygotic-AI/Natural-Language-Compiler/issues/185) (install: prompt every option at a keyboard; otherwise take local + lazy-load without asking) is the product choice for those defaults. Keyboard detection stays `/dev/tty`.
 
+Revision 3 left `./nlc doctor` and `./nlc` preflight checking `~/.agents/skills` even after a local pin. Revision 4 binds those checks (and `doctor fix`) to `.nlc/lock.json` `store` and requires `assert-install-local-doctor-passes.py`.
+
 ## Decision
 
 1. **Two install scopes.** `global` — user store, `~/.local/bin` shim, overlay hub skills into `~/.agents/skills`. `local` — hub bytes under `<repo>/.nlc` (`store: project`, `store_path: .nlc`), `./nlc` in that repo if missing, overlay hub skills into `<repo>/.agents/skills`. Local does not write the user-store hub or `~/.agents/skills`. Both scopes still install or refresh the PATH shim so dispatch works.
@@ -32,7 +34,7 @@ Revision 2 kept Enter defaults as global and lazy-off. [Issue 185](https://githu
 
 4. **PATH dispatch.** Identity of “the global version” is the installed path (`~/.local/bin/nlc` or `nlc.cmd`), not the script text. If this process is that shim, walk up from cwd. If `nlc` / `nlc.cmd` exists and is not this shim, `exec` it with unmodified argv. Else if `.nlc/lock.json` has `store: project` and that store’s `hub/tools/nlc.py` exists, exec that Python with `--project` the lock’s repo and the same argv. Failed exec is `NOT_MET`, not silent fall-back. The repo copy must not apply the PATH-shim check (no recursion). `NLC_HUB` does not skip this dispatch on the global shim.
 
-5. **Skills.** Local overlay uses the same hub-only staging author check as global ([ADR 0054](0054-published-skill-author-contract.md)), then copies into the repo skills tree, not mixed home skills.
+5. **Skills.** Local overlay uses the same hub-only staging author check as global ([ADR 0054](0054-published-skill-author-contract.md)), then copies into the repo skills tree, not mixed home skills. Doctor and `./nlc` preflight resolve that tree from the lock (`store: project` → `<repo>/.agents/skills`; otherwise `~/.agents/skills`). They must not hard-code the home folder. `doctor fix` re-runs install with `--local` or `--global` from the same `store`, cwd the app root.
 
 6. **Git.** The lock is the pin (committed). `.nlc/hub`, `.nlc/versions/`, and `.nlc/current` default gitignored. Vendoring those bytes is out of this record.
 
@@ -60,7 +62,7 @@ Revision 2 kept Enter defaults as global and lazy-off. [Issue 185](https://githu
 
 - **Change class:** E + C
 - **Nouns / verbs / goals touched:** distribution lock (`store`), `goals/hub_install`, PATH launchers, adopter `./nlc`
-- **Adjectives that must hold:** documented `curl | bash` from a keyboard prompts; `CI` or no `/dev/tty` takes Enter defaults (local, lazy-on) without hanging and prints them; local pin survives a later global upgrade; author check still runs on the hub copy
+- **Adjectives that must hold:** documented `curl | bash` from a keyboard prompts; `CI` or no `/dev/tty` takes Enter defaults (local, lazy-on) without hanging and prints them; local pin survives a later global upgrade; author check still runs on the hub copy; doctor PASSes after local install when skills exist only under the repo and `~/.agents/skills` is empty
 - **Non-goals:** workspace-root shared store; committing hub bytes; changing global overlay when the operator picked global
-- **Tests:** `fitness-install-scope.py`; `assert-install-curl-pipe-prompts-passes.py`; `assert-install-noninteractive-defaults-passes.py`; `assert-install-local-dispatch-passes.py`; `assert-install-local-outside-repo-fails.py`; `assert-install-foreign-skills-passes.py`
+- **Tests:** `fitness-install-scope.py`; `assert-install-curl-pipe-prompts-passes.py`; `assert-install-noninteractive-defaults-passes.py`; `assert-install-local-dispatch-passes.py`; `assert-install-local-outside-repo-fails.py`; `assert-install-foreign-skills-passes.py`; `assert-install-local-doctor-passes.py`
 - **Impact:** PATH `nlc` in a locally pinned repo runs that hub; the documented one-liner asks when a person is at the keyboard; no-keyboard install pins the current repo and lazy-loads copied skills

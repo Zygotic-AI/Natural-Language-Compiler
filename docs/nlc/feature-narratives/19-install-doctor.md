@@ -6,7 +6,7 @@ Doctor checks the install and repairs the common breaks so the compiler can keep
 
 **Paragraph**
 
-Doctor checks that the install is intact and can repair the common breaks. It restores a compiler that can still manage the codebase when a path, a pin, or a local copy has gone wrong. You run it, and the same compiler is back in place to generate and audit the tree.
+Doctor checks that the install is intact in the place the lock named (the repo after a local pin, the home folder after a global pin) and can repair the common breaks. It restores a compiler that can still manage the codebase when a path, a pin, or a local copy has gone wrong. You run it, and the same compiler is back in place to generate and audit the tree.
 
 **Graph**
 

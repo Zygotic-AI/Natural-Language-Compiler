@@ -61,7 +61,7 @@ Same structural discipline applied to organizing **agent fleets** — durable ro
 | `docs/nlc/FEATURES-AUDIT-REGISTER.md` | Living dispositions for FEATURES Released rows (Correct/Overclaim/Underclaim) |
 | `docs/nlc/concept-graph/` | Multi-level concept ontology SSOT (`path` vs `summary`; not runtime trace; do not mirror elsewhere) |
 | `docs/diagrams/nlc-concept-graph-spine.json` | React Flow seed for concept-graph spine (hub SSOT; filter via `filter-concept-graph-edges.mjs`) |
-| `goals/hub_install/` | Installer: global user store or local repo pin (ADR 0060). Enter / no-keyboard defaults are local + lazy-on. |
+| `goals/hub_install/` | Installer: global user store or local repo pin (ADR 0060). Enter / no-keyboard defaults are local + lazy-on. Doctor and `./nlc` preflight resolve skills from lock `store` (`assert-install-local-doctor-passes.py`). |
 | `scripts/nlc-launcher.sh` / `nlc-launcher.cmd` | PATH `nlc`: if this process is the global command and the current repo has `nlc`, exec that copy |
 | `AGENTS.md` | Cross-harness standing instructions |
 | `.agents/` | Portable skills / instructions |

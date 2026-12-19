@@ -55,7 +55,7 @@ Every **Accepted** [ADR](../adrs/README.md) must map to **runnable** binders (to
 | 0057 | `fitness-derived-release-state.py` + `assert-tag-digest-signature-required-fails.py` | bound |
 | 0058 | `fitness-goal-write-hook.py` + `assert-goal-write-hook-landmine-passes.py` | bound |
 | 0059 | `fitness-adr-history.py` + `assert-adr-history-fails.py` | bound |
-| 0060 | `fitness-install-scope.py` + `assert-install-local-dispatch-passes.py` + local-pin / outside-repo landmines | bound |
+| 0060 | `fitness-install-scope.py` + `assert-install-local-dispatch-passes.py` + local-pin / outside-repo / local-doctor landmines | bound |
 | 0061 | `fitness-release-readiness.py` + `assert-open-milestone-issue-fails.py` | bound |
 | 0062 | `fitness-constraint-stack.py` + `assert-unsigned-codified-does-not-bind-fails.py` | bound |
 | 0063 | `fitness-adr-decision-point-register.py` | bound |

@@ -3,21 +3,23 @@
 - Status: Accepted
 - Decision-point: install-scope-path-dispatch
 - Date: 2026-11-10
-- Revision: 2
+- Revision: 3
 - Deciders: Human manager
-- Ratified-by: Human manager (install into the current repo; PATH commands exec the repo copy, 2026-11-10)
+- Ratified-by: Human manager (install into the current repo; PATH commands exec the repo copy, 2026-11-10; doctor and preflight follow lock `store`, 2026-12-19)
 - Class: E (boundary meaning of where the hub copy lives) + C (install use-case)
 - Corpus: nlc
 - Amends: [ADR 0015](0015-distribution-lock-and-version-store.md) (`store: project` layout and operator contract)
 - Related: [ADR 0018](0018-human-cli-interview-on-gap.md) (gap copy), [ADR 0054](0054-published-skill-author-contract.md) (author check on the hub copied tree)
 - Product story and reasons: [`docs/nlc/FEATURES.md`](../docs/nlc/FEATURES.md) item 2
-- Version class of this change: **minor** (new operator requirement; PATH `nlc` in a locally pinned repo runs that copy)
+- Version class of this change: **patch** (doctor/preflight follow lock `store`; same install questions)
 
 ## Context
 
 [ADR 0015](0015-distribution-lock-and-version-store.md) named `store: project` on the lock file. Install still always wrote the user store (`~/.local/share/nlc`) and PATH `nlc` always ran that hub. A repo could not pin its own copy. Upgrading the machine-wide install dragged every repo along.
 
 The operator contract for the pin is: the installer prompts **global** or **local**; any PATH shell command that **is** the global version, when a version exists in the current repo, calls that version and passes all the args.
+
+Revision 2 left `./nlc doctor` and `./nlc` preflight checking `~/.agents/skills` even after a local pin. Revision 3 binds those checks (and `doctor fix`) to `.nlc/lock.json` `store` and requires `assert-install-local-doctor-passes.py`.
 
 ## Decision
 
@@ -29,7 +31,7 @@ The operator contract for the pin is: the installer prompts **global** or **loca
 
 4. **PATH dispatch.** Identity of “the global version” is the installed path (`~/.local/bin/nlc` or `nlc.cmd`), not the script text. If this process is that shim, walk up from cwd. If `nlc` / `nlc.cmd` exists and is not this shim, `exec` it with unmodified argv. Else if `.nlc/lock.json` has `store: project` and that store’s `hub/tools/nlc.py` exists, exec that Python with `--project` the lock’s repo and the same argv. Failed exec is `NOT_MET`, not silent fall-back. The repo copy must not apply the PATH-shim check (no recursion). `NLC_HUB` does not skip this dispatch on the global shim.
 
-5. **Skills.** Local overlay uses the same hub-only staging author check as global ([ADR 0054](0054-published-skill-author-contract.md)), then copies into the repo skills tree, not mixed home skills.
+5. **Skills.** Local overlay uses the same hub-only staging author check as global ([ADR 0054](0054-published-skill-author-contract.md)), then copies into the repo skills tree, not mixed home skills. Doctor and `./nlc` preflight resolve that tree from the lock (`store: project` → `<repo>/.agents/skills`; otherwise `~/.agents/skills`). They must not hard-code the home folder. `doctor fix` re-runs install with `--local` or `--global` from the same `store`, cwd the app root.
 
 6. **Git.** The lock is the pin (committed). `.nlc/hub`, `.nlc/versions/`, and `.nlc/current` default gitignored. Vendoring those bytes is out of this record.
 
@@ -53,7 +55,7 @@ The operator contract for the pin is: the installer prompts **global** or **loca
 
 - **Change class:** E + C
 - **Nouns / verbs / goals touched:** distribution lock (`store`), `goals/hub_install`, PATH launchers, adopter `./nlc`
-- **Adjectives that must hold:** piped install stays global without a prompt; local pin survives a later global upgrade; author check still runs on the hub copy
+- **Adjectives that must hold:** piped install stays global without a prompt; local pin survives a later global upgrade; author check still runs on the hub copy; doctor PASSes after local install when skills exist only under the repo and `~/.agents/skills` is empty
 - **Non-goals:** workspace-root shared store; committing hub bytes; changing global overlay when the operator picked global
-- **Tests:** `fitness-install-scope.py`; `assert-install-local-dispatch-passes.py`; `assert-install-local-outside-repo-fails.py`; `assert-install-foreign-skills-passes.py`
-- **Impact:** PATH `nlc` in a locally pinned repo runs that hub; one-line install grows a TTY prompt
+- **Tests:** `fitness-install-scope.py`; `assert-install-local-dispatch-passes.py`; `assert-install-local-outside-repo-fails.py`; `assert-install-foreign-skills-passes.py`; `assert-install-local-doctor-passes.py`
+- **Impact:** PATH `nlc` in a locally pinned repo runs that hub; one-line install grows a TTY prompt; doctor and preflight follow lock `store`

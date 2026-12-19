@@ -1,0 +1,66 @@
+{
+  "producer_role": "bbp-proposer",
+  "adversarial_auditor_role": "bbp-reviewer",
+  "verdict": "PASS",
+  "ssot_leaf_ids": [
+    "preflight-skills-lock-store",
+    "assert-install-local-doctor-passes",
+    "fitness-install-scope-doctor-landmine",
+    "adr-0060-tests-doctor"
+  ],
+  "ssot_exit_status": "plan-audit-pass-local-doctor-lock",
+  "quality_snapshot": {
+    "opportunities": 8,
+    "ops": 8,
+    "defects": 0,
+    "quality": 1.0
+  },
+  "findings": [
+    {
+      "id": "GATE-STD",
+      "result": "PASS",
+      "note": "Landmine ASSERT:PASS/FAIL; fitness-install-scope RESULT:MET/NOT_MET; doctor exit 0/1. All planned artifacts have testable gates."
+    },
+    {
+      "id": "CONTROL-LIFECYCLE",
+      "result": "N/A",
+      "note": "No new pin, sidecar, hook, verifier, registry, or trusted-key list. Uses existing .nlc/lock.json store field."
+    },
+    {
+      "id": "one-thing-landmine",
+      "result": "PASS",
+      "note": "ADR 0060 required tests gain assert-install-local-doctor-passes: doctor PASS after local install with empty ~/.agents/skills; FAIL if doctor still reads Path.home()."
+    },
+    {
+      "id": "lock-ssot-no-new-config",
+      "result": "PASS",
+      "note": "No second local/global JSON. store user|project on .nlc/lock.json is the option. Helper lives next to resolve_install_root_for_lock."
+    },
+    {
+      "id": "no-launcher-rewrite",
+      "result": "PASS",
+      "note": "Launchers, hub_root, nlc-update install_root already read the lock. Plan changes only callers that ignore it for skills (preflight, doctor fix)."
+    },
+    {
+      "id": "inverse-home-pass",
+      "result": "PASS",
+      "note": "Landmine also FAIL if store=project, repo skills missing, and home skills present (today's false PASS)."
+    },
+    {
+      "id": "workspace-assumption",
+      "result": "PASS",
+      "note": "store=workspace skills stay home until workspace install exists. Not invented in this change."
+    },
+    {
+      "id": "charter-class-C",
+      "result": "PASS",
+      "note": "Use-case completeness of doctor vs ADR 0060. No new noun meaning. No new ADR; revise 0060 Tests list. Class C may implement after plan audit."
+    }
+  ],
+  "evidence": [
+    "tools/nouns/preflight/preflight.py",
+    "adrs/0060-install-scope-and-path-dispatch.md",
+    "integrity/schemas/nlc-lock.schema.json",
+    "tools/nouns/nlc_distribution/nlc_distribution.py"
+  ]
+}

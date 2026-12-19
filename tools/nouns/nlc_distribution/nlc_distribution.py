@@ -416,3 +416,34 @@ def resolve_install_root_for_lock(project_root: Path, lock: dict[str, object]) -
     if not path.is_absolute():
         path = project_root / path
     return path.resolve()
+
+
+def resolve_skills_root_for_lock(
+    project_root: Path,
+    lock: dict[str, object] | None = None,
+) -> Path:
+    """Return the skills tree doctor and preflight must check (ADR 0060).
+
+    Hub checkout (this compiler repo) uses in-tree ``.agents/skills``.
+    ``store: project`` uses ``<repo>/.agents/skills``.
+    Otherwise ``~/.agents/skills`` (global / ``store: user`` / workspace until
+    that install exists).
+    """
+    project_root = project_root.resolve()
+    if (project_root / "tools" / "nlc.py").is_file() and (
+        project_root / "integrity" / "nlc-install-hashes.json"
+    ).is_file():
+        return project_root / ".agents" / "skills"
+    data = lock
+    if data is None:
+        path = project_root / ".nlc" / "lock.json"
+        if path.is_file():
+            try:
+                data = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                data = {}
+        else:
+            data = {}
+    if str(data.get("store", "user")) == "project":
+        return project_root / ".agents" / "skills"
+    return Path.home() / ".agents" / "skills"

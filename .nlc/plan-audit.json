@@ -3,15 +3,15 @@
   "adversarial_auditor_role": "bbp-reviewer",
   "verdict": "PASS",
   "ssot_leaf_ids": [
-    "fitness-findings-last-pass-fresh-porcelain",
-    "assert-porcelain-dirty-fails",
-    "gitignore-planit-in-progress",
-    "docs-nlc-VERIFY-AND-SHIP-hub-porcelain"
+    "preflight-skills-lock-store",
+    "assert-install-local-doctor-passes",
+    "fitness-install-scope-doctor-landmine",
+    "adr-0060-tests-doctor"
   ],
-  "ssot_exit_status": "plan-audit-pass-porcelain-refuse",
+  "ssot_exit_status": "plan-audit-pass-local-doctor-lock",
   "quality_snapshot": {
-    "opportunities": 7,
-    "ops": 7,
+    "opportunities": 8,
+    "ops": 8,
     "defects": 0,
     "quality": 1.0
   },
@@ -19,43 +19,48 @@
     {
       "id": "GATE-STD",
       "result": "PASS",
-      "note": "last-pass-fresh porcelain refuse is a machine gate (RESULT:MET/NOT_MET). Landmine is ASSERT:PASS/FAIL. Docs name the same stop predicate."
+      "note": "Landmine ASSERT:PASS/FAIL; fitness-install-scope RESULT:MET/NOT_MET; doctor exit 0/1. All planned artifacts have testable gates."
     },
     {
       "id": "CONTROL-LIFECYCLE",
       "result": "N/A",
-      "note": "Extends an existing fitness binder. No new pin, sidecar, hook, verifier, registry, or trusted-key list. Planit SKILL.md is not edited so the identity registry is not rewritten."
+      "note": "No new pin, sidecar, hook, verifier, registry, or trusted-key list. Uses existing .nlc/lock.json store field."
     },
     {
-      "id": "one-thing-porcelain",
+      "id": "one-thing-landmine",
       "result": "PASS",
-      "note": "Scope is the RCA one thing: hub verify NOT_MET unless git status --porcelain is empty. Not a regen checklist. Not hashing untracked files into the digest."
+      "note": "ADR 0060 required tests gain assert-install-local-doctor-passes: doctor PASS after local install with empty ~/.agents/skills; FAIL if doctor still reads Path.home()."
     },
     {
-      "id": "session-gitignore",
+      "id": "lock-ssot-no-new-config",
       "result": "PASS",
-      "note": "gitignore .nlc/planit-in-progress.json so a live Planit session can prove a clean HEAD. Porcelain already omits gitignored paths."
+      "note": "No second local/global JSON. store user|project on .nlc/lock.json is the option. Helper lives next to resolve_install_root_for_lock."
     },
     {
-      "id": "no-planit-skill-identity",
+      "id": "no-launcher-rewrite",
       "result": "PASS",
-      "note": "PROCESS.md and VERIFY-AND-SHIP document the gate. Planit SKILL.md stays unedited to avoid planit-skill-registry pin churn."
+      "note": "Launchers, hub_root, nlc-update install_root already read the lock. Plan changes only callers that ignore it for skills (preflight, doctor fix)."
     },
     {
-      "id": "no-release-on-feature-branch",
+      "id": "inverse-home-pass",
       "result": "PASS",
-      "note": "No merge to main, no ./release, no nlc-version bump."
+      "note": "Landmine also FAIL if store=project, repo skills missing, and home skills present (today's false PASS)."
+    },
+    {
+      "id": "workspace-assumption",
+      "result": "PASS",
+      "note": "store=workspace skills stay home until workspace install exists. Not invented in this change."
     },
     {
       "id": "charter-class-C",
       "result": "PASS",
-      "note": "Tightens existing hub verify around ADR 0050 content freshness. No new noun, verb, or charter rule. No new ADR."
+      "note": "Use-case completeness of doctor vs ADR 0060. No new noun meaning. No new ADR; revise 0060 Tests list. Class C may implement after plan audit."
     }
   ],
   "evidence": [
-    "docs/rca/2026-11-20-verify-process-dirty-tree-met.md",
-    "adrs/0050-evidence-identity-content-not-history.md",
-    "tools/nouns/fitness_findings_last_pass_fresh/fitness_findings_last_pass_fresh.py",
-    "docs/nlc/VERIFY-AND-SHIP.md"
+    "tools/nouns/preflight/preflight.py",
+    "adrs/0060-install-scope-and-path-dispatch.md",
+    "integrity/schemas/nlc-lock.schema.json",
+    "tools/nouns/nlc_distribution/nlc_distribution.py"
   ]
 }

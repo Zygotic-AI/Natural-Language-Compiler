@@ -15,6 +15,7 @@ LANDMINES = (
     "assert-install-local-pin-passes.py",
     "assert-install-local-outside-repo-fails.py",
     "assert-install-foreign-skills-passes.py",
+    "assert-install-local-doctor-passes.py",
 )
 
 
@@ -30,6 +31,9 @@ def main() -> int:
     launcher = read_tool("scripts/nlc-launcher.sh")
     cmd = read_tool("scripts/nlc-launcher.cmd")
     lock = read_tool("tools/nouns/lock_validate/lock_validate.py")
+    dist = read_tool("tools/nouns/nlc_distribution/nlc_distribution.py")
+    preflight = read_tool("tools/nouns/preflight/preflight.py")
+    cli = read_tool("tools/nouns/nlc_hub_cli/nlc_hub_cli.py")
     for rel, text, needles in (
         (
             "goals/hub_install/execute.sh",
@@ -70,10 +74,27 @@ def main() -> int:
             lock,
             ("project", "workspace", "user"),
         ),
+        (
+            "tools/nouns/nlc_distribution/nlc_distribution.py",
+            dist,
+            ("resolve_skills_root_for_lock", "store", "project"),
+        ),
+        (
+            "tools/nouns/preflight/preflight.py",
+            preflight,
+            ("resolve_skills_root_for_lock",),
+        ),
+        (
+            "tools/nouns/nlc_hub_cli/nlc_hub_cli.py",
+            cli,
+            ("doctor_fix_command", "--local", "--global"),
+        ),
     ):
         for needle in needles:
             if needle not in text:
                 violations.append(f"{rel} missing {needle!r}")
+    if 'Path.home() / ".agents"' in preflight:
+        violations.append("preflight still hard-codes home skills")
     if "bash \"${skill_check_goal}\" --root \"${AGENTS_SKILLS}\"" in sh:
         violations.append("execute.sh still grades mixed AGENTS_SKILLS")
     if "--root $AgentsSkills" in ps1 and "SkillsStaging" not in ps1:

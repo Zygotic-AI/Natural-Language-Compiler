@@ -434,6 +434,10 @@ def run_ci_fitness_suite(*, include_releasable_verify: bool = False) -> int:
         [sys.executable, str(TOOLS / "assert-install-local-pin-passes.py")],
     )
     run(
+        "assert-install-local-doctor",
+        [sys.executable, str(TOOLS / "assert-install-local-doctor-passes.py")],
+    )
+    run(
         "assert-install-local-outside-repo",
         [sys.executable, str(TOOLS / "assert-install-local-outside-repo-fails.py")],
     )

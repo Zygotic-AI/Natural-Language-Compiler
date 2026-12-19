@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "defect_summary": "Session named hub release of v0.10.0 as the path to full release because a release/v0.10.0 line and Cloud preferred base exist, while version class was patch and the Planit Sharpening milestone is 7 open 0 closed.",
-  "unsuitable_process": "ADR 0061 /release intake lets a Cloud preferred_base_branch or an existing release/v* ref stand in for the version to tag, with no land-vs-tag row and no scheduled done-when row.",
+  "unsuitable_process": "ADR 0061 /release intake has no front-door refuse: the seven-step procedure can name a tag version from an existing release/v* ref or Cloud preferred PR base without the human naming the version or that version's listed done-when being complete.",
   "climb_steps": [
     "Chat named ./release validate|sign|main|tag for v0.10.0 as the answer to full release.",
     "That answer inferred the tag version from Cloud preferred base_branch and origin/release/v0.10.0.",
@@ -37,7 +37,7 @@
   "fix": {
     "level": "Policy",
     "adds": [
-      "ADR 0061 /release intake: default-closed land-vs-tag and scheduled done-when before a tag version is named"
+      "ADR 0061 /release intake: refuse to name a tag version until the human names it or that version's listed done-when is complete"
     ],
     "retires": [
       "infer tag version from Cloud preferred_base_branch or an existing release/v* ref"

@@ -45,7 +45,7 @@ How to read red vs green (hub CI): designed red on its specimen → NOT_MET; ass
 - ✔ `.cursor/skills` → `.agents/skills` symlink @done(26-09-20 08:15)
 - ☐ **Goal-1 interview/GCARR/#143** — Prove `python3 tools/ci_fitness.py` → CI:MET. ADR 0108 Proposed. Live Planit/interview skill copy waits on signed activate (unsigned remanifest incomplete). Out of this execute: Goal-2 `/release` front door; Goal-3 Upcoming 7. Version class: minor → v0.10.0. D for this produce: `[]`.
 - ✔ **`/rca` skill** — constructed producer chain, stop test, packet gate refuses non-terminal fix @done(26-12-19 03:20)
-- ☐ **RCA-V010-TAG-FROM-LINE** — ADR 0061 `/release` intake default-closed: land vs tag; version to tag is the human’s name or a cited scheduled done-when MET; never Cloud `preferred base_branch` or “`release/v*` exists.” Record: [`docs/rca/2026-12-19-release-line-is-not-a-tag-decision.md`](docs/rca/2026-12-19-release-line-is-not-a-tag-decision.md). Implement only if the operator asks.
+- ☐ **RCA-V010-TAG-FROM-LINE** — Front-door refuse on `/release` (ADR 0061): do not name a version to tag until the human names it or that version’s listed done-when is complete. An existing `release/v*` branch is not that name. Record: [`docs/rca/2026-12-19-release-line-is-not-a-tag-decision.md`](docs/rca/2026-12-19-release-line-is-not-a-tag-decision.md). Implement only if the operator asks.
 
 **Adopt a real application repo (UC15):**
 

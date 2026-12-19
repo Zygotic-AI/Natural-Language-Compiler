@@ -60,13 +60,17 @@ Hub only. Would have pointed `/release validate|sign|main|tag` at a minor line w
 
 ## 6. The one thing
 
-**ADR 0061 `/release` intake** is default-closed until land-vs-tag is explicit and the version to tag is the human’s name or a cited scheduled done-when MET — never Cloud `preferred base_branch` or “a `release/v*` ref exists.”
+**Put a refuse at the start of the seven-step hub release procedure** (the `/release` skill; its written law is ADR 0061).
+
+Until the human **names the version to tag**, or a listed done-when for that version is actually complete, that procedure must not treat any version as the one we are tagging. An existing `release/v0.10.0` branch, and Cloud’s preferred PR base pointing at that branch, do not count as naming the version.
+
+That is one change: a front door on `/release`. It is not a list of extra rules. Land-vs-tag and “don’t infer from the branch name” are what that refuse asks.
 
 ---
 
 ## 7. Prevention test
 
-If **ADR 0061 `/release` intake** had refused to name a tag version until the scheduled done-when for that version was listed MET or the human named the version, the “full release” answer **could not** have been “hub release of v0.10.0,” because Planit Sharpening is 7 open / 0 closed and the human had not named 0.10.0 as the tag.
+If **`/release` had refused to name a tag version until the human named it or that version’s listed done-when was complete**, the “full release” answer **could not** have been “hub release of v0.10.0,” because you had not named 0.10.0 as the tag and Planit Sharpening (the GitHub milestone for that number) is 7 open / 0 closed.
 
 ---
 
@@ -80,7 +84,7 @@ If **ADR 0061 `/release` intake** had refused to name a tag version until the sc
 
 ## 9. Preventive action
 
-One item: revise ADR 0061 and `.agents/skills/release/SKILL.md` so intake is default-closed as in §6. Do not implement until the operator asks. Tracked: `TODO` row RCA-V010-TAG-FROM-LINE.
+One item: add that front-door refuse to ADR 0061 and `.agents/skills/release/SKILL.md`. Do not implement until the operator asks. Tracked: `TODO` row RCA-V010-TAG-FROM-LINE.
 
 **Verification after implement:** a “full release” ask with only an existing `release/v0.10.0` ref and an incomplete milestone must **stop** with one question (land vs tag / which version) and must not name `./release validate|tag` for that version.
 

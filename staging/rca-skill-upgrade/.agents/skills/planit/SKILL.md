@@ -186,7 +186,7 @@ Run approved plan steps **in order**. Bind gate must already **PASS**. This phas
 
 7. **Inline step** — cite commands and exit codes of the **artifact under test**. INCONCLUSIVE is BLOCKED.
 8. **KCR sub-gate** — if step touches durable **ai vault** layers, **stop** until KCR accepted ([`references/knowledge-change-review-standard.md`](references/knowledge-change-review-standard.md)); execute KCR under this repo's Planit references only.
-9. **Failure** — jidoka: stop; RCA if non-trivial ([`/rca`](../rca/SKILL.md)); then PLANIT **1** or **5**, then **6** again. Do not patch generated files to silence audits.
+9. **Failure** — jidoka: stop; root-cause analysis if non-trivial ([`/rca`](../rca/SKILL.md)); then PLANIT **1** or **5**, then **6** again. Do not patch generated files to silence audits.
 10. **Handoff between steps** — AWL Appendix D step handoff template.
 11. **Pre-write check** — no durable file write until target artifact’s **Gate** (§2) is defined in plan or draft.
 12. **UC21 gate-scope** — after each durable generate under `.agents/`, `goals/`, or `domain/`, run `./nlc maintainer gate-scope --add <repo-relative-path>`; record `gate-record` when PLANIT 6.5 PASS applies.

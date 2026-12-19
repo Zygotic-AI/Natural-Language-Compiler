@@ -19,18 +19,18 @@
   "covered_count": 11,
   "without_boundary_count": 235,
   "counts": {
-    "assert_only": 18,
+    "assert_only": 0,
     "emit_path_open": 0,
     "other_or_lib": 0,
-    "noun_backed_lib": 64,
-    "noun_backed_assert": 184,
-    "noun_backed_fitness": 157,
-    "fitness_only": 5,
+    "noun_backed_lib": 66,
+    "noun_backed_assert": 149,
+    "noun_backed_fitness": 135,
+    "fitness_only": 0,
     "covered_emit_path": 26
   },
   "emit_path_open": [],
   "assert_only_sample": [],
-  "assert_only_count": 18,
+  "assert_only_count": 0,
   "other_or_lib_sample": [],
   "other_or_lib_count": 0,
   "noun_backed_lib_sample": [
@@ -62,15 +62,7 @@
       "class": "noun-backed-lib"
     },
     {
-      "file": "assert-activation-split-land-fails.py",
-      "class": "assert-only"
-    },
-    {
       "file": "assert-adjective-locality-violation-fails.py",
-      "class": "noun-backed-assert"
-    },
-    {
-      "file": "assert-adopter-pin-examples-skipped-passes.py",
       "class": "noun-backed-assert"
     },
     {
@@ -82,27 +74,11 @@
       "class": "noun-backed-assert"
     },
     {
-      "file": "assert-adr-detached-sig-fails.py",
-      "class": "assert-only"
-    },
-    {
-      "file": "assert-adr-history-fails.py",
-      "class": "noun-backed-assert"
-    },
-    {
-      "file": "assert-adr-status-heading-fails.py",
-      "class": "noun-backed-assert"
-    },
-    {
       "file": "assert-agent-noun-structure-passes.py",
       "class": "noun-backed-assert"
     },
     {
       "file": "assert-batch-generate-policy-fails.py",
-      "class": "noun-backed-assert"
-    },
-    {
-      "file": "assert-before-generate-hub-stamp-scopes-writer-fails.py",
       "class": "noun-backed-assert"
     },
     {
@@ -238,10 +214,6 @@
       "class": "noun-backed-assert"
     },
     {
-      "file": "assert-content-only-change-does-not-trip-gate-set-signature-passes.py",
-      "class": "noun-backed-assert"
-    },
-    {
       "file": "assert-contract-change-detects-c21-fails.py",
       "class": "noun-backed-assert"
     },
@@ -290,18 +262,6 @@
       "class": "noun-backed-assert"
     },
     {
-      "file": "assert-field-write-bypass-fails.py",
-      "class": "noun-backed-assert"
-    },
-    {
-      "file": "assert-fitness-hub-stamp-scopes-check-fails.py",
-      "class": "noun-backed-assert"
-    },
-    {
-      "file": "assert-fitness-hub-stamp-scopes-source-fails.py",
-      "class": "noun-backed-assert"
-    },
-    {
       "file": "assert-full-nlc-audit-emit-checklist-passes.py",
       "class": "noun-backed-assert"
     },
@@ -314,34 +274,6 @@
       "class": "noun-backed-assert"
     },
     {
-      "file": "assert-gate-set-cache-once-passes.py",
-      "class": "noun-backed-assert"
-    },
-    {
-      "file": "assert-gate-set-closure-excluded-not-members-passes.py",
-      "class": "assert-only"
-    },
-    {
-      "file": "assert-gate-set-closure-member-tamper-fails.py",
-      "class": "assert-only"
-    },
-    {
-      "file": "assert-gate-set-manifest-missing-sidecar-fails.py",
-      "class": "assert-only"
-    },
-    {
-      "file": "assert-gate-set-manifest-placeholder-sidecar-fails.py",
-      "class": "noun-backed-assert"
-    },
-    {
-      "file": "assert-gate-set-manifest-tamper-fails.py",
-      "class": "assert-only"
-    },
-    {
-      "file": "assert-gate-set-member-change-fails-closed.py",
-      "class": "noun-backed-assert"
-    },
-    {
       "file": "assert-goal-bindings-narrow-fails.py",
       "class": "noun-backed-assert"
     },
@@ -350,15 +282,7 @@
       "class": "noun-backed-assert"
     },
     {
-      "file": "assert-goal-write-hook-landmine-passes.py",
-      "class": "noun-backed-assert"
-    },
-    {
       "file": "assert-guide-orchestration-passes.py",
-      "class": "noun-backed-assert"
-    },
-    {
-      "file": "assert-hub-in-force-exclusions-passes.py",
       "class": "noun-backed-assert"
     },
     {
@@ -366,16 +290,8 @@
       "class": "noun-backed-assert"
     },
     {
-      "file": "assert-hub-only-fitness-scope-passes.py",
-      "class": "noun-backed-assert"
-    },
-    {
       "file": "assert-hub-rule-coverage-passes.py",
       "class": "noun-backed-assert"
-    },
-    {
-      "file": "assert-hub-scope-unresolved-merge-base-fails.py",
-      "class": "assert-only"
     },
     {
       "file": "assert-human-surface-passes.py",
@@ -386,39 +302,7 @@
       "class": "noun-backed-assert"
     },
     {
-      "file": "assert-install-curl-pipe-prompts-passes.py",
-      "class": "assert-only"
-    },
-    {
-      "file": "assert-install-foreign-skills-passes.py",
-      "class": "assert-only"
-    },
-    {
-      "file": "assert-install-local-dispatch-passes.py",
-      "class": "assert-only"
-    },
-    {
-      "file": "assert-install-local-outside-repo-fails.py",
-      "class": "assert-only"
-    },
-    {
-      "file": "assert-install-local-pin-passes.py",
-      "class": "assert-only"
-    },
-    {
-      "file": "assert-install-noninteractive-defaults-passes.py",
-      "class": "assert-only"
-    },
-    {
-      "file": "assert-install-planit-identity-passes.py",
-      "class": "assert-only"
-    },
-    {
       "file": "assert-install-verify-passes.py",
-      "class": "noun-backed-assert"
-    },
-    {
-      "file": "assert-internal-link-gate-fails.py",
       "class": "noun-backed-assert"
     },
     {
@@ -444,18 +328,6 @@
     {
       "file": "assert-jidoka-ssot-agents-link-passes.py",
       "class": "noun-backed-assert"
-    },
-    {
-      "file": "assert-landmine-file-change-triggers-landmine-passes.py",
-      "class": "noun-backed-assert"
-    },
-    {
-      "file": "assert-live-self-ref-direct-edit-fails.py",
-      "class": "assert-only"
-    },
-    {
-      "file": "assert-mandate-skill-without-registry-fails.py",
-      "class": "assert-only"
     },
     {
       "file": "assert-migration-catalog-passes.py",
@@ -494,35 +366,7 @@
       "class": "noun-backed-assert"
     },
     {
-      "file": "assert-piped-install-smoke-passes.py",
-      "class": "noun-backed-assert"
-    },
-    {
-      "file": "assert-planit-external-route-fails.py",
-      "class": "noun-backed-assert"
-    },
-    {
-      "file": "assert-planit-identity-loaded-skill.py",
-      "class": "noun-backed-assert"
-    },
-    {
-      "file": "assert-planit-one-owned-landmines.py",
-      "class": "noun-backed-assert"
-    },
-    {
       "file": "assert-planit-other-skill-fails.py",
-      "class": "noun-backed-assert"
-    },
-    {
-      "file": "assert-planit-second-skill-fails.py",
-      "class": "noun-backed-assert"
-    },
-    {
-      "file": "assert-planit-stale-evidence-fails.py",
-      "class": "noun-backed-assert"
-    },
-    {
-      "file": "assert-porcelain-dirty-fails.py",
       "class": "noun-backed-assert"
     },
     {
@@ -598,90 +442,6 @@
       "class": "noun-backed-assert"
     },
     {
-      "file": "assert-releasable-failure-without-reproduce-fails.py",
-      "class": "noun-backed-assert"
-    },
-    {
-      "file": "assert-releasable-gate-list-duplicate-fails.py",
-      "class": "noun-backed-assert"
-    },
-    {
-      "file": "assert-releasable-home-invariant-passes.py",
-      "class": "noun-backed-assert"
-    },
-    {
-      "file": "assert-release-probe-align-local-tag-to-remote-fails.py",
-      "class": "noun-backed-assert"
-    },
-    {
-      "file": "assert-release-probe-align-local-tag-to-remote-passes.py",
-      "class": "noun-backed-assert"
-    },
-    {
-      "file": "assert-release-probe-changelog-tag-exists-fails.py",
-      "class": "noun-backed-assert"
-    },
-    {
-      "file": "assert-release-probe-changelog-tag-exists-passes.py",
-      "class": "noun-backed-assert"
-    },
-    {
-      "file": "assert-release-probe-git-changed-paths-fails.py",
-      "class": "noun-backed-assert"
-    },
-    {
-      "file": "assert-release-probe-git-changed-paths-passes.py",
-      "class": "noun-backed-assert"
-    },
-    {
-      "file": "assert-release-probe-github-latest-tag-fails.py",
-      "class": "noun-backed-assert"
-    },
-    {
-      "file": "assert-release-probe-github-latest-tag-passes.py",
-      "class": "noun-backed-assert"
-    },
-    {
-      "file": "assert-release-probe-is-resolvable-commit-fails.py",
-      "class": "noun-backed-assert"
-    },
-    {
-      "file": "assert-release-probe-is-resolvable-commit-passes.py",
-      "class": "noun-backed-assert"
-    },
-    {
-      "file": "assert-release-probe-list-version-tags-fails.py",
-      "class": "noun-backed-assert"
-    },
-    {
-      "file": "assert-release-probe-list-version-tags-passes.py",
-      "class": "noun-backed-assert"
-    },
-    {
-      "file": "assert-release-probe-remote-tag-commit-only-fails.py",
-      "class": "noun-backed-assert"
-    },
-    {
-      "file": "assert-release-probe-remote-tag-commit-only-passes.py",
-      "class": "noun-backed-assert"
-    },
-    {
-      "file": "assert-release-probe-tag-exists-fails.py",
-      "class": "noun-backed-assert"
-    },
-    {
-      "file": "assert-release-probe-tag-exists-passes.py",
-      "class": "noun-backed-assert"
-    },
-    {
-      "file": "assert-release-probe-tag-is-ancestor-fails.py",
-      "class": "noun-backed-assert"
-    },
-    {
-      "file": "assert-release-probe-tag-is-ancestor-passes.py",
-      "class": "noun-backed-assert"
-    },
-    {
       "file": "assert-release-signed-passes.py",
       "class": "noun-backed-assert"
     },
@@ -754,24 +514,8 @@
       "class": "noun-backed-assert"
     },
     {
-      "file": "assert-selection-error-runs-full-suite-passes.py",
-      "class": "noun-backed-assert"
-    },
-    {
-      "file": "assert-skill-author-check-fails.py",
-      "class": "noun-backed-assert"
-    },
-    {
       "file": "assert-sql-escape-fails.py",
       "class": "noun-backed-assert"
-    },
-    {
-      "file": "assert-stale-committed-evidence-fails.py",
-      "class": "noun-backed-assert"
-    },
-    {
-      "file": "assert-tag-digest-signature-required-fails.py",
-      "class": "assert-only"
     },
     {
       "file": "assert-taint-alias-fails.py",
@@ -794,10 +538,6 @@
       "class": "noun-backed-assert"
     },
     {
-      "file": "assert-unmapped-file-runs-full-suite-passes.py",
-      "class": "noun-backed-assert"
-    },
-    {
       "file": "assert-upstream-hand-patch-fails.py",
       "class": "noun-backed-assert"
     },
@@ -816,10 +556,6 @@
     {
       "file": "assert-verb-set-extension-fails.py",
       "class": "noun-backed-assert"
-    },
-    {
-      "file": "assert-verifier-change-via-staging-passes.py",
-      "class": "assert-only"
     },
     {
       "file": "assert-verify-before-generate-stamp-fails.py",
@@ -938,10 +674,6 @@
       "class": "noun-backed-fitness"
     },
     {
-      "file": "fitness-adr-0051-0052-rules.py",
-      "class": "noun-backed-fitness"
-    },
-    {
       "file": "fitness-adr-approval.py",
       "class": "noun-backed-fitness"
     },
@@ -951,14 +683,6 @@
     },
     {
       "file": "fitness-adr-gap-parked.py",
-      "class": "noun-backed-fitness"
-    },
-    {
-      "file": "fitness-adr-history.py",
-      "class": "noun-backed-fitness"
-    },
-    {
-      "file": "fitness-adr-owner-sidecar.py",
       "class": "noun-backed-fitness"
     },
     {
@@ -1058,10 +782,6 @@
       "class": "noun-backed-fitness"
     },
     {
-      "file": "fitness-check-inputs-declaration.py",
-      "class": "noun-backed-fitness"
-    },
-    {
       "file": "fitness-compiled-system-uc-binder.py",
       "class": "noun-backed-fitness"
     },
@@ -1074,16 +794,8 @@
       "class": "noun-backed-fitness"
     },
     {
-      "file": "fitness-control-lifecycle.py",
-      "class": "fitness-only"
-    },
-    {
       "file": "fitness-dashboard-interview-sync.py",
       "class": "noun-backed-fitness"
-    },
-    {
-      "file": "fitness-derived-release-state.py",
-      "class": "fitness-only"
     },
     {
       "file": "fitness-distribution-binder.py",
@@ -1126,15 +838,7 @@
       "class": "noun-backed-fitness"
     },
     {
-      "file": "fitness-gate-set-manifest.py",
-      "class": "noun-backed-fitness"
-    },
-    {
       "file": "fitness-goal-imports.py",
-      "class": "noun-backed-fitness"
-    },
-    {
-      "file": "fitness-goal-write-hook.py",
       "class": "noun-backed-fitness"
     },
     {
@@ -1154,35 +858,11 @@
       "class": "noun-backed-fitness"
     },
     {
-      "file": "fitness-hub-brief-forbid-weaken.py",
-      "class": "noun-backed-fitness"
-    },
-    {
       "file": "fitness-hub-no-product-requirements.py",
       "class": "noun-backed-fitness"
     },
     {
-      "file": "fitness-hub-own-principle-subgoals.py",
-      "class": "noun-backed-fitness"
-    },
-    {
-      "file": "fitness-hub-own-property-exit.py",
-      "class": "noun-backed-fitness"
-    },
-    {
       "file": "fitness-hub-pack-registry.py",
-      "class": "noun-backed-fitness"
-    },
-    {
-      "file": "fitness-hub-public-self-contained.py",
-      "class": "noun-backed-fitness"
-    },
-    {
-      "file": "fitness-hub-scope-derived.py",
-      "class": "noun-backed-fitness"
-    },
-    {
-      "file": "fitness-hub-stamp-scopes.py",
       "class": "noun-backed-fitness"
     },
     {
@@ -1210,15 +890,7 @@
       "class": "noun-backed-fitness"
     },
     {
-      "file": "fitness-install-scope.py",
-      "class": "fitness-only"
-    },
-    {
       "file": "fitness-integration-leaves-hygiene.py",
-      "class": "noun-backed-fitness"
-    },
-    {
-      "file": "fitness-internal-links.py",
       "class": "noun-backed-fitness"
     },
     {
@@ -1232,18 +904,6 @@
     {
       "file": "fitness-jobs-todo-sync.py",
       "class": "noun-backed-fitness"
-    },
-    {
-      "file": "fitness-known-bad-ssot.py",
-      "class": "noun-backed-fitness"
-    },
-    {
-      "file": "fitness-live-self-ref-activation.py",
-      "class": "fitness-only"
-    },
-    {
-      "file": "fitness-mandate-inheritance.py",
-      "class": "fitness-only"
     },
     {
       "file": "fitness-menu-harness-sync.py",
@@ -1294,10 +954,6 @@
       "class": "noun-backed-fitness"
     },
     {
-      "file": "fitness-no-check-on-check.py",
-      "class": "noun-backed-fitness"
-    },
-    {
       "file": "fitness-no-hand-authored-graphs.py",
       "class": "noun-backed-fitness"
     },
@@ -1314,19 +970,7 @@
       "class": "noun-backed-fitness"
     },
     {
-      "file": "fitness-no-tool-writes-ratification.py",
-      "class": "noun-backed-fitness"
-    },
-    {
       "file": "fitness-noun-imports.py",
-      "class": "noun-backed-fitness"
-    },
-    {
-      "file": "fitness-owner-key-trust.py",
-      "class": "noun-backed-fitness"
-    },
-    {
-      "file": "fitness-owner-ratification-known-bad.py",
       "class": "noun-backed-fitness"
     },
     {
@@ -1342,10 +986,6 @@
       "class": "noun-backed-fitness"
     },
     {
-      "file": "fitness-pending-ratification.py",
-      "class": "noun-backed-fitness"
-    },
-    {
       "file": "fitness-planit-generate-markers.py",
       "class": "noun-backed-fitness"
     },
@@ -1355,10 +995,6 @@
     },
     {
       "file": "fitness-planit-noun-shape.py",
-      "class": "noun-backed-fitness"
-    },
-    {
-      "file": "fitness-planit-one-owned.py",
       "class": "noun-backed-fitness"
     },
     {
@@ -1422,35 +1058,11 @@
       "class": "noun-backed-fitness"
     },
     {
-      "file": "fitness-releasable-gate-ssot.py",
-      "class": "noun-backed-fitness"
-    },
-    {
       "file": "fitness-requirements-hub-entrypoints.py",
       "class": "noun-backed-fitness"
     },
     {
-      "file": "fitness-retired-key-denylist.py",
-      "class": "noun-backed-fitness"
-    },
-    {
-      "file": "fitness-root-session-artifacts.py",
-      "class": "noun-backed-fitness"
-    },
-    {
       "file": "fitness-schema-identity.py",
-      "class": "noun-backed-fitness"
-    },
-    {
-      "file": "fitness-skill-author-check-presence.py",
-      "class": "noun-backed-fitness"
-    },
-    {
-      "file": "fitness-skill-author-checklist.py",
-      "class": "noun-backed-fitness"
-    },
-    {
-      "file": "fitness-skill-content-type.py",
       "class": "noun-backed-fitness"
     },
     {
@@ -1837,14 +1449,6 @@
       "fitness": "tools/fitness-hub-x4-noun-pilot.py"
     },
     {
-      "noun": "adr_history",
-      "path": "tools/nouns/adr_history/",
-      "adapters": [
-        "fitness-adr-history.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
       "noun": "adr_lineage_check",
       "path": "tools/nouns/adr_lineage_check/",
       "adapters": [
@@ -1877,26 +1481,10 @@
       "fitness": "tools/fitness-hub-x4-noun-pilot.py"
     },
     {
-      "noun": "assert_adopter_pin_examples_skipped_passes",
-      "path": "tools/nouns/assert_adopter_pin_examples_skipped_passes/",
-      "adapters": [
-        "assert-adopter-pin-examples-skipped-passes.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
       "noun": "assert_adopter_verify_fast_green_passes",
       "path": "tools/nouns/assert_adopter_verify_fast_green_passes/",
       "adapters": [
         "assert-adopter-verify-fast-green-passes.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
-      "noun": "assert_adr_history_fails",
-      "path": "tools/nouns/assert_adr_history_fails/",
-      "adapters": [
-        "assert-adr-history-fails.py"
       ],
       "fitness": "tools/fitness-hub-x4-noun-pilot.py"
     },
@@ -1913,14 +1501,6 @@
       "path": "tools/nouns/assert_batch_generate_policy_fails/",
       "adapters": [
         "assert-batch-generate-policy-fails.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
-      "noun": "assert_before_generate_hub_stamp_scopes_writer_fails",
-      "path": "tools/nouns/assert_before_generate_hub_stamp_scopes_writer_fails/",
-      "adapters": [
-        "assert-before-generate-hub-stamp-scopes-writer-fails.py"
       ],
       "fitness": "tools/fitness-hub-x4-noun-pilot.py"
     },
@@ -2189,14 +1769,6 @@
       "fitness": "tools/fitness-hub-x4-noun-pilot.py"
     },
     {
-      "noun": "assert_content_only_change_does_not_trip_gate_set_signature_passes",
-      "path": "tools/nouns/assert_content_only_change_does_not_trip_gate_set_signature_passes/",
-      "adapters": [
-        "assert-content-only-change-does-not-trip-gate-set-signature-passes.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
       "noun": "assert_contract_change_detects_c21_fails",
       "path": "tools/nouns/assert_contract_change_detects_c21_fails/",
       "adapters": [
@@ -2285,30 +1857,6 @@
       "fitness": "tools/fitness-hub-x4-noun-pilot.py"
     },
     {
-      "noun": "assert_field_write_bypass_fails",
-      "path": "tools/nouns/assert_field_write_bypass_fails/",
-      "adapters": [
-        "assert-field-write-bypass-fails.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
-      "noun": "assert_fitness_hub_stamp_scopes_check_fails",
-      "path": "tools/nouns/assert_fitness_hub_stamp_scopes_check_fails/",
-      "adapters": [
-        "assert-fitness-hub-stamp-scopes-check-fails.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
-      "noun": "assert_fitness_hub_stamp_scopes_source_fails",
-      "path": "tools/nouns/assert_fitness_hub_stamp_scopes_source_fails/",
-      "adapters": [
-        "assert-fitness-hub-stamp-scopes-source-fails.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
       "noun": "assert_full_nlc_audit_emit_checklist_passes",
       "path": "tools/nouns/assert_full_nlc_audit_emit_checklist_passes/",
       "adapters": [
@@ -2333,30 +1881,6 @@
       "fitness": "tools/fitness-hub-x4-noun-pilot.py"
     },
     {
-      "noun": "assert_gate_set_cache_once_passes",
-      "path": "tools/nouns/assert_gate_set_cache_once_passes/",
-      "adapters": [
-        "assert-gate-set-cache-once-passes.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
-      "noun": "assert_gate_set_manifest_placeholder_sidecar_fails",
-      "path": "tools/nouns/assert_gate_set_manifest_placeholder_sidecar_fails/",
-      "adapters": [
-        "assert-gate-set-manifest-placeholder-sidecar-fails.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
-      "noun": "assert_gate_set_member_change_fails_closed",
-      "path": "tools/nouns/assert_gate_set_member_change_fails_closed/",
-      "adapters": [
-        "assert-gate-set-member-change-fails-closed.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
       "noun": "assert_goal_bindings_narrow_fails",
       "path": "tools/nouns/assert_goal_bindings_narrow_fails/",
       "adapters": [
@@ -2373,14 +1897,6 @@
       "fitness": "tools/fitness-hub-x4-noun-pilot.py"
     },
     {
-      "noun": "assert_goal_write_hook_landmine",
-      "path": "tools/nouns/assert_goal_write_hook_landmine/",
-      "adapters": [
-        "assert-goal-write-hook-landmine-passes.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
       "noun": "assert_guide_orchestration_passes",
       "path": "tools/nouns/assert_guide_orchestration_passes/",
       "adapters": [
@@ -2389,26 +1905,10 @@
       "fitness": "tools/fitness-hub-x4-noun-pilot.py"
     },
     {
-      "noun": "assert_hub_in_force_exclusions",
-      "path": "tools/nouns/assert_hub_in_force_exclusions/",
-      "adapters": [
-        "assert-hub-in-force-exclusions-passes.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
       "noun": "assert_hub_no_product_requirements_passes",
       "path": "tools/nouns/assert_hub_no_product_requirements_passes/",
       "adapters": [
         "assert-hub-no-product-requirements-passes.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
-      "noun": "assert_hub_only_fitness_scope_passes",
-      "path": "tools/nouns/assert_hub_only_fitness_scope_passes/",
-      "adapters": [
-        "assert-hub-only-fitness-scope-passes.py"
       ],
       "fitness": "tools/fitness-hub-x4-noun-pilot.py"
     },
@@ -2441,14 +1941,6 @@
       "path": "tools/nouns/assert_install_verify_passes/",
       "adapters": [
         "assert-install-verify-passes.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
-      "noun": "assert_internal_link_gate_fails",
-      "path": "tools/nouns/assert_internal_link_gate_fails/",
-      "adapters": [
-        "assert-internal-link-gate-fails.py"
       ],
       "fitness": "tools/fitness-hub-x4-noun-pilot.py"
     },
@@ -2497,14 +1989,6 @@
       "path": "tools/nouns/assert_jidoka_ssot_agents_link/",
       "adapters": [
         "assert-jidoka-ssot-agents-link-passes.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
-      "noun": "assert_landmine_file_change_triggers_landmine_passes",
-      "path": "tools/nouns/assert_landmine_file_change_triggers_landmine_passes/",
-      "adapters": [
-        "assert-landmine-file-change-triggers-landmine-passes.py"
       ],
       "fitness": "tools/fitness-hub-x4-noun-pilot.py"
     },
@@ -2577,30 +2061,6 @@
       "path": "tools/nouns/assert_pack_ingest_candidates_passes/",
       "adapters": [
         "assert-pack-ingest-candidates-passes.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
-      "noun": "assert_piped_install_smoke",
-      "path": "tools/nouns/assert_piped_install_smoke/",
-      "adapters": [
-        "assert-piped-install-smoke-passes.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
-      "noun": "assert_planit_identity_loaded_skill",
-      "path": "tools/nouns/assert_planit_identity_loaded_skill/",
-      "adapters": [
-        "assert-planit-identity-loaded-skill.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
-      "noun": "assert_porcelain_dirty_fails",
-      "path": "tools/nouns/assert_porcelain_dirty_fails/",
-      "adapters": [
-        "assert-porcelain-dirty-fails.py"
       ],
       "fitness": "tools/fitness-hub-x4-noun-pilot.py"
     },
@@ -2749,55 +2209,6 @@
       "fitness": "tools/fitness-hub-x4-noun-pilot.py"
     },
     {
-      "noun": "assert_releasable_failure_without_reproduce_fails",
-      "path": "tools/nouns/assert_releasable_failure_without_reproduce_fails/",
-      "adapters": [
-        "assert-releasable-failure-without-reproduce-fails.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
-      "noun": "assert_releasable_gate_list_duplicate_fails",
-      "path": "tools/nouns/assert_releasable_gate_list_duplicate_fails/",
-      "adapters": [
-        "assert-releasable-gate-list-duplicate-fails.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
-      "noun": "assert_releasable_home_invariant_passes",
-      "path": "tools/nouns/assert_releasable_home_invariant_passes/",
-      "adapters": [
-        "assert-releasable-home-invariant-passes.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
-      "noun": "assert_release_probe_fail_closed",
-      "path": "tools/nouns/assert_release_probe_fail_closed/",
-      "adapters": [
-        "assert-release-probe-align-local-tag-to-remote-fails.py",
-        "assert-release-probe-align-local-tag-to-remote-passes.py",
-        "assert-release-probe-changelog-tag-exists-fails.py",
-        "assert-release-probe-changelog-tag-exists-passes.py",
-        "assert-release-probe-git-changed-paths-fails.py",
-        "assert-release-probe-git-changed-paths-passes.py",
-        "assert-release-probe-github-latest-tag-fails.py",
-        "assert-release-probe-github-latest-tag-passes.py",
-        "assert-release-probe-is-resolvable-commit-fails.py",
-        "assert-release-probe-is-resolvable-commit-passes.py",
-        "assert-release-probe-list-version-tags-fails.py",
-        "assert-release-probe-list-version-tags-passes.py",
-        "assert-release-probe-remote-tag-commit-only-fails.py",
-        "assert-release-probe-remote-tag-commit-only-passes.py",
-        "assert-release-probe-tag-exists-fails.py",
-        "assert-release-probe-tag-exists-passes.py",
-        "assert-release-probe-tag-is-ancestor-fails.py",
-        "assert-release-probe-tag-is-ancestor-passes.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
       "noun": "assert_release_signed_passes",
       "path": "tools/nouns/assert_release_signed_passes/",
       "adapters": [
@@ -2942,34 +2353,10 @@
       "fitness": "tools/fitness-hub-x4-noun-pilot.py"
     },
     {
-      "noun": "assert_selection_error_runs_full_suite_passes",
-      "path": "tools/nouns/assert_selection_error_runs_full_suite_passes/",
-      "adapters": [
-        "assert-selection-error-runs-full-suite-passes.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
-      "noun": "assert_skill_author_check_fails",
-      "path": "tools/nouns/assert_skill_author_check_fails/",
-      "adapters": [
-        "assert-skill-author-check-fails.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
       "noun": "assert_sql_escape_fails",
       "path": "tools/nouns/assert_sql_escape_fails/",
       "adapters": [
         "assert-sql-escape-fails.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
-      "noun": "assert_stale_committed_evidence_fails",
-      "path": "tools/nouns/assert_stale_committed_evidence_fails/",
-      "adapters": [
-        "assert-stale-committed-evidence-fails.py"
       ],
       "fitness": "tools/fitness-hub-x4-noun-pilot.py"
     },
@@ -3010,14 +2397,6 @@
       "path": "tools/nouns/assert_todo_use_cases_ssot_fails/",
       "adapters": [
         "assert-todo-use-cases-ssot-fails.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
-      "noun": "assert_unmapped_file_runs_full_suite_passes",
-      "path": "tools/nouns/assert_unmapped_file_runs_full_suite_passes/",
-      "adapters": [
-        "assert-unmapped-file-runs-full-suite-passes.py"
       ],
       "fitness": "tools/fitness-hub-x4-noun-pilot.py"
     },
@@ -3255,14 +2634,6 @@
       "fitness": "tools/fitness-hub-x4-noun-pilot.py"
     },
     {
-      "noun": "derive_adr_0051_0052_rules",
-      "path": "tools/nouns/derive_adr_0051_0052_rules/",
-      "adapters": [
-        "derive-adr-0051-0052-rules.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
       "noun": "emit_audit",
       "path": "tools/nouns/emit_audit/",
       "adapters": [
@@ -3400,14 +2771,6 @@
       "fitness": "tools/fitness-hub-x4-noun-pilot.py"
     },
     {
-      "noun": "fitness_adr_0051_0052_rules",
-      "path": "tools/nouns/fitness_adr_0051_0052_rules/",
-      "adapters": [
-        "fitness-adr-0051-0052-rules.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
       "noun": "fitness_adr_enforcement_table_sync",
       "path": "tools/nouns/fitness_adr_enforcement_table_sync/",
       "adapters": [
@@ -3420,15 +2783,6 @@
       "path": "tools/nouns/fitness_adr_gap_parked/",
       "adapters": [
         "fitness-adr-gap-parked.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
-      "noun": "fitness_adr_owner_sidecar",
-      "path": "tools/nouns/fitness_adr_owner_sidecar/",
-      "adapters": [
-        "assert-adr-status-heading-fails.py",
-        "fitness-adr-owner-sidecar.py"
       ],
       "fitness": "tools/fitness-hub-x4-noun-pilot.py"
     },
@@ -3617,14 +2971,6 @@
       "fitness": "tools/fitness-hub-x4-noun-pilot.py"
     },
     {
-      "noun": "fitness_check_inputs_declaration",
-      "path": "tools/nouns/fitness_check_inputs_declaration/",
-      "adapters": [
-        "fitness-check-inputs-declaration.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
       "noun": "fitness_compiled_system_uc_binder",
       "path": "tools/nouns/fitness_compiled_system_uc_binder/",
       "adapters": [
@@ -3729,26 +3075,10 @@
       "fitness": "tools/fitness-hub-x4-noun-pilot.py"
     },
     {
-      "noun": "fitness_gate_set_manifest",
-      "path": "tools/nouns/fitness_gate_set_manifest/",
-      "adapters": [
-        "fitness-gate-set-manifest.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
       "noun": "fitness_goal_imports",
       "path": "tools/nouns/fitness_goal_imports/",
       "adapters": [
         "fitness-goal-imports.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
-      "noun": "fitness_goal_write_hook",
-      "path": "tools/nouns/fitness_goal_write_hook/",
-      "adapters": [
-        "fitness-goal-write-hook.py"
       ],
       "fitness": "tools/fitness-hub-x4-noun-pilot.py"
     },
@@ -3785,34 +3115,10 @@
       "fitness": "tools/fitness-hub-x4-noun-pilot.py"
     },
     {
-      "noun": "fitness_hub_brief_forbid_weaken",
-      "path": "tools/nouns/fitness_hub_brief_forbid_weaken/",
-      "adapters": [
-        "fitness-hub-brief-forbid-weaken.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
       "noun": "fitness_hub_no_product_requirements",
       "path": "tools/nouns/fitness_hub_no_product_requirements/",
       "adapters": [
         "fitness-hub-no-product-requirements.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
-      "noun": "fitness_hub_own_principle_subgoals",
-      "path": "tools/nouns/fitness_hub_own_principle_subgoals/",
-      "adapters": [
-        "fitness-hub-own-principle-subgoals.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
-      "noun": "fitness_hub_own_property_exit",
-      "path": "tools/nouns/fitness_hub_own_property_exit/",
-      "adapters": [
-        "fitness-hub-own-property-exit.py"
       ],
       "fitness": "tools/fitness-hub-x4-noun-pilot.py"
     },
@@ -3825,34 +3131,10 @@
       "fitness": "tools/fitness-hub-x4-noun-pilot.py"
     },
     {
-      "noun": "fitness_hub_public_self_contained",
-      "path": "tools/nouns/fitness_hub_public_self_contained/",
-      "adapters": [
-        "fitness-hub-public-self-contained.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
-      "noun": "fitness_hub_scope_derived",
-      "path": "tools/nouns/fitness_hub_scope_derived/",
-      "adapters": [
-        "fitness-hub-scope-derived.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
       "noun": "fitness_hub_source",
       "path": "tools/nouns/fitness_hub_source/",
       "adapters": [
         "fitness_hub_source.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
-      "noun": "fitness_hub_stamp_scopes",
-      "path": "tools/nouns/fitness_hub_stamp_scopes/",
-      "adapters": [
-        "fitness-hub-stamp-scopes.py"
       ],
       "fitness": "tools/fitness-hub-x4-noun-pilot.py"
     },
@@ -3913,14 +3195,6 @@
       "fitness": "tools/fitness-hub-x4-noun-pilot.py"
     },
     {
-      "noun": "fitness_internal_links",
-      "path": "tools/nouns/fitness_internal_links/",
-      "adapters": [
-        "fitness-internal-links.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
       "noun": "fitness_interview_gap_shape",
       "path": "tools/nouns/fitness_interview_gap_shape/",
       "adapters": [
@@ -3941,14 +3215,6 @@
       "path": "tools/nouns/fitness_jobs_todo_sync/",
       "adapters": [
         "fitness-jobs-todo-sync.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
-      "noun": "fitness_known_bad_ssot",
-      "path": "tools/nouns/fitness_known_bad_ssot/",
-      "adapters": [
-        "fitness-known-bad-ssot.py"
       ],
       "fitness": "tools/fitness-hub-x4-noun-pilot.py"
     },
@@ -4049,14 +3315,6 @@
       "fitness": "tools/fitness-hub-x4-noun-pilot.py"
     },
     {
-      "noun": "fitness_no_check_on_check",
-      "path": "tools/nouns/fitness_no_check_on_check/",
-      "adapters": [
-        "fitness-no-check-on-check.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
       "noun": "fitness_no_hand_authored_graphs",
       "path": "tools/nouns/fitness_no_hand_authored_graphs/",
       "adapters": [
@@ -4089,34 +3347,10 @@
       "fitness": "tools/fitness-hub-x4-noun-pilot.py"
     },
     {
-      "noun": "fitness_no_tool_writes_ratification",
-      "path": "tools/nouns/fitness_no_tool_writes_ratification/",
-      "adapters": [
-        "fitness-no-tool-writes-ratification.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
       "noun": "fitness_noun_imports",
       "path": "tools/nouns/fitness_noun_imports/",
       "adapters": [
         "fitness-noun-imports.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
-      "noun": "fitness_owner_key_trust",
-      "path": "tools/nouns/fitness_owner_key_trust/",
-      "adapters": [
-        "fitness-owner-key-trust.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
-      "noun": "fitness_owner_ratification_known_bad",
-      "path": "tools/nouns/fitness_owner_ratification_known_bad/",
-      "adapters": [
-        "fitness-owner-ratification-known-bad.py"
       ],
       "fitness": "tools/fitness-hub-x4-noun-pilot.py"
     },
@@ -4141,14 +3375,6 @@
       "path": "tools/nouns/fitness_pack_consume_regen/",
       "adapters": [
         "fitness-pack-consume-regen.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
-      "noun": "fitness_pending_ratification",
-      "path": "tools/nouns/fitness_pending_ratification/",
-      "adapters": [
-        "fitness-pending-ratification.py"
       ],
       "fitness": "tools/fitness-hub-x4-noun-pilot.py"
     },
@@ -4289,14 +3515,6 @@
       "fitness": "tools/fitness-hub-x4-noun-pilot.py"
     },
     {
-      "noun": "fitness_releasable_gate_ssot",
-      "path": "tools/nouns/fitness_releasable_gate_ssot/",
-      "adapters": [
-        "fitness-releasable-gate-ssot.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
       "noun": "fitness_requirements_hub_entrypoints",
       "path": "tools/nouns/fitness_requirements_hub_entrypoints/",
       "adapters": [
@@ -4305,50 +3523,10 @@
       "fitness": "tools/fitness-hub-x4-noun-pilot.py"
     },
     {
-      "noun": "fitness_retired_key_denylist",
-      "path": "tools/nouns/fitness_retired_key_denylist/",
-      "adapters": [
-        "fitness-retired-key-denylist.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
-      "noun": "fitness_root_session_artifacts",
-      "path": "tools/nouns/fitness_root_session_artifacts/",
-      "adapters": [
-        "fitness-root-session-artifacts.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
       "noun": "fitness_schema_identity",
       "path": "tools/nouns/fitness_schema_identity/",
       "adapters": [
         "fitness-schema-identity.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
-      "noun": "fitness_skill_author_check_presence",
-      "path": "tools/nouns/fitness_skill_author_check_presence/",
-      "adapters": [
-        "fitness-skill-author-check-presence.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
-      "noun": "fitness_skill_author_checklist",
-      "path": "tools/nouns/fitness_skill_author_checklist/",
-      "adapters": [
-        "fitness-skill-author-checklist.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
-      "noun": "fitness_skill_content_type",
-      "path": "tools/nouns/fitness_skill_content_type/",
-      "adapters": [
-        "fitness-skill-content-type.py"
       ],
       "fitness": "tools/fitness-hub-x4-noun-pilot.py"
     },
@@ -4820,13 +3998,8 @@
       "noun": "planit_identity",
       "path": "tools/nouns/planit_identity/",
       "adapters": [
-        "assert-planit-external-route-fails.py",
-        "assert-planit-one-owned-landmines.py",
         "assert-planit-other-skill-fails.py",
-        "assert-planit-second-skill-fails.py",
-        "assert-planit-stale-evidence-fails.py",
-        "fitness-planit-identity.py",
-        "fitness-planit-one-owned.py"
+        "fitness-planit-identity.py"
       ],
       "fitness": "tools/fitness-hub-x4-noun-pilot.py"
     },
@@ -4927,14 +4100,6 @@
       "fitness": "tools/fitness-hub-x4-noun-pilot.py"
     },
     {
-      "noun": "skill_author_check",
-      "path": "tools/nouns/skill_author_check/",
-      "adapters": [
-        "nlc-skill-author-check.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
       "noun": "todo_ssot",
       "path": "tools/nouns/todo_ssot/",
       "adapters": [
@@ -4998,20 +4163,12 @@
         "nlc_verify.py"
       ],
       "fitness": "tools/fitness-hub-x4-noun-pilot.py"
-    },
-    {
-      "noun": "verify_owner_ratification_offline",
-      "path": "tools/nouns/verify_owner_ratification_offline/",
-      "adapters": [
-        "verify-owner-ratification-offline.py"
-      ],
-      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
     }
   ],
   "emit_path_complete": true,
   "noun_backed_assert_count": 128,
   "assert_tranche_complete": true,
-  "fitness_only_count": 5,
+  "fitness_only_count": 0,
   "fitness_tranche_complete": true,
   "schema": 1
 }

@@ -2,7 +2,7 @@
 
 Normative **org-wide** process for work that produces output in the metaprompt system and in workflows compiled from it. **Canonical for fiqit/metaprompts** when exported from this vault; not specific to one repository layout.
 
-**Related:** [`operation-verdict-standard.md`](operation-verdict-standard.md) (objective PASS/FAIL per operation and process), [`information-completion-contract.md`](information-completion-contract.md), [`domain-first-authoring.md`](domain-first-authoring.md), [`knowledge-change-review-standard.md`](knowledge-change-review-standard.md), [`lean-operating-principles.md`](lean-operating-principles.md), [`report-pyramid-structure.md`](report-pyramid-structure.md), [`root-cause-analysis-standard.md`](root-cause-analysis-standard.md), [`agent-failure-modes-and-meta-prompt-patterns.md`](agent-failure-modes-and-meta-prompt-patterns.md), [`local-dsi-converge-audit-template.md`](local-dsi-converge-audit-template.md).
+**Related:** [`operation-verdict-standard.md`](operation-verdict-standard.md) (objective PASS/FAIL per operation and process), [`information-completion-contract.md`](information-completion-contract.md), [`domain-first-authoring.md`](domain-first-authoring.md), [`knowledge-change-review-standard.md`](knowledge-change-review-standard.md), [`lean-operating-principles.md`](lean-operating-principles.md), [`report-pyramid-structure.md`](report-pyramid-structure.md), [`/rca`](../../rca/SKILL.md), [`agent-failure-modes-and-meta-prompt-patterns.md`](agent-failure-modes-and-meta-prompt-patterns.md), [`local-dsi-converge-audit-template.md`](local-dsi-converge-audit-template.md).
 
 ---
 
@@ -83,7 +83,7 @@ Authoring or amending **this standard** is **T2 minimum**.
 | ---- | --------- | -------- |
 | Resolution table before deliverable writes | 1 | [`information-completion-contract.md`](information-completion-contract.md) |
 | KCR before durable standards/manifests/intents | 5 (before write) | [`knowledge-change-review-standard.md`](knowledge-change-review-standard.md) |
-| RCA before workaround | 5–6 on failure | [`root-cause-analysis-standard.md`](root-cause-analysis-standard.md) |
+| RCA before workaround | 5–6 on failure | [`/rca`](../../rca/SKILL.md) |
 | DSI machine stop + converge audit template | 6 instance | [`local-dsi-converge-audit-template.md`](local-dsi-converge-audit-template.md) |
 
 ---
@@ -118,7 +118,7 @@ Copy this table for each work item; add rows until closed world is satisfied.
 | AWL-1 | `standards/audited-work-loop-standard.md` | All metaprompt output | 4, 6 | Phase checklist PASS; meta-audit |
 | ICC-1 | `standards/information-completion-contract.md` | Produces deliverables | 1, 5 | Resolution table present |
 | KCR-1 | `standards/knowledge-change-review-standard.md` | Touches durable layers | 5 | Accepted KCR path |
-| RCA-1 | `standards/root-cause-analysis-standard.md` | Failure or workaround risk | 5–6 | RCA path if triggered |
+| RCA-1 | `.agents/skills/rca/` (`/rca`) | Failure or workaround risk | 5–6 | RCA path if triggered |
 | DFA-1 | `standards/domain-first-authoring.md` | Net-new policy/domain facts | 3, 5, 7 | Standards before prompts |
 | VPR-1 | `standards/vault-pull-request-review-standard.md` | Vault PR planned | 6–7 | author_preflight report |
 | GATE-STD | `standards/operation-verdict-standard.md` §2 | Produces runnable or durable artifacts | 3–7 | Per-path gate compliance PASS/FAIL |

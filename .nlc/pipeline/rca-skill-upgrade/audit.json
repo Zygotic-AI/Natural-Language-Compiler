@@ -1,0 +1,13 @@
+{
+  "applicable_adrs": ["0025", "0054", "0030", "0010", "0038", "0024"],
+  "bindings": [
+    {"adr_id": "0025", "action_id": "a2"},
+    {"adr_id": "0025", "action_id": "a8"},
+    {"adr_id": "0054", "action_id": "a3"},
+    {"adr_id": "0054", "action_id": "a9"},
+    {"adr_id": "0030", "action_id": "a11"},
+    {"adr_id": "0024", "action_id": "a11"},
+    {"adr_id": "0010", "action_id": "a9"},
+    {"adr_id": "0038", "action_id": "a5"}
+  ]
+}

@@ -17,7 +17,7 @@ NLC owns these reference files under `.agents/skills/planit/references/` and rea
 | `audited-work-loop-standard.md` | AWL phases 0–7, tiers, appendices |
 | `information-completion-contract.md` | Intake / resolution table |
 | `lean-operating-principles.md` | Jidoka, authorized invocation |
-| `root-cause-analysis-standard.md` | Failure handling |
+| `root-cause-analysis-standard.md` | Pointer to [`/rca`](../../rca/SKILL.md) |
 | `knowledge-change-review-standard.md` | KCR sub-gate (ai vault durable layers) |
 | `domain-first-authoring.md` | Phase 7 back-propagation |
 | `local-dsi-converge-audit-template.md` | DSI Phase 6 instance under this skill |

@@ -1,0 +1,12 @@
+[
+  {
+    "adr_id": "0025",
+    "gate_cmd": "python3",
+    "args": ["tools/fitness-adr-0025-rca-packet.py"]
+  },
+  {
+    "adr_id": "0054",
+    "gate_cmd": "python3",
+    "args": ["tools/nlc-skill-author-check.py", "--root", ".agents/skills"]
+  }
+]

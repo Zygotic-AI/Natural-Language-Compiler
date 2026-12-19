@@ -11,3 +11,5 @@ Machine-checkable record for a certified [RCA](../TERMS.md#rca) that names an **
 ## Gate
 
 Default-closed. `RCA_PACKET:MET` only when schema, climb steps, and `repo_touch` (belief / ADR / rule / gate citation) pass.
+
+Packets with `recorded_at` on or after 2026-12-19 also require `producer_chain`: ordered `{output, producer}` rows, linked so `producer[i]` equals `output[i+1]`. `fix.adds` must name the last `producer` (the terminal process), not a chain `output`. Invoke RCA through [`/rca`](../../.agents/skills/rca/SKILL.md). Known-bad specimen: [`examples/rca-packet-net-additive/kb3-nonterminal-fix.json`](../../examples/rca-packet-net-additive/kb3-nonterminal-fix.json).

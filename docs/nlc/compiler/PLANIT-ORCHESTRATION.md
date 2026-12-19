@@ -81,7 +81,7 @@ Verdict headings: `## Verdict — Planit intake gate`, `plan audit`, `bind gate`
 
 ## Failure and [RCA](../../TERMS.md#rca)
 
-**[Prove](../../TERMS.md#prove) FAIL** → stop (jidoka). Non-trivial failure → [`root-cause-analysis-standard.md`](../../../.agents/skills/planit/references/root-cause-analysis-standard.md) or `/conduct-root-cause-analysis`, then [PLANIT](../../TERMS.md#planit) **1** (interview) or **5** (bind), then **6** (regenerate). Humans do not patch generated files to silence audits ([`PROCESS.md`](PROCESS.md)).
+**[Prove](../../TERMS.md#prove) FAIL** → stop (jidoka). Non-trivial failure → [`/rca`](../../../.agents/skills/rca/SKILL.md), then [PLANIT](../../TERMS.md#planit) **1** (interview) or **5** (bind), then **6** (regenerate). Humans do not patch generated files to silence audits ([`PROCESS.md`](PROCESS.md)).
 
 ---
 
@@ -94,6 +94,7 @@ Verdict headings: `## Verdict — Planit intake gate`, `plan audit`, `bind gate`
 | Adversarial review | `bbp-reviewer` |
 | [Prove](../../TERMS.md#prove) / fitness | `bbp-confirmer` |
 | Record | `bbp-recorder` |
+| Root cause | [`rca`](../../../.agents/skills/rca/SKILL.md) (`/rca`) |
 | [Knowledge domains](../../TERMS.md#knowledge-domain) | `agents/knowledge-steward` |
 
 [Hub](../../TERMS.md#hub) [charter](../../TERMS.md#charter) loop detail: [`.agents/skills/planit/references/hub-charter-loop.md`](../../../.agents/skills/planit/references/hub-charter-loop.md).

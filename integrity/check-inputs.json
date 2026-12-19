@@ -1129,6 +1129,20 @@
       ]
     },
     {
+      "label": "assert-rca-packet-nonterminal-fails",
+      "script": "tools/assert-rca-packet-nonterminal-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-rca-packet-nonterminal-fails.py",
+        "tools/nouns/assert_rca_packet_nonterminal_fails/README.md",
+        "tools/nouns/assert_rca_packet_nonterminal_fails/__init__.py",
+        "tools/nouns/assert_rca_packet_nonterminal_fails/adjectives.txt",
+        "tools/nouns/assert_rca_packet_nonterminal_fails/assert_rca_packet_nonterminal_fails.py",
+        "tools/nouns/assert_rca_packet_nonterminal_fails/fields.txt",
+        "tools/nouns/assert_rca_packet_nonterminal_fails/schemas/verbs.schema.json"
+      ]
+    },
+    {
       "label": "assert-releasable-failure-without-reproduce-fails",
       "script": "tools/assert-releasable-failure-without-reproduce-fails.py",
       "kind": "landmine",
@@ -6269,6 +6283,20 @@
         "tools/nouns/assert_rca_packet_blame_fails/assert_rca_packet_blame_fails.py",
         "tools/nouns/assert_rca_packet_blame_fails/fields.txt",
         "tools/nouns/assert_rca_packet_blame_fails/schemas/verbs.schema.json"
+      ]
+    },
+    {
+      "label": "tools/assert-rca-packet-nonterminal-fails.py",
+      "script": "tools/assert-rca-packet-nonterminal-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-rca-packet-nonterminal-fails.py",
+        "tools/nouns/assert_rca_packet_nonterminal_fails/README.md",
+        "tools/nouns/assert_rca_packet_nonterminal_fails/__init__.py",
+        "tools/nouns/assert_rca_packet_nonterminal_fails/adjectives.txt",
+        "tools/nouns/assert_rca_packet_nonterminal_fails/assert_rca_packet_nonterminal_fails.py",
+        "tools/nouns/assert_rca_packet_nonterminal_fails/fields.txt",
+        "tools/nouns/assert_rca_packet_nonterminal_fails/schemas/verbs.schema.json"
       ]
     },
     {

@@ -18,6 +18,7 @@ LANDMINES = (
     "assert-install-planit-identity-passes.py",
     "assert-install-curl-pipe-prompts-passes.py",
     "assert-install-noninteractive-defaults-passes.py",
+    "assert-install-local-doctor-passes.py",
 )
 
 
@@ -33,6 +34,9 @@ def main() -> int:
     launcher = read_tool("scripts/nlc-launcher.sh")
     cmd = read_tool("scripts/nlc-launcher.cmd")
     lock = read_tool("tools/nouns/lock_validate/lock_validate.py")
+    dist = read_tool("tools/nouns/nlc_distribution/nlc_distribution.py")
+    preflight = read_tool("tools/nouns/preflight/preflight.py")
+    cli = read_tool("tools/nouns/nlc_hub_cli/nlc_hub_cli.py")
     for rel, text, needles in (
         (
             "goals/hub_install/execute.sh",
@@ -87,6 +91,21 @@ def main() -> int:
             lock,
             ("project", "workspace", "user"),
         ),
+        (
+            "tools/nouns/nlc_distribution/nlc_distribution.py",
+            dist,
+            ("resolve_skills_root_for_lock", "lock_store_for_project", "store", "project"),
+        ),
+        (
+            "tools/nouns/preflight/preflight.py",
+            preflight,
+            ("resolve_skills_root_for_lock", "lock-unreadable"),
+        ),
+        (
+            "tools/nouns/nlc_hub_cli/nlc_hub_cli.py",
+            cli,
+            ("doctor_fix_command", "lock_store_for_project", "--local", "--global"),
+        ),
     ):
         for needle in needles:
             if needle not in text:
@@ -95,6 +114,8 @@ def main() -> int:
         violations.append("execute.sh still treats stdin TTY as the keyboard")
     if "[Console]::IsInputRedirected" in ps1:
         violations.append("execute.ps1 still treats redirected stdin as no keyboard")
+    if 'Path.home() / ".agents"' in preflight:
+        violations.append("preflight still hard-codes home skills")
     if "bash \"${skill_check_goal}\" --root \"${AGENTS_SKILLS}\"" in sh:
         violations.append("execute.sh still grades mixed AGENTS_SKILLS")
     if "--root $AgentsSkills" in ps1 and "SkillsStaging" not in ps1:

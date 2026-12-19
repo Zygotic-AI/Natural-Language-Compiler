@@ -2505,7 +2505,10 @@
         "tools/nouns/fitness_install_scope/fields.txt",
         "tools/nouns/fitness_install_scope/fitness_install_scope.py",
         "tools/nouns/fitness_install_scope/schemas/verbs.schema.json",
-        "tools/nouns/lock_validate/lock_validate.py"
+        "tools/nouns/lock_validate/lock_validate.py",
+        "tools/nouns/nlc_distribution/nlc_distribution.py",
+        "tools/nouns/nlc_hub_cli/nlc_hub_cli.py",
+        "tools/nouns/preflight/preflight.py"
       ]
     },
     {

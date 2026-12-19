@@ -13,7 +13,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "tools"))
-from nlc_distribution import default_install_root, hub_active_path, read_hub_version  # noqa: E402
+from nlc_distribution import (  # noqa: E402
+    default_install_root,
+    hub_active_path,
+    lock_store_for_project,
+    read_hub_version,
+)
 from nlc_cli_help import (  # noqa: E402
     help_new,
     help_pack,
@@ -110,15 +115,50 @@ def run_tool(script: str, argv: list[str], *, cwd: Path | None = None) -> int:
     return proc.returncode
 
 
-def cmd_doctor_fix(_: argparse.Namespace) -> int:
-    hub = hub_root()
-    script = hub / "scripts" / "install.sh"
-    if script.is_file():
-        print("Re-running install to repair hub and agent skills…")
-        return subprocess.run(["bash", str(script)], cwd=str(hub)).returncode
-    print("Install script not found.")
-    print(f"  Fix: {INSTALL_CMD}")
-    return 1
+def doctor_fix_command(project: Path, *, hub: Path | None = None) -> tuple[list[str], str] | None:
+    """Return (argv, cwd) to re-run install in this project's lock scope.
+
+    ``store: project`` → ``--local`` / ``-Local`` from the app root.
+    Otherwise ``--global`` / ``-Global``. Never uses the hub-copy directory as cwd.
+    Unreadable lock raises ``ValueError`` (same reader as skills: ``lock_store_for_project``).
+    """
+    project = project.resolve()
+    store = lock_store_for_project(project)
+    local = store == "project"
+    resolved_hub = hub if hub is not None else hub_root(project)
+    if os.name == "nt":
+        script = resolved_hub / "goals" / "hub_install" / "execute.ps1"
+        if not script.is_file():
+            script = ROOT / "goals" / "hub_install" / "execute.ps1"
+        if not script.is_file():
+            return None
+        flag = "-Local" if local else "-Global"
+        return (["powershell", "-File", str(script), flag], str(project))
+    script = resolved_hub / "scripts" / "install.sh"
+    if not script.is_file():
+        script = ROOT / "scripts" / "install.sh"
+    if not script.is_file():
+        return None
+    flag = "--local" if local else "--global"
+    return (["bash", str(script), flag], str(project))
+
+
+def cmd_doctor_fix(args: argparse.Namespace) -> int:
+    root = project_root(getattr(args, "project", None))
+    try:
+        cmd = doctor_fix_command(root)
+    except ValueError:
+        print("Cannot repair install.")
+        print("  What's wrong: .nlc/lock.json exists but is not readable JSON.")
+        print("  Fix: restore a valid lock, then run ./nlc doctor fix")
+        return 1
+    if cmd is None:
+        print("Install script not found.")
+        print(f"  Fix: {INSTALL_CMD}")
+        return 1
+    argv, cwd = cmd
+    print("Re-running install to repair hub and agent skills…")
+    return subprocess.run(argv, cwd=cwd).returncode
 
 
 def cmd_doctor(args: argparse.Namespace) -> int:

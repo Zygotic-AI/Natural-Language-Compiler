@@ -53,7 +53,7 @@ Every **Accepted** [ADR](../adrs/README.md) must map to **runnable** binders (to
 | 0057 | `fitness-derived-release-state.py` + `assert-tag-digest-signature-required-fails.py` | bound |
 | 0058 | `fitness-goal-write-hook.py` + `assert-goal-write-hook-landmine-passes.py` | bound |
 | 0059 | `fitness-adr-history.py` + `assert-adr-history-fails.py` | bound |
-| 0060 | `fitness-install-scope.py` + `assert-install-local-dispatch-passes.py` + `assert-install-curl-pipe-prompts-passes.py` + `assert-install-noninteractive-defaults-passes.py` + local-pin / outside-repo landmines | bound |
+| 0060 | `fitness-install-scope.py` + `assert-install-local-dispatch-passes.py` + `assert-install-curl-pipe-prompts-passes.py` + `assert-install-noninteractive-defaults-passes.py` + local-pin / outside-repo / local-doctor landmines | bound |
 | 0061 | `nlc_release_tag_gate` noun + `assert-tag-digest-signature-required-fails.py` (ADR 0061) | bound |
 | 0062 | `fitness-install-scope.py` + `assert-install-planit-identity-passes.py` | bound |
 

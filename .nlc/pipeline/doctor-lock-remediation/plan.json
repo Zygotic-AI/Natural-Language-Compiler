@@ -1,0 +1,33 @@
+{
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Single lock_store_for_project reader; unreadable lock raises, does not fall through to home skills"
+    },
+    {
+      "id": "s2",
+      "description": "preflight and doctor fix use that reader; doctor fix refuses --global on unreadable lock"
+    },
+    {
+      "id": "s3",
+      "description": "Landmine FAIL if unreadable lock resolves to Path.home() or doctor fix passes --global"
+    }
+  ],
+  "actions": [
+    {
+      "id": "a1",
+      "plan_step_id": "s1",
+      "description": "Add lock_store_for_project; resolve_skills_root_for_lock uses it"
+    },
+    {
+      "id": "a2",
+      "plan_step_id": "s2",
+      "description": "Wire preflight and doctor_fix_command to lock_store_for_project"
+    },
+    {
+      "id": "a3",
+      "plan_step_id": "s3",
+      "description": "Extend assert-install-local-doctor-passes for unreadable lock"
+    }
+  ]
+}

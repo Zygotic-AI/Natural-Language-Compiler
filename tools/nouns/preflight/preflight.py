@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from nouns.menu_data import INSTALL_CMD
+from nouns.nlc_distribution.nlc_distribution import resolve_skills_root_for_lock
 
 BOUNDARY = "bba-emit"
 
@@ -34,8 +35,19 @@ def preflight_issues(hub: Path, project: Path) -> list[dict[str, str]]:
             }
         )
 
-    planit = Path.home() / ".agents" / "skills" / "planit" / "SKILL.md"
-    interview = Path.home() / ".agents" / "skills" / "interview" / "SKILL.md"
+    try:
+        skills_root = resolve_skills_root_for_lock(project)
+    except ValueError:
+        issues.append(
+            {
+                "id": "lock-unreadable",
+                "problem": "The compiler lock file exists but is unreadable.",
+                "fix": "Restore a valid .nlc/lock.json, then run: ./nlc doctor",
+            }
+        )
+        return issues
+    planit = skills_root / "planit" / "SKILL.md"
+    interview = skills_root / "interview" / "SKILL.md"
     if not planit.is_file() or not interview.is_file():
         missing = []
         if not planit.is_file():

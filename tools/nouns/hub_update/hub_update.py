@@ -57,10 +57,11 @@ def emit_upgrade_midflight(blockers: list[str]) -> None:
     print("Upgrade is refused while interview or Planit is still in flight.", file=sys.stderr)
     print("  What's wrong: " + "; ".join(blockers), file=sys.stderr)
     print("  Ask: finish, abandon, or migrate this in-flight work.", file=sys.stderr)
-    print("  Option: finish — complete interview promote / Planit prove, then upgrade.", file=sys.stderr)
-    print("  Option: abandon — remove .nlc/planit-in-progress.json or unpromoted keep-list, then upgrade.", file=sys.stderr)
-    print("  Option: migrate — carry the in-flight folder to the new hub after upgrade is allowed.", file=sys.stderr)
-    print("  Example: ./nlc maintainer guide planit-end", file=sys.stderr)
+    print(
+        "  Option: finish (prove then upgrade); abandon (clear in-flight); "
+        "migrate (carry folder after upgrade is allowed). Example: ./nlc maintainer guide planit-end",
+        file=sys.stderr,
+    )
     print("UPGRADE:NOT_MET", file=sys.stderr)
 
 

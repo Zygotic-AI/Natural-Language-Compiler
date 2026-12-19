@@ -155,15 +155,42 @@ def loaded_skill_errors(hub: Path, loaded_file: Path) -> list[str]:
     return []
 
 
+def staged_planit_skill_rels(root: Path) -> set[str]:
+    """Return Planit SKILL.md paths listed as staging candidates (ADR 0055)."""
+    found: set[str] = set()
+    staging = root / "staging"
+    if not staging.is_dir():
+        return found
+    for record in staging.glob("*/STAGED.json"):
+        try:
+            payload = json.loads(record.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        members = payload.get("members") if isinstance(payload, dict) else None
+        if not isinstance(members, list):
+            continue
+        for member in members:
+            if not isinstance(member, dict):
+                continue
+            staged = str(member.get("staged") or "").replace("\\", "/")
+            if staged.lower().endswith("planit/skill.md"):
+                found.add(staged)
+    return found
+
+
 def on_disk_planit_skill_paths(root: Path) -> list[str]:
     """Return repo-relative paths to every planit/SKILL.md on disk (any casing)."""
+    staged = staged_planit_skill_rels(root)
     found: list[str] = []
     for path in root.rglob("SKILL.md"):
         if path.parent.name.lower() != "planit":
             continue
         if any(part in _SKIP for part in path.parts):
             continue
-        found.append(path.relative_to(root).as_posix())
+        rel = path.relative_to(root).as_posix()
+        if rel in staged:
+            continue
+        found.append(rel)
     return sorted(set(found))
 
 

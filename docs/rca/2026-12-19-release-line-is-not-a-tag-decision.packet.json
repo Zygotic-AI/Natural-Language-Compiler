@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "defect_summary": "Session named hub release of v0.10.0 as the path to full release because a release/v0.10.0 line and Cloud preferred base exist, while version class was patch and the Planit Sharpening milestone is 7 open 0 closed.",
+  "unsuitable_process": "ADR 0061 /release intake lets a Cloud preferred_base_branch or an existing release/v* ref stand in for the version to tag, with no land-vs-tag row and no scheduled done-when row.",
+  "climb_steps": [
+    "Chat named ./release validate|sign|main|tag for v0.10.0 as the answer to full release.",
+    "That answer inferred the tag version from Cloud preferred base_branch and origin/release/v0.10.0.",
+    "ADR 0061 and /release list seven commands and do not bind land-vs-tag or milestone done-when before a version is named."
+  ],
+  "producer_chain": [
+    {
+      "output": "chat naming hub release of v0.10.0 (steps 3-7)",
+      "producer": "full-release steps answer"
+    },
+    {
+      "output": "full-release steps answer",
+      "producer": "infer tag version from Cloud preferred_base_branch or existing release/v* ref"
+    },
+    {
+      "output": "infer tag version from Cloud preferred_base_branch or existing release/v* ref",
+      "producer": "ADR 0061 /release intake"
+    }
+  ],
+  "repo_touch": {
+    "belief": "ADR 0025 — defects name unsuitable process, not agents",
+    "adr_ids": ["0061", "0044", "0025"],
+    "rule_ids": ["NLC-0025-02"],
+    "gate_ids": ["validate-rca-packet"]
+  },
+  "certified_by": "role:producer-session",
+  "recorded_at": "2026-12-19",
+  "failed_level": "Policy",
+  "domain_definition": {
+    "path": "adrs/0061-release-in-seven-steps.md",
+    "sha256": "50bd6d9d8a9aeeb36546c87340b92e999445e7aeb23524995c24f0b26df84156"
+  },
+  "fix": {
+    "level": "Policy",
+    "adds": [
+      "ADR 0061 /release intake: default-closed land-vs-tag and scheduled done-when before a tag version is named"
+    ],
+    "retires": [
+      "infer tag version from Cloud preferred_base_branch or an existing release/v* ref"
+    ]
+  }
+}

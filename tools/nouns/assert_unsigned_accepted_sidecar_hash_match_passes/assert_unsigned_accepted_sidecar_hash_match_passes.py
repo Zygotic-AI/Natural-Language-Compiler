@@ -16,18 +16,12 @@ _ADR_REL = "adrs/0001-zero-variance-integrity.md"
 _SIDECAR_REL = "adrs/0001-zero-variance-integrity.approval.asc"
 _KEY_REL = "integrity/owner-keys/richard-pickett.asc"
 _TRUST_REL = "integrity/owner-keys/TRUSTED_FINGERPRINTS"
-_MATCHING_DOC = (
-    ROOT
-    / "tools/fixtures/owner-ratification-sidecar/0001-bytes-matching-sidecar.bin"
-)
 
 
 def _tree_with_matching_hash() -> Path:
+    """Copy the live Accepted pair; 0061.2 already refuses when that pair does not verify."""
     tmp = Path(tempfile.mkdtemp(prefix="unsigned-sidecar-hash-match-"))
-    dest_adr = tmp / _ADR_REL
-    dest_adr.parent.mkdir(parents=True, exist_ok=True)
-    dest_adr.write_bytes(_MATCHING_DOC.read_bytes())
-    for rel in (_SIDECAR_REL, _KEY_REL, _TRUST_REL):
+    for rel in (_ADR_REL, _SIDECAR_REL, _KEY_REL, _TRUST_REL):
         dest = tmp / rel
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / rel, dest)

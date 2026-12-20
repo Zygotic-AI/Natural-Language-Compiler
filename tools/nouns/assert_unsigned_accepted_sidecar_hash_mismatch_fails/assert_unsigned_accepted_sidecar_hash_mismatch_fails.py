@@ -18,12 +18,15 @@ _KEY_REL = "integrity/owner-keys/richard-pickett.asc"
 _TRUST_REL = "integrity/owner-keys/TRUSTED_FINGERPRINTS"
 
 
-def _tree_with_live_mismatch() -> Path:
+def _tree_with_hash_mismatch() -> Path:
+    """Copy a verifying Accepted pair, then change the document so Content-SHA256 mismatches."""
     tmp = Path(tempfile.mkdtemp(prefix="unsigned-sidecar-hash-mismatch-"))
     for rel in (_ADR_REL, _SIDECAR_REL, _KEY_REL, _TRUST_REL):
         dest = tmp / rel
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / rel, dest)
+    adr = tmp / _ADR_REL
+    adr.write_bytes(adr.read_bytes() + b"\n")
     return tmp
 
 
@@ -34,7 +37,7 @@ def main() -> int:
     sys.path.insert(0, str(sys_path_root))
     from nouns.hub_release.hub_release import unsigned_accepted_adrs
 
-    errors = unsigned_accepted_adrs(_tree_with_live_mismatch())
+    errors = unsigned_accepted_adrs(_tree_with_hash_mismatch())
     joined = " ".join(errors)
     if not errors:
         print("ASSERT:FAIL expected unsigned_accepted_adrs nonempty on hash mismatch")

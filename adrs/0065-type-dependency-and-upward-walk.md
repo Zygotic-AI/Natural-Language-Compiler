@@ -1,6 +1,6 @@
 # ADR 0065 — How lifecycle state is worked out
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-11-27
 - Revision: 1
 - Deciders: Human manager

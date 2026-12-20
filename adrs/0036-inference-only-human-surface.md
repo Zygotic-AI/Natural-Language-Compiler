@@ -1,6 +1,6 @@
 # ADR 0036 — What humans write
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-11-27
 - Revision: 2
 - Deciders: Human manager

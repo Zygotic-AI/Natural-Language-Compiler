@@ -1,6 +1,6 @@
 # ADR 0084 — Charter R11
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-11-28
 - Revision: 1
 - Deciders: Human manager

@@ -1,6 +1,6 @@
 # ADR 0066 — Last-release comparison base
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-11-28
 - Revision: 1
 - Deciders: Human manager

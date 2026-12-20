@@ -1,6 +1,6 @@
 # ADR 0075 — Patching emit without process change is a defect
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-11-28
 - Revision: 1
 - Deciders: Human manager

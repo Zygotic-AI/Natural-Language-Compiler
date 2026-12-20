@@ -1,6 +1,6 @@
 # [ADR](../docs/TERMS.md#adr) 0019 — Guided orchestration (compile-guide kanban and resume)
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-11-27
 - Revision: 2
 - Deciders: Human manager

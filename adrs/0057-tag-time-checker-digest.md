@@ -1,6 +1,6 @@
 # ADR 0057 — One tag-time signature over the checker digest
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-11-27
 - Revision: 3
 - Deciders: Human manager

@@ -1,6 +1,6 @@
 # [ADR](../docs/TERMS.md#adr) 0024 — [NLC](../docs/TERMS.md#nlc) factory spine
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-11-27
 - Revision: 3
 - Deciders: Human manager

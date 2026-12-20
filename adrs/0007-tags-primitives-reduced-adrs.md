@@ -1,6 +1,6 @@
 # [ADR](../docs/TERMS.md#adr) 0007 — Tags, primitives, and reduced ADRs
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-11-27
 - Revision: 2
 - Deciders: Human manager

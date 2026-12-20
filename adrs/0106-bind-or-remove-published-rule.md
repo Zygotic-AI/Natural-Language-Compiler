@@ -1,6 +1,6 @@
 # ADR 0106 — Bind or remove
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-11-28
 - Revision: 1
 - Deciders: Human manager

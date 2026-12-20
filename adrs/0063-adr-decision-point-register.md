@@ -1,6 +1,6 @@
 # ADR 0063 — One in-force owner per decision; Implements scan
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-11-27
 - Revision: 2
 - Deciders: Human manager

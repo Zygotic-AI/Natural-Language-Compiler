@@ -1,6 +1,6 @@
 # [ADR](../docs/TERMS.md#adr) 0011 — [Natural Language Coding](../docs/TERMS.md#nlc) product naming
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-11-27
 - Revision: 2
 - Deciders: Human manager

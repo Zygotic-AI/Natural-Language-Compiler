@@ -1,6 +1,6 @@
 # ADR 0061 — Release readiness checklist
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-11-27
 - Revision: 3
 - Deciders: Human manager

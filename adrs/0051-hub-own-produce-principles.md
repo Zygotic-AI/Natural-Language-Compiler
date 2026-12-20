@@ -1,6 +1,6 @@
 # ADR 0051 — Hub-own produce compiles NLC principles
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-11-27
 - Revision: 3
 - Deciders: Human manager

@@ -117,6 +117,22 @@ The public site (naturallanguagecoding.ai / naturallanguagecompiler.ai) uses the
 | Client verify follows stage | Bind-ready packet is prove before compile. Fingerprints after compile. Hub `release-audit` is ship-check. Fail text is ADR 0018. | v0.8.0 pin on an uncompiled app failed prove for missing `goals/` and fingerprints. That delivered no value. |
 | Hub prove is the commit | Hub `./nlc verify` / `ci_fitness.py` is NOT_MET while `git status --porcelain` is non-empty. | Local MET then GitHub red: content-tree stamp hashed `git ls-files` before `git add` (`c321b42`). Docs and regen checklists did not make prove and CI the same object. |
 
+### v0.10.0
+
+This tag took the next unused minor. Work that had been scheduled as Planit Sharpening under v0.10.0 moved to v0.11.0. Later versioned GitHub milestones shifted +1 minor with it.
+
+| Feature | What the customer gets | Why it is here |
+| ------- | ---------------------- | -------------- |
+| `/release` front door | Detect in-flight `release/v*`, confirm that version, then more work on this branch or merge to `main` and tag that same version | Sitting on `release/v*` is not a tag. |
+| Field-common words | If a field already has a common word, that word is required. Git: **branch**, **commit**, **push**, **merge**, **tag**. Law: [ADR 0109](../../adrs/0109-field-common-vernacular.md). Sweep: GitHub #193. | Invented names hid whether commits were merged. |
+| Interview working set / GCARR / Goal MD | `/interview` writes one file per NLC object, GCARR, Goal MD identity, D-list, packet receipt, mid-flight upgrade refuse. Law: [ADR 0108](../../adrs/0108-interview-working-set-gcarr-goals.md). | Chat was the board. Goals had no durable identity outside compile emit. |
+| Live interview packet schema | The live `/interview` skill matches the packet schema and validator | Skill bytes that do not match the gate ship a lying packet. |
+| Doctor follows the lock | Doctor checks skills in the lock’s install place (repo after a local pin, home folder after a global pin) | A local pin that greets “skills missing” because doctor looked in `~/.agents/skills` is a false FAIL. |
+| `/rca` constructed chain | Slash `/rca` and a constructed producer-chain stop test; packet gate refuses a non-terminal fix | RCA already recorded a process miss; agents still stopped at emit. |
+| ADR 0012 halt | Halt when a binding constraint is not uniquely resolved. Law: [ADR 0012](../../adrs/0012-rule-adoption-conflicts.md) revision 3. | Silent pick among two bindings is not unique resolution. |
+| ADR need-signature list | `python3 tools/list-adr-need-signature.py` lists Accepted and Proposed from each ADR file and its sidecar only | Chat and pending-batch files are not SSOT. |
+| Numbered ADRs Accepted and signed | Current `adrs/NNNN-*.md` records that were sitting Proposed are Accepted. Each Accepted ADR gets its own OpenPGP sidecar. | We wrote the ADRs to use them. [ADR 0061](../../adrs/0061-release-in-seven-steps.md) item 2 requires every ADR Accepted with its own signature. |
+
 ---
 
 ## Upcoming
@@ -287,7 +303,7 @@ Only slices we are scheduling. Confidence is highest in the next one.
 
 ### Next (high confidence)
 
-**Planit sharpening (v0.10.0).** One in-force decision per ADR with an Implements scan ([ADR 0063](../../adrs/0063-adr-decision-point-register.md)), last-release comparison base ([ADR 0066](../../adrs/0066-last-release-comparison-base.md)), one R-id per ratifying ADR ([ADR 0031](../../adrs/0031-charter-ratification-program.md)), RCA depth stop at the NLC repo boundary ([ADR 0025](../../adrs/0025-belief-no-blame-climb.md)), constraint stack ([ADR 0062](../../adrs/0062-constraint-stack.md)), lifecycle in document headers ([ADR 0064](../../adrs/0064-lifecycle-state-in-document-header.md)), type-dependency walk ([ADR 0065](../../adrs/0065-type-dependency-and-upward-walk.md)), hub release as an executable goal whose first gate names each open milestone issue ([ADR 0061](../../adrs/0061-release-in-seven-steps.md)), and a check must test exactly what it claims ([ADR 0107](../../adrs/0107-check-tests-exactly-its-claim.md)), Goal-1 interview working set / GCARR / Goal MD / D-list / packet receipt / mid-flight upgrade refuse ([ADR 0108](../../adrs/0108-interview-working-set-gcarr-goals.md), GitHub #143; proven on this v0.10.0 line), and Goal-2 `/release` front door (detect in-flight `release/v*`, confirm that version, then more work on this line or merge to `main` and tag that same version), and a deterministic ADR need-signature list from each ADR file and its sidecar only (`python3 tools/list-adr-need-signature.py`, GitHub #184): two labeled buckets, **Accepted** and **Proposed**. Why the list is on this line: the same check runs at every review and `/release`; chat and pending-batch files are not SSOT. Why this order: two owners of one decision (comparison base, RCA depth, clustered R-ids) made gates lie; the overlap and last-release checks have to land with the 0061–0065 slice they already share a release line with. Why the front door is on this line: the line is for landing work; `/release` has to confirm the version and pick more work vs tag instead of jumping to tag. The evidence-file identity pin stays; it tests the Planit path and hash fields, not every byte, so a `source_tree_sha256` refresh does not pretend Planit moved.
+**Planit sharpening (v0.11.0).** Remaining issues on GitHub milestone `Planit Sharpening - v0.11.0`: grill-me (#145), EGM (#146), master (#142). Why this order: v0.10.0 already took the unused minor for the in-between work (front door, interview GCARR, packet parity, doctor lock, `/rca` chain, ADR 0012 halt, ADR signature list, and Accept+sign of the numbered ADR corpus). Those three issues stay on the next minor so this tag does not compound Planit skill change. The evidence-file identity pin stays; it tests the Planit path and hash fields, not every byte, so a `source_tree_sha256` refresh does not pretend Planit moved.
 
 **Full requirement import** (Upcoming item 1). Dogfood of this repo is “import our own policy / standard / etc.” That import has to exist first.
 
@@ -305,14 +321,11 @@ Everything else in Upcoming stays off the milestone list until scheduled. Enabli
 
 ## Outstanding branches
 
-Reviewed 2026-11-27. Open besides `main` and the release lines:
-
-| Branch | Why it exists |
-| ------ | ------------- |
-| `cursor/adr-scope-release-goal-5ef0` | Planit pass 2: ADRs 0062–0065, release as a goal, 0061 milestone-issues first gate. PR into `release/v0.10.0`. Not merged. |
+Reviewed 2026-12-20. Open besides `main` and `release/v*` branches: none.
 
 These names were deleted because they do not belong:
 
+- `cursor/adr-scope-release-goal-5ef0`. ADRs 0061–0065 are on `release/v0.10.0` and Accepted on this tag. Do not replay the branch.
 - `cursor/nlc-planit-identity`. The Planit identity check is already on this release. The branch only added six unchecked task-list boxes about a deleted harness hook. Those boxes were not done.
 - `cursor/fitness-binder-debug`. It would rename exempt rule id `0051:L26` to `0051:L25`. The release rule file still says `0051:L26`.
 - `cursor/o4-sync-up-review-4623`. An October review packet for the already-shipped v0.3.0 line, including `tools/fitness-sync-up-review-appendix.py`. Not an upcoming feature.
@@ -343,6 +356,6 @@ These names were deleted because they do not belong:
 - Why call envelopes *and* file verify? The envelope is audited immediately; the files can still disagree; files win; stop on a bad envelope.
 - Why `/nlc` routing before self-brownfield? No change in the system except through NLC. Hand-prompts redirect. File verify still catches skips. Dogfood should not practice a back door.
 - Why dirty predicates on `/release`? So release always lists what is left instead of making the human reconstruct the queue. Spec’d with precise rewrite.
-- Why `/release` detect-then-confirm? So invoke uses the in-flight `release/v*` line, confirms that version, then more work or merge-and-tag. Sitting on the line is not a tag.
+- Why `/release` detect-then-confirm? So invoke uses the in-flight `release/v*` branch, confirms that version, then more work or merge-and-tag. Sitting on that branch is not a tag.
 - Why “running app” not “runtime”? Runtime is easy to mix with NLC compile work. The customer’s compiled application while it is executing is the running app.
 - Why list outstanding branches if they are not features? So a later merge does not replay an old tree. When the work is already on a release, or the branch must not be replayed, the name is deleted. The section then lists those deleted names and why. There is no open table.

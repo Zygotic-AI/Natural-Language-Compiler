@@ -1,6 +1,6 @@
 # ADR 0052 — Owner OpenPGP ratification (amends 0051)
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-11-27
 - Revision: 4
 - Deciders: Human manager

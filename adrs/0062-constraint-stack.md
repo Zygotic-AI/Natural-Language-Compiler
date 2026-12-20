@@ -1,6 +1,6 @@
 # ADR 0062 — What a constraint is
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-11-27
 - Revision: 1
 - Deciders: Human manager

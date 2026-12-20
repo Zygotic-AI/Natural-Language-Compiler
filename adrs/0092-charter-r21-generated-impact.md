@@ -1,6 +1,6 @@
 # ADR 0092 — Charter R21
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-11-28
 - Revision: 1
 - Deciders: Human manager

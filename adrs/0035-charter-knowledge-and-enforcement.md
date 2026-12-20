@@ -1,6 +1,6 @@
 # ADR 0035 — Charter knowledge and enforcement (R20–R25, R32–R33)
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-11-27
 - Revision: 3
 - Deciders: Human manager

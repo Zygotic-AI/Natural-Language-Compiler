@@ -1,6 +1,6 @@
 # ADR 0064 — Where lifecycle state lives
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-11-27
 - Revision: 1
 - Deciders: Human manager

@@ -1,6 +1,6 @@
 # ADR 0071 — Binding matrix unbound fails
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-11-28
 - Revision: 1
 - Deciders: Human manager

@@ -1,6 +1,6 @@
 # ADR 0099 — Agent noun package structure
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-11-28
 - Revision: 1
 - Deciders: Human manager

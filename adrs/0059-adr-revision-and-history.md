@@ -1,6 +1,6 @@
 # ADR 0059 — ADR revision, history, and status words
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-11-27
 - Revision: 3
 - Deciders: Human manager

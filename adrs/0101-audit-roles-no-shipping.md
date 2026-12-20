@@ -1,6 +1,6 @@
 # ADR 0101 — Audit roles have no shipping authority
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-11-28
 - Revision: 1
 - Deciders: Human manager

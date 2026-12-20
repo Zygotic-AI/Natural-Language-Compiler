@@ -1,6 +1,6 @@
 # ADR 0067 — Zero variance
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-11-28
 - Revision: 1
 - Deciders: Human manager

@@ -401,7 +401,8 @@
       "gate_set_manifest"
     ],
     "adrs/0007-tags-primitives-reduced-adrs.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0007-tags-primitives-reduced-adrs.md.asc": [
       "gate_set_manifest"
@@ -437,7 +438,8 @@
       "gate_set_manifest"
     ],
     "adrs/0011-natural-language-coding-naming.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0011-natural-language-coding-naming.md.asc": [
       "gate_set_manifest"
@@ -510,7 +512,8 @@
       "gate_set_manifest"
     ],
     "adrs/0019-guided-orchestration.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0019-guided-orchestration.md.asc": [
       "gate_set_manifest"
@@ -546,7 +549,8 @@
       "gate_set_manifest"
     ],
     "adrs/0024-nlc-factory-spine.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0024-nlc-factory-spine.md.asc": [
       "gate_set_manifest"
@@ -576,10 +580,12 @@
       "gate_set_manifest"
     ],
     "adrs/0028-closed-atomic-verb-set-and-policy-adr-lineage.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0029-adr-lineage-active-set-and-bind-snapshot.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0030-pipeline-wiring.md": [
       "gate_set_manifest",
@@ -629,13 +635,15 @@
       "gate_set_manifest"
     ],
     "adrs/0035-charter-knowledge-and-enforcement.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0035-charter-knowledge-and-enforcement.md.asc": [
       "gate_set_manifest"
     ],
     "adrs/0036-inference-only-human-surface.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0036-inference-only-human-surface.md.asc": [
       "gate_set_manifest"
@@ -661,7 +669,8 @@
       "gate_set_manifest"
     ],
     "adrs/0039-single-command-human-surfaces.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0040-process-preflight-remediation.approval.asc": [
       "gate_set_manifest"
@@ -701,10 +710,12 @@
       "gate_set_manifest"
     ],
     "adrs/0044-hub-release-production-trunk.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0048-executable-shape.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0050-evidence-identity-content-not-history.approval.asc": [
       "gate_set_manifest"
@@ -714,10 +725,12 @@
       "owner_sidecar"
     ],
     "adrs/0051-hub-own-produce-principles.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0052-owner-openpgp-ratification-amends-0051.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0054-published-skill-author-contract.approval.asc": [
       "gate_set_manifest"
@@ -730,10 +743,12 @@
       "gate_set_manifest"
     ],
     "adrs/0055-staged-activation-of-gate-machinery.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0057-tag-time-checker-digest.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0058-harness-and-model-agnostic.approval.asc": [
       "gate_set_manifest"
@@ -743,7 +758,8 @@
       "owner_sidecar"
     ],
     "adrs/0059-adr-revision-and-history.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0060-install-scope-and-path-dispatch.approval.asc": [
       "gate_set_manifest"
@@ -753,145 +769,192 @@
       "owner_sidecar"
     ],
     "adrs/0061-release-in-seven-steps.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0062-constraint-stack.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0063-adr-decision-point-register.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0064-lifecycle-state-in-document-header.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0065-type-dependency-and-upward-walk.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0066-last-release-comparison-base.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0067-zero-variance-actions.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0068-hard-gates-complete-incomplete.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0069-hard-boundary-io.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0070-binary-requirement-audits.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0071-binding-matrix-unbound-fails.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0072-promote-only-when-bindable.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0073-rca-no-blame.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0074-rca-fix-at-failed-level.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0075-rca-patch-emit-is-defect.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0076-charter-r2-cross-noun-is-goal.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0077-charter-r3-no-glue-on-convenient-noun.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0078-charter-r4-verb-needs-adjectives.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0079-charter-r5-noun-fields-private.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0080-charter-r6-mutation-via-public-verb.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0081-charter-r7-nouns-never-call-goals.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0082-charter-r8-goals-read-snapshots.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0083-charter-r10-noun-verb-contracts.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0084-charter-r11-one-definition-per-meaning.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0085-charter-r12-contracts-versioned.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0086-charter-r14-goal-calls-via-public-contract.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0087-charter-r15-shared-logic-on-noun.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0088-charter-r16-goal-is-use-case.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0089-charter-r17-no-workflow-citizen.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0090-charter-r18-compensation-in-calling-goal.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0091-charter-r19-no-hand-authored-exec-graph.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0092-charter-r21-generated-impact.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0093-charter-r22-superseded-adrs-marked.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0094-charter-r23-gate-noun-field-writes.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0095-charter-r24-gate-copied-adjectives.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0096-charter-r25-noun-adjective-tests.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0097-charter-r32-taint-one-boundary.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0098-charter-r33-no-escape-hatch-mutation.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0099-agent-noun-package-structure.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0100-produce-not-audit.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0101-audit-roles-no-shipping.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0102-charter-systems-section.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0103-mandate-inheritance.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0104-no-required-model.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0105-two-rule-corpora.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0106-bind-or-remove-published-rule.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0107-check-tests-exactly-its-claim.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0108-interview-working-set-gcarr-goals.approval.asc": [
       "gate_set_manifest"

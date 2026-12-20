@@ -1,6 +1,6 @@
 # ADR 0107 — Check tests exactly its claim
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-11-29
 - Revision: 1
 - Deciders: Human manager

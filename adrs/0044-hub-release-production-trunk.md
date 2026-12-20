@@ -1,6 +1,6 @@
 # ADR 0044 — Hub release production trunk
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-11-27
 - Revision: 3
 - Deciders: Human manager

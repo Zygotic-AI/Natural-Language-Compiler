@@ -1,6 +1,6 @@
 # ADR 0055 — Staged activation of gate machinery
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-11-27
 - Revision: 5
 - Deciders: Human manager

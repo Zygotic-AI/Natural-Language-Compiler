@@ -1,6 +1,6 @@
 # ADR 0029 — INDEX, CATALOG, ACTIVE, and bind reads only ACTIVE
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-11-27
 - Revision: 3
 - Deciders: Human manager

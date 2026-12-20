@@ -112,3 +112,4 @@ See [ADR 0029](0029-adr-lineage-active-set-and-bind-snapshot.md).
 | 0106 | Bind or remove published rule | active | L-0106 |
 | 0107 | Check tests exactly its claim (R36) | active | L-0107 |
 | 0108 | Interview working set, GCARR, Goal MD, D-list, upgrade refuse | active | L-0108 |
+| 0109 | Use the common word of the field | active | L-0109 |

@@ -412,6 +412,10 @@
     "0108": {
       "gate": "tools/fitness-planit-d-list.py",
       "fixture": "tools/assert-planit-d-list-missing-fails.py"
+    },
+    "0109": {
+      "gate": "tools/fitness-field-common-vernacular.py",
+      "fixture": "tools/assert-field-common-vernacular-fails.py"
     }
   },
   "constraints": {

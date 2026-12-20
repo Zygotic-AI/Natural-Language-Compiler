@@ -116,4 +116,5 @@ Deciders are role names (CG-R4). Who holds a role is attribution (`CONTRIBUTORS.
 | [`0106-bind-or-remove-published-rule.md`](0106-bind-or-remove-published-rule.md) | Bind or remove | Proposed |
 | [`0107-check-tests-exactly-its-claim.md`](0107-check-tests-exactly-its-claim.md) | Check tests exactly its claim (R36) | Proposed |
 | [`0108-interview-working-set-gcarr-goals.md`](0108-interview-working-set-gcarr-goals.md) | Interview working set, GCARR, Goal MD, D-list, upgrade refuse | Proposed |
+| [`0109-field-common-vernacular.md`](0109-field-common-vernacular.md) | Use the common word of the field | Proposed |
 

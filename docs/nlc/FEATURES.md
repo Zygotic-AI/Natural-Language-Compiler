@@ -275,6 +275,8 @@ Different knobs (do not mash them):
 
 **`/rca` and constructed producer chain.** RCA already records a process miss (Released). Agents still stop at the emit, or at a plan that a compiler wrote. `/rca` loads the standard; the packet gate refuses a fix that names a non-terminal output. Why this before a new Upcoming number: it is the same job as the Released RCA packet, not a thirteenth product slice. The chain is built from this failure’s evidence; Planit → plan → emit is an example, not the procedure.
 
+**Field-common words.** If a field already has a common word, use that word. Git: **branch**, **commit**, **push**, **merge**, **tag**. Do not call a git branch a "line". Why: invented names hid whether commits were merged. Law: [ADR 0109](../../adrs/0109-field-common-vernacular.md). Sweep: GitHub #193.
+
 Planet tenets, model-call accounting, run-level observability, RCA/producer manifests, call envelopes, NLC-only routing, and dirty predicates on `/release` were promoted into Upcoming 3–7 / item 5 per Stage E acceptance (2026-11-14). Add new unsequenced wants here when they appear; do not leave them only in a draft file.
 
 ---

@@ -892,6 +892,9 @@
     "adrs/0108-interview-working-set-gcarr-goals.md": [
       "gate_set_manifest"
     ],
+    "adrs/0109-field-common-vernacular.md": [
+      "gate_set_manifest"
+    ],
     "adrs/ACTIVE.md": [
       "gate_set_manifest"
     ],
@@ -2650,6 +2653,9 @@
     "tools/assert-executable-kernel-exempt-fails.py": [
       "gate_set_manifest"
     ],
+    "tools/assert-field-common-vernacular-fails.py": [
+      "gate_set_manifest"
+    ],
     "tools/assert-field-write-bypass-fails.py": [
       "gate_set_manifest"
     ],
@@ -3341,6 +3347,9 @@
       "gate_set_manifest"
     ],
     "tools/fitness-executable-shape.py": [
+      "gate_set_manifest"
+    ],
+    "tools/fitness-field-common-vernacular.py": [
       "gate_set_manifest"
     ],
     "tools/fitness-findings-last-pass-fresh.py": [
@@ -7637,6 +7646,12 @@
       "gate_set_manifest"
     ],
     "tools/nouns/fetch_hub/schemas/verbs.schema.json": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/field_common_vernacular/__init__.py": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/field_common_vernacular/field_common_vernacular.py": [
       "gate_set_manifest"
     ],
     "tools/nouns/field_write_bypass_fixtures/__init__.py": [

@@ -983,6 +983,10 @@ def run_ci_fitness_suite(*, include_releasable_verify: bool = False) -> int:
         [sys.executable, str(TOOLS / "fitness-gcarr-board.py")],
     )
     run(
+        "fitness-field-common-vernacular",
+        [sys.executable, str(TOOLS / "fitness-field-common-vernacular.py")],
+    )
+    run(
         "fitness-interview-working-set",
         [sys.executable, str(TOOLS / "fitness-interview-working-set.py")],
     )

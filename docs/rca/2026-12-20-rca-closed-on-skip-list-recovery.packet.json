@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "defect_summary": "The first occupancy RCA (8a9d59e) closed on adding Planit source_tree_hash to the occupancy landmine named list. The record stated the next occupancy path could still stale Planit identity. That is a local recovery that leaves the process loop (grow the skip list when the next fingerprint fails).",
+  "unsuitable_process": "RCA may close on a local recovery that leaves the process loop",
+  "climb_steps": [
+    "First RCA closed: add Planit source_tree_hash to the occupancy landmine named list.",
+    "validate-rca-packet MET on a skip-list growth (fix.adds length = fix.retires length).",
+    "ADR 0025 retire-what-it-adds judged by array length because RCA may close on a local recovery that leaves the process loop."
+  ],
+  "producer_chain": [
+    {
+      "output": "First RCA closed: add Planit source_tree_hash to the occupancy landmine named list",
+      "producer": "validate-rca-packet MET on a skip-list growth (fix.adds length = fix.retires length)"
+    },
+    {
+      "output": "validate-rca-packet MET on a skip-list growth (fix.adds length = fix.retires length)",
+      "producer": "ADR 0025 retire-what-it-adds judged by array length"
+    },
+    {
+      "output": "ADR 0025 retire-what-it-adds judged by array length",
+      "producer": "RCA may close on a local recovery that leaves the process loop"
+    }
+  ],
+  "repo_touch": {
+    "belief": "Jidoka: do not leave the problem for the next session; fix at source. Global process before local recovery.",
+    "adr_ids": [
+      "0025",
+      "0074"
+    ],
+    "rule_ids": [
+      "NLC-0025-02"
+    ],
+    "gate_ids": [
+      "validate-rca-packet"
+    ]
+  },
+  "certified_by": "role:producer-session",
+  "recorded_at": "2026-12-20",
+  "failed_level": "Principle",
+  "domain_definition": {
+    "path": ".agents/skills/planit/references/lean-operating-principles.md",
+    "sha256": "ffc129978d04066c198f8ccb9f04250455f88c8e6293ed056f34c840af879fad"
+  },
+  "fix": {
+    "level": "Principle",
+    "adds": [
+      "RCA may close on a local recovery that leaves the process loop is replaced by refuse: a one-thing that extends a skip/completeness/recovery list for a class that can still recur cannot close"
+    ],
+    "retires": [
+      "RCA may close on a local recovery that leaves the process loop"
+    ]
+  },
+  "nlc_boundary_stop": true,
+  "beyond_nlc_repo": false,
+  "upstream_offer": ""
+}

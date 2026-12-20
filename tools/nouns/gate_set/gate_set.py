@@ -35,6 +35,7 @@ _NAMESPACE_ROOTS = frozenset({"tools", "tools/nouns"})
 # is a CI-loaded path, so without this exclude it becomes a signed member and
 # every content edit requires a new owner signature (PR #30 option A).
 MANIFEST_APPROVAL_ASC_REL = "integrity/gate-set-baseline.manifest.sha256.approval.asc"
+CHECKER_DIGEST_ARMOR_REL = "integrity/checker-digest.sha256.approval.asc"
 BOOTSTRAP_STATEMENT_REL = "adrs/owner-approvals/staged-signing.statement.txt"
 BOOTSTRAP_ARMOR_REL = "adrs/owner-approvals/staged-signing.approval.asc"
 CONTENT_TREE_HASH_REL = "integrity/hub-content-tree-hash.txt"
@@ -53,6 +54,7 @@ _LEDGER_EXCLUDE: frozenset[str] = frozenset(
 _DERIVATION_EXCLUDE: frozenset[str] = frozenset(
     {
         MANIFEST_APPROVAL_ASC_REL,
+        CHECKER_DIGEST_ARMOR_REL,
         BOOTSTRAP_STATEMENT_REL,
         BOOTSTRAP_ARMOR_REL,
         CONTENT_TREE_HASH_REL,
@@ -67,8 +69,12 @@ _ENV_CACHE = "NLC_GATE_SET_CACHE"
 
 
 def armor_occupancy_paths() -> tuple[str, ...]:
-    """Every path real owner armor occupies for this bootstrap (ADR 0055)."""
-    return (MANIFEST_APPROVAL_ASC_REL, BOOTSTRAP_ARMOR_REL)
+    """Every path real owner armor occupies for this bootstrap (ADR 0055).
+
+    Checker-digest armor is occupancy too (ADR 0057): signing it must not
+    require a remanifest, or ./release main fails 0061.6 after a valid sign.
+    """
+    return (MANIFEST_APPROVAL_ASC_REL, CHECKER_DIGEST_ARMOR_REL, BOOTSTRAP_ARMOR_REL)
 
 
 def place_placeholder_armor(root: Path) -> list[str]:

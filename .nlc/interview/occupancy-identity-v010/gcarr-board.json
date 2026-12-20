@@ -1,0 +1,33 @@
+{
+  "run_id": "occupancy-identity-v010",
+  "items": [
+    {
+      "id": "C1",
+      "kind": "C",
+      "state": "resolved",
+      "from": "Goal-1 Const-2 DK-2",
+      "text": "Resolved: earlier ‘do not merge the RCA branch before tag because TODO remanifests’ is superseded. This ask is more work on release/v0.10.0; remanifest and a new checker-digest Sign this are in the plan."
+    },
+    {
+      "id": "A1",
+      "kind": "A",
+      "state": "resolved",
+      "from": "Goal-1 DK-1",
+      "text": "Resolved from the RCA refuse of a parallel rglob/ls-files hasher: one occupancy-stable file-walk identity (collapse source_tree_hash and content_digest_excluding). Git write-tree fingerprints keep git object ids and strip armor_occupancy_paths(). Do not collapse Sign this Tree into sha256."
+    },
+    {
+      "id": "G1",
+      "kind": "G",
+      "state": "withdrawn",
+      "from": "Goal-1",
+      "text": "Withdrawn. Outcome and merge target are named: the RCA fix, into v0.10.0."
+    },
+    {
+      "id": "R1",
+      "kind": "R",
+      "state": "resolved",
+      "from": "Const-2 DK-2",
+      "text": "Resolved: tag waits on remanifest, Accept+sign of ADR 0110, gate-set sidecar if the hash moved, then checker-digest Sign this. Accepted by merging into this tag."
+    }
+  ]
+}

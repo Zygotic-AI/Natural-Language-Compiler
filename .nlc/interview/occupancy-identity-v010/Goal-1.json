@@ -1,0 +1,8 @@
+{
+  "id": "Goal-1",
+  "kind": "goal",
+  "keep": true,
+  "context": "This Planit run. User words: build a plan to do this rca fix, including merging it into the v0.10.0 release.",
+  "body": "Do the RCA-PLANIT-HASH-OCCUPANCY-AFTER-SIGN fix: one occupancy-stable tree identity; a second independent tree hash is refuse. Merge that work into release/v0.10.0 so the v0.10.0 tag includes it.",
+  "promoted": false
+}

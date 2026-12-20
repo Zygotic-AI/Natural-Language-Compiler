@@ -1,0 +1,8 @@
+{
+  "id": "Const-2",
+  "kind": "requirement",
+  "keep": true,
+  "context": "In-flight hub /release. User named v0.10.0.",
+  "body": "This is more work on in-flight release/v0.10.0, then main, then tag that same semver. Do not cut v0.11.0 for this fix. Remanifest once after the identity is written. Checker-digest Sign this last. Do not skip 0061.7.",
+  "promoted": false
+}

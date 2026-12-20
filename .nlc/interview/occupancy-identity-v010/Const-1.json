@@ -1,0 +1,8 @@
+{
+  "id": "Const-1",
+  "kind": "requirement",
+  "keep": true,
+  "context": "RCA recut 2026-12-20.",
+  "body": "Occupancy completeness is not a named fingerprint list. Do not treat copying occupancy skip onto Planit source_tree_hash and listing Planit on the occupancy landmine (4b73059) as the preventive. That bandage may stay only until the identity exists.",
+  "promoted": false
+}

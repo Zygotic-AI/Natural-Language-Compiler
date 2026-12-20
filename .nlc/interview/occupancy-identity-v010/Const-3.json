@@ -1,0 +1,8 @@
+{
+  "id": "Const-3",
+  "kind": "requirement",
+  "keep": true,
+  "context": "CONTROL-LIFECYCLE. integrity/self-ref-set.json lists tools/nouns/gate_set/gate_set.py and tools/nouns/planit_identity/planit_identity.py.",
+  "body": "Edits to live self-ref members go through staging then atomic activate. Known-bad: a legitimate change to the verifier succeeds through staging (assert-verifier-change-via-staging-passes). A second independent rglob/ls-files tree hasher that does not call the identity cannot merge.",
+  "promoted": false
+}

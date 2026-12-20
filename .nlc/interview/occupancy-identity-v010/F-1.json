@@ -1,0 +1,8 @@
+{
+  "id": "F-1",
+  "kind": "fact",
+  "keep": true,
+  "context": "This session.",
+  "body": "RCA packet docs/rca/2026-12-20-planit-hash-occupancy-after-sign.packet.json is RCA_PACKET:MET. One thing: occupancy completeness as a named fingerprint list is replaced by one occupancy-stable tree identity; a second independent tree hash is refuse.",
+  "promoted": false
+}

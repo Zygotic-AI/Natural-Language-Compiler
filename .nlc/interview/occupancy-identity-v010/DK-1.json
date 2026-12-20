@@ -1,0 +1,8 @@
+{
+  "id": "DK-1",
+  "kind": "knowledge_domain",
+  "keep": true,
+  "context": "RCA record docs/rca/2026-12-20-planit-hash-occupancy-after-sign.md.",
+  "body": "File-walk tree fingerprints today: content_digest_excluding (git ls-files sha256) and source_tree_hash (worktree rglob sha256). Git write-tree fingerprints: tree_without_armor (Sign this Tree; strips checker-digest armor only) and worktree_tree_hash. Occupancy paths: armor_occupancy_paths() in gate_set.py. The one identity is the occupancy-stable file-walk. Those two sha256 walks collapse to one function. Git write-tree fingerprints strip the full occupancy set; they are not a second rglob/ls-files hasher. AST refuse is a parallel file-walk hasher that does not call the identity.",
+  "promoted": false
+}

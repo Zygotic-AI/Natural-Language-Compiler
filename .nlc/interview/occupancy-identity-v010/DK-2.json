@@ -1,0 +1,8 @@
+{
+  "id": "DK-2",
+  "kind": "knowledge_domain",
+  "keep": true,
+  "context": "release/v0.10.0 and this change branch.",
+  "body": "origin/release/v0.10.0 tip 38cf677 is validate after the 4b73059 bandage. Checker-digest Sign this for that Tree is pending and will be stale after this fix remanifests. TODO is a gate-set member. RCA record is on cursor/rca-planit-hash-occupancy-e4dc. 2026-10-25 RCA already listed source_tree_hash as a second whole-tree digest beside the hub digest.",
+  "promoted": false
+}

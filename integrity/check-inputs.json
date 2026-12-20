@@ -625,6 +625,14 @@
       ]
     },
     {
+      "label": "assert-field-common-vernacular-fails",
+      "script": "tools/assert-field-common-vernacular-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-field-common-vernacular-fails.py"
+      ]
+    },
+    {
       "label": "assert-field-write-bypass-fails",
       "script": "tools/assert-field-write-bypass-fails.py",
       "kind": "landmine",
@@ -2477,6 +2485,14 @@
       ]
     },
     {
+      "label": "fitness-field-common-vernacular.py invoice-correct",
+      "script": "tools/fitness-field-common-vernacular.py",
+      "kind": "fitness",
+      "inputs": [
+        "tools/fitness-field-common-vernacular.py"
+      ]
+    },
+    {
       "label": "fitness-findings-ssot-sync.py invoice-correct",
       "script": "tools/fitness-findings-ssot-sync.py",
       "kind": "fitness",
@@ -4035,6 +4051,34 @@
     },
     {
       "label": "no-noun-field-writes extra-goal-entrypoint",
+      "script": "tools/fitness-no-noun-field-writes.py",
+      "kind": "fitness",
+      "inputs": [
+        "tools/fitness-no-noun-field-writes.py",
+        "tools/nouns/fitness_no_noun_field_writes/README.md",
+        "tools/nouns/fitness_no_noun_field_writes/__init__.py",
+        "tools/nouns/fitness_no_noun_field_writes/adjectives.txt",
+        "tools/nouns/fitness_no_noun_field_writes/fields.txt",
+        "tools/nouns/fitness_no_noun_field_writes/fitness_no_noun_field_writes.py",
+        "tools/nouns/fitness_no_noun_field_writes/schemas/verbs.schema.json"
+      ]
+    },
+    {
+      "label": "no-noun-field-writes field-vernacular-git-branch",
+      "script": "tools/fitness-no-noun-field-writes.py",
+      "kind": "fitness",
+      "inputs": [
+        "tools/fitness-no-noun-field-writes.py",
+        "tools/nouns/fitness_no_noun_field_writes/README.md",
+        "tools/nouns/fitness_no_noun_field_writes/__init__.py",
+        "tools/nouns/fitness_no_noun_field_writes/adjectives.txt",
+        "tools/nouns/fitness_no_noun_field_writes/fields.txt",
+        "tools/nouns/fitness_no_noun_field_writes/fitness_no_noun_field_writes.py",
+        "tools/nouns/fitness_no_noun_field_writes/schemas/verbs.schema.json"
+      ]
+    },
+    {
+      "label": "no-noun-field-writes field-vernacular-git-line",
       "script": "tools/fitness-no-noun-field-writes.py",
       "kind": "fitness",
       "inputs": [
@@ -5801,6 +5845,14 @@
       "kind": "landmine",
       "inputs": [
         "tools/assert-executable-kernel-exempt-fails.py"
+      ]
+    },
+    {
+      "label": "tools/assert-field-common-vernacular-fails.py",
+      "script": "tools/assert-field-common-vernacular-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-field-common-vernacular-fails.py"
       ]
     },
     {

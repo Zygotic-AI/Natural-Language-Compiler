@@ -1,28 +1,23 @@
 {
   "schema": 1,
-  "defect_summary": "The first occupancy RCA (8a9d59e) closed on adding Planit source_tree_hash to the occupancy landmine named list. The record stated the next occupancy path could still stale Planit identity. That is a local recovery that leaves the process loop (grow the skip list when the next fingerprint fails).",
-  "unsuitable_process": "RCA may close on a local recovery that leaves the process loop",
+  "defect_summary": "The first occupancy RCA (8a9d59e) closed on adding Planit source_tree_hash to the occupancy landmine named list. RCA stop test §2.2 accepted that landmine-row add as terminal. The operating mechanism was still (a) calculate skip (b) catch the miss (c) add that instance to the list (d) calculate again — local recovery of a remaining global loop.",
+  "unsuitable_process": "RCA stop test §2.2 does not fail a candidate whose mechanism is local recovery of a remaining global process loop",
   "climb_steps": [
     "First RCA closed: add Planit source_tree_hash to the occupancy landmine named list.",
-    "validate-rca-packet MET on a skip-list growth (fix.adds length = fix.retires length).",
-    "ADR 0025 retire-what-it-adds judged by array length because RCA may close on a local recovery that leaves the process loop."
+    "RCA stop test §2.2 accepted a landmine-row add as terminal because it does not fail a candidate whose mechanism is local recovery of a remaining global process loop."
   ],
   "producer_chain": [
     {
       "output": "First RCA closed: add Planit source_tree_hash to the occupancy landmine named list",
-      "producer": "validate-rca-packet MET on a skip-list growth (fix.adds length = fix.retires length)"
+      "producer": "RCA stop test §2.2 accepted a landmine-row add as terminal"
     },
     {
-      "output": "validate-rca-packet MET on a skip-list growth (fix.adds length = fix.retires length)",
-      "producer": "ADR 0025 retire-what-it-adds judged by array length"
-    },
-    {
-      "output": "ADR 0025 retire-what-it-adds judged by array length",
-      "producer": "RCA may close on a local recovery that leaves the process loop"
+      "output": "RCA stop test §2.2 accepted a landmine-row add as terminal",
+      "producer": "RCA stop test §2.2 does not fail a candidate whose mechanism is local recovery of a remaining global process loop"
     }
   ],
   "repo_touch": {
-    "belief": "Jidoka: do not leave the problem for the next session; fix at source. Global process before local recovery.",
+    "belief": "Jidoka: do not leave the problem; do not plan to let the class fail and then reactively resolve it. Global process before local recovery. Bind both on the RCA stop test, not as a close slogan.",
     "adr_ids": [
       "0025",
       "0074"
@@ -31,7 +26,7 @@
       "NLC-0025-02"
     ],
     "gate_ids": [
-      "validate-rca-packet"
+      "rca-stop-test-2.2"
     ]
   },
   "certified_by": "role:producer-session",
@@ -44,10 +39,10 @@
   "fix": {
     "level": "Principle",
     "adds": [
-      "RCA may close on a local recovery that leaves the process loop is replaced by refuse: a one-thing that extends a skip/completeness/recovery list for a class that can still recur cannot close"
+      "RCA stop test §2.2 does not fail a candidate whose mechanism is local recovery of a remaining global process loop is replaced by: that candidate fails the stop test; climb until the one thing retires the loop"
     ],
     "retires": [
-      "RCA may close on a local recovery that leaves the process loop"
+      "RCA stop test §2.2 does not fail a candidate whose mechanism is local recovery of a remaining global process loop"
     ]
   },
   "nlc_boundary_stop": true,

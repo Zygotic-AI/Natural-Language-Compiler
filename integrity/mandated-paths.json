@@ -226,6 +226,27 @@
     ".nlc/pipeline/interview-gcarr-goal1/plan.json": [
       "gate_set_manifest"
     ],
+    ".nlc/pipeline/rca-skill-upgrade/action-gates.json": [
+      "gate_set_manifest"
+    ],
+    ".nlc/pipeline/rca-skill-upgrade/audit.json": [
+      "gate_set_manifest"
+    ],
+    ".nlc/pipeline/rca-skill-upgrade/d-list.json": [
+      "gate_set_manifest"
+    ],
+    ".nlc/pipeline/rca-skill-upgrade/emit-manifest.json": [
+      "gate_set_manifest"
+    ],
+    ".nlc/pipeline/rca-skill-upgrade/no-adr-reason.md": [
+      "gate_set_manifest"
+    ],
+    ".nlc/pipeline/rca-skill-upgrade/plan-audit-export.json": [
+      "gate_set_manifest"
+    ],
+    ".nlc/pipeline/rca-skill-upgrade/plan.json": [
+      "gate_set_manifest"
+    ],
     ".nlc/plan-audit.json": [
       "gate_set_manifest"
     ],

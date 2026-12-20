@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "defect_summary": "Skip-list-growth execute named the known-bad specimen by git commit 8a9d59e in ADR 0050 scan-root files (examples README and landmine assert). Content-identity fitness NOT_MET after remanifest. Plan product statements used that commit as specimen identity; named 6.5 metrics omitted ADR 0050; first required fail was ./release validate.",
+  "unsuitable_process": "Planit product statements for ADR 0050 scan-root paths may use a git commit as specimen identity; content-identity fitness is not a produce-close",
+  "climb_steps": [
+    "examples README and landmine assert pin resolvable commit 8a9d59e",
+    "Planit execute wrote those ADR 0050 scan-root files using the git commit as the specimen name, following product statements that identified the specimen by that commit",
+    "Planit product statements for ADR 0050 scan-root paths may use a git commit as specimen identity; content-identity fitness is not a produce-close"
+  ],
+  "producer_chain": [
+    {
+      "output": "examples README and landmine assert pin resolvable commit 8a9d59e",
+      "producer": "Planit execute wrote those ADR 0050 scan-root files using the git commit as the specimen name, following product statements that identified the specimen by that commit"
+    },
+    {
+      "output": "Planit execute wrote those ADR 0050 scan-root files using the git commit as the specimen name, following product statements that identified the specimen by that commit",
+      "producer": "Planit product statements for ADR 0050 scan-root paths may use a git commit as specimen identity; content-identity fitness is not a produce-close"
+    }
+  ],
+  "repo_touch": {
+    "belief": "Evidence binds to content, not git history. A git commit is not a second identity for an operational-evidence specimen. Planit generate of ADR 0050 scan-root paths is refuse-closed on that fitness before remanifest.",
+    "adr_ids": [
+      "0050",
+      "0025",
+      "0010"
+    ],
+    "rule_ids": [
+      "NLC-0025-02"
+    ],
+    "gate_ids": [
+      "fitness-no-history-ids-in-evidence"
+    ]
+  },
+  "certified_by": "role:producer-session",
+  "recorded_at": "2026-12-20",
+  "failed_level": "Standard",
+  "domain_definition": {
+    "path": "adrs/0050-evidence-identity-content-not-history.md",
+    "sha256": "184e10ac1efdf63b1196549837f0ac5b67da74b997418fdf73b9ba16cec21519"
+  },
+  "fix": {
+    "level": "Standard",
+    "adds": [
+      "Planit product statements for ADR 0050 scan-root paths may use a git commit as specimen identity; content-identity fitness is not a produce-close is replaced by: those specimens are identified by content only; generate of those paths is refuse until fitness-no-history-ids-in-evidence is MET"
+    ],
+    "retires": [
+      "Planit product statements for ADR 0050 scan-root paths may use a git commit as specimen identity; content-identity fitness is not a produce-close"
+    ]
+  },
+  "nlc_boundary_stop": true,
+  "beyond_nlc_repo": false,
+  "upstream_offer": ""
+}

@@ -295,6 +295,9 @@
     ".nlc/pipeline/release-front-door/emit-manifest.json": [
       "gate_set_manifest"
     ],
+    ".nlc/pipeline/release-front-door/execution-audit.json": [
+      "gate_set_manifest"
+    ],
     ".nlc/pipeline/release-front-door/no-adr-reason.md": [
       "gate_set_manifest"
     ],

@@ -442,8 +442,12 @@
     "adrs/0011-natural-language-coding-naming.md.asc": [
       "gate_set_manifest"
     ],
-    "adrs/0012-rule-adoption-conflicts.md": [
+    "adrs/0012-rule-adoption-conflicts.approval.asc": [
       "gate_set_manifest"
+    ],
+    "adrs/0012-rule-adoption-conflicts.md": [
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/0012-rule-adoption-conflicts.md.asc": [
       "gate_set_manifest"
@@ -889,11 +893,19 @@
     "adrs/0107-check-tests-exactly-its-claim.md": [
       "gate_set_manifest"
     ],
+    "adrs/0108-interview-working-set-gcarr-goals.approval.asc": [
+      "gate_set_manifest"
+    ],
     "adrs/0108-interview-working-set-gcarr-goals.md": [
+      "gate_set_manifest",
+      "owner_sidecar"
+    ],
+    "adrs/0109-field-common-vernacular.approval.asc": [
       "gate_set_manifest"
     ],
     "adrs/0109-field-common-vernacular.md": [
-      "gate_set_manifest"
+      "gate_set_manifest",
+      "owner_sidecar"
     ],
     "adrs/ACTIVE.md": [
       "gate_set_manifest"
@@ -954,6 +966,9 @@
     "adrs/history/0012-rule-adoption-conflicts-1.md": [
       "gate_set_manifest",
       "owner_sidecar"
+    ],
+    "adrs/history/0012-rule-adoption-conflicts-2.md": [
+      "gate_set_manifest"
     ],
     "adrs/history/0013-requirements-preflight-1.md": [
       "gate_set_manifest",

@@ -40,6 +40,8 @@ PLANIT is the compile process; BBP is the shape (`docs/nlc/compiler/MERGE.md`). 
 | Multi-step flag (T2+) | yes when T2+ | Staged plan vs single pass recorded | Resolution table row |
 | Blocking gaps | yes | No unresolved blocking ambiguity; numbered questions asked and **stopped** if still open | Chat turn state |
 | Secrets | yes | No real credentials solicited in chat | Procedure compliance |
+| Extract cycle | yes | `/planit` started extract (keep-list, numbered review, GCARR) before plan | `.nlc/interview/<id>/` or Waived: no new extract |
+| D-list on produce | yes when Planit produce | `d-list.json` exists; JSON array; empty means none | `python3 tools/fitness-planit-d-list.py` |
 
 **Identity (blocking).** This check is `planit-skill-identity`. Before planning, run `./nlc planit-identity --loaded .agents/skills/planit/SKILL.md` on the Planit file this session loaded. That command is the only run of the check. It hashes that file against `integrity/planit-skill-registry.json` in the hub `./nlc` resolves. Intake fails when the command exits non-zero. If the command is not run, the check has not run. Do not look for that registry in the product repo. Every Planit handoff records `planit_skill_path` and `planit_skill_sha256` from the hub registry.
 
@@ -107,6 +109,8 @@ Follow AWL **Appendix C** and [`references/information-completion-contract.md`](
 
 1. Outcome, not feature list. Stop when goals and constraints can be named. Incomplete interview → **no plan**.
 2. knowledge-steward **`load-knowledge-domain`** / **`flag-gap`** before generate; new facts via **`propose-fact`**. SSOT: `agents/knowledge-steward/AGENT.md`.
+3. **Extract cycle (ADR 0108):** always start extract. Dialectic first; board file under `.nlc/interview/<id>/`; numbered repeat-back; human accepts the list; then GCARR; then integrate (`python3 tools/nlc-interview-integrate.py`). Any identified GCARR item still `open` → interview not finished → **no plan**.
+4. **D hunt (after GCARR):** annotate none as `[]` or a guid list. Write `d-list.json` beside the Planit produce and `d_list` on `emit-manifest.json`. Missing file **FAIL**. Empty array **PASS**. Gate: `python3 tools/fitness-planit-d-list.py`.
 
 ---
 

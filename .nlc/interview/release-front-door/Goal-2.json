@@ -1,0 +1,8 @@
+{
+  "id": "Goal-2",
+  "kind": "goal",
+  "keep": true,
+  "context": "Registry Goal-2 guid cbacbe8b-9fc9-49ad-b8be-4bdeeadd3dca. This Planit run.",
+  "body": "First change how /release behaves (detect in-flight release/v*, confirm that version, create if needed, then more work on this line or merge to main and tag that same version; pause after create is allowed). Then run that /release on this release/v0.10.0 line. If we tag v0.10.0, each milestone item for that version has to be advanced first.",
+  "promoted": true
+}

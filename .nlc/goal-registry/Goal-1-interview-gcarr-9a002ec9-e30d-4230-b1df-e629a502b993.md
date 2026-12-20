@@ -2,7 +2,7 @@
 guid: 9a002ec9-e30d-4230-b1df-e629a502b993
 n: 1
 slug: interview-gcarr
-status: accepted
+status: proven
 depends-on: []
 ---
 

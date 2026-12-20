@@ -1,0 +1,8 @@
+{
+  "id": "DK-1",
+  "kind": "knowledge_domain",
+  "keep": true,
+  "context": "Hub release law already on this line.",
+  "body": "ADR 0044 production trunk. ADR 0048 executable shape. ADR 0061 readiness checklist; version captured from the branch name release/vX.Y.Z; first gate names each open milestone issue. ADR 0039 single-command human surfaces. docs/adoption/RELEASE.md. goals/hub_release/ and ./release. .agents/skills/release/SKILL.md points at the goal. ADR 0055 staging for self-ref members. ADR 0108 Goal-2 is not that decision.",
+  "promoted": false
+}

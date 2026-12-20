@@ -1,0 +1,8 @@
+{
+  "id": "Goal-1",
+  "kind": "goal",
+  "keep": true,
+  "context": "This Planit run. Promote to registry Goal-2 after review+GCARR+integrate. Not GitHub Goal-1 (interview GCARR).",
+  "body": "Plan the /release changes: front door on hub /release. Full flow is change branches then release/<semver> then main then tag that same semver. On invoke, detect in-flight release/v*, confirm including semver, create if needed, then ask more work on this line or merge-and-ship (path A/B). Pause after create is allowed, not required. Do not treat an existing release/v* branch or Cloud preferred PR base as naming the version to tag. Cutting a second line that disrupts an in-flight one is parked.",
+  "promoted": true
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "nlc-emit-manifest/v0",
+  "emit_id": "release-front-door-plan",
+  "action_id": "a-s1",
+  "artifact_path": ".nlc/pipeline/release-front-door/plan.json",
+  "bound_adr_ids": ["0039", "0044", "0048", "0054", "0055", "0061", "0108"],
+  "audit": {
+    "status": "pending",
+    "path": ".nlc/pipeline/release-front-door/audit.json"
+  },
+  "gate": {
+    "default": "closed",
+    "status": "pending"
+  },
+  "d_list": [],
+  "decision_trace": [
+    "C1 withdrawn: no conflict; process already says detect, confirm, then more work or merge-and-tag",
+    "A1 resolved: job 1 then job 2",
+    "G1 resolved: Goal-1 is on origin/release/v0.10.0; prove it here",
+    "R1 resolved: tagging v0.10.0 means advancing each milestone item for that version"
+  ],
+  "thought_anchors": [
+    "job 1 then job 2",
+    "tag not stamp",
+    "Goal-1 already on this line"
+  ],
+  "unused": "na"
+}

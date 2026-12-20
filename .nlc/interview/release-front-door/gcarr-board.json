@@ -1,0 +1,33 @@
+{
+  "run_id": "release-front-door",
+  "items": [
+    {
+      "id": "C1",
+      "kind": "C",
+      "state": "withdrawn",
+      "from": "Const-1 F-3 DK-1",
+      "text": "Withdrawn. No conflict. The process already says: change branches, then release/v*, then main, then tag that same version. /release detects the in-flight line, confirms the version, creates if needed, then more work or merge-and-tag. Sitting on the line is not a second story."
+    },
+    {
+      "id": "A1",
+      "kind": "A",
+      "state": "resolved",
+      "from": "Goal-1",
+      "text": "Resolved: first job 1 (change how /release behaves), then job 2 (run that /release on this line)."
+    },
+    {
+      "id": "G1",
+      "kind": "G",
+      "state": "resolved",
+      "from": "F-4 Goal-1",
+      "text": "Resolved: Goal-1 is already on origin/release/v0.10.0; this branch was cut from that tip. Prove Goal-1 here. It is not incomplete leftover work."
+    },
+    {
+      "id": "R1",
+      "kind": "R",
+      "state": "resolved",
+      "from": "C1 F-2 F-3",
+      "text": "Resolved: if we tag v0.10.0, each milestone item for that version has to be advanced. The version is the release/v* line we confirm. No extra naming."
+    }
+  ]
+}

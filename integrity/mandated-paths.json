@@ -186,6 +186,9 @@
     ".nlc/pipeline/doctor-lock-remediation/audits/e1.json": [
       "gate_set_manifest"
     ],
+    ".nlc/pipeline/doctor-lock-remediation/d-list.json": [
+      "gate_set_manifest"
+    ],
     ".nlc/pipeline/doctor-lock-remediation/emit-manifest.json": [
       "gate_set_manifest"
     ],

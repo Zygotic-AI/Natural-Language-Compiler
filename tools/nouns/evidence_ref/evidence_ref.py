@@ -143,6 +143,17 @@ def worktree_tree_hash(root: Path) -> str:
         )
         if add.returncode != 0:
             return ""
+        from nouns.gate_set.gate_set import armor_occupancy_paths
+
+        for rel in armor_occupancy_paths():
+            subprocess.run(
+                ["git", "reset", "HEAD", "--", rel],
+                cwd=str(root),
+                env=env,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
         tree = subprocess.run(
             ["git", "write-tree"],
             cwd=str(root),

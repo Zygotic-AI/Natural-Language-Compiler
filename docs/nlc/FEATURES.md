@@ -133,6 +133,7 @@ This tag took the next unused minor. Work that had been scheduled as Planit Shar
 | ADR need-signature list | `python3 tools/list-adr-need-signature.py` lists Accepted and Proposed from each ADR file and its sidecar only | Chat and pending-batch files are not SSOT. |
 | Sign needed | `python3 tools/sign-needed.py` signs every Accepted ADR, other Accepted document, and the gate-set whose sidecar is missing or does not verify, using the pinned owner key. `--dry-run` lists only. Does not sign Proposed ADRs or the checker-digest. | Listing is not signing. The owner key is not on the agent machine. |
 | Numbered ADRs Accepted and signed | Current `adrs/NNNN-*.md` records that were sitting Proposed are Accepted. Each Accepted ADR gets its own OpenPGP sidecar. | We wrote the ADRs to use them. [ADR 0061](../../adrs/0061-release-in-seven-steps.md) item 2 requires every ADR Accepted with its own signature. |
+| Occupancy-stable tree identity | One file-walk hash omits occupancy armor. A second independent `rglob`/`ls-files` tree hash is refuse. Law: [ADR 0110](../../adrs/0110-occupancy-stable-tree-identity.md). | `./release sign` then `./release main` must not grow a skip list each time a new fingerprint hashes occupancy. |
 
 ---
 

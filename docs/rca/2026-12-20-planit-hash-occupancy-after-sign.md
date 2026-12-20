@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-20
 **Queue id:** RCA-PLANIT-HASH-OCCUPANCY-AFTER-SIGN
-**Status:** recut (operator: the first one thing was the next skip-list row). Record + packet. Do not implement the preventive until asked.
+**Status:** closed (preventive implemented on occupancy-identity-v010: one occupancy-stable tree identity; second independent tree hash is refuse).
 **Skill:** [`/rca`](../../.agents/skills/rca/SKILL.md)
 
 **Scope (user words):** what would have prevented this fail; then: the first one thing looks like (a) calculate (b) catch that the calc was wrong (c) recalc the one thing (d) do (a) again so (b) works — if that loop exists, the right fix; if not, defend.
@@ -92,7 +92,7 @@ If **occupancy completeness as a named fingerprint list** had been replaced by *
 
 ## 9. Preventive action
 
-One item: one occupancy-stable tree identity; refuse a second independent tree hash. Do not implement until the operator asks. Tracked: `TODO` row RCA-PLANIT-HASH-OCCUPANCY-AFTER-SIGN preventive (recut).
+One item: one occupancy-stable tree identity; refuse a second independent tree hash. Implemented: `occupancy_stable_file_walk_hash`; `source_tree_hash` and `content_digest_excluding` call it; `assert-second-tree-hash-fails` refuses a parallel hasher; occupancy landmine is identity unchanged under placeholder. Tracked: `TODO` row RCA-PLANIT-HASH-OCCUPANCY-AFTER-SIGN preventive.
 
 **Verification after implement:** a new worktree `rglob`+sha256 tree fingerprint that does not call the identity cannot merge. Placing occupancy armor must not change that identity. `./release sign` then `./release main` must not require a skip-list edit.
 

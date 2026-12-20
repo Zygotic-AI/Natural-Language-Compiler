@@ -888,6 +888,10 @@ def run_ci_fitness_suite(*, include_releasable_verify: bool = False) -> int:
         [sys.executable, str(TOOLS / "assert-gate-set-manifest-placeholder-sidecar-fails.py")],
     )
     run(
+        "assert-second-tree-hash",
+        [sys.executable, str(TOOLS / "assert-second-tree-hash-fails.py")],
+    )
+    run(
         "assert-content-only-change-does-not-trip-gate-set-signature",
         [
             sys.executable,

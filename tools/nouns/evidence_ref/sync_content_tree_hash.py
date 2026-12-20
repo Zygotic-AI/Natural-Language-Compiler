@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import hashlib
-import subprocess
 import sys
 from pathlib import Path
 
@@ -42,28 +40,11 @@ def content_digest_excluding(root: Path, exclude_rel: set[str]) -> str:
     """
     SHA-256 over sorted tracked paths and bytes (ADR 0050 content fingerprint).
 
-    Excluded paths are omitted entirely so the hash file can self-describe.
+    Occupancy-stable file-walk (ADR 0110). Extra excludes are cycle-break paths.
     """
-    proc = subprocess.run(
-        ["git", "ls-files"],
-        cwd=str(root),
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    if proc.returncode != 0:
-        return ""
-    digest = hashlib.sha256()
-    for rel in sorted(line.strip() for line in (proc.stdout or "").splitlines() if line.strip()):
-        if rel in exclude_rel:
-            continue
-        path = root / rel
-        if not path.is_file():
-            continue
-        digest.update(rel.encode("utf-8"))
-        digest.update(b"\0")
-        digest.update(path.read_bytes())
-    return digest.hexdigest()
+    from nouns.occupancy_identity.occupancy_identity import occupancy_stable_file_walk_hash
+
+    return occupancy_stable_file_walk_hash(root, extra_exclude=exclude_rel)
 
 
 def sync_content_tree_hash(root: Path | None = None) -> str:

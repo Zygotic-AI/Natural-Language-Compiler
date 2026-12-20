@@ -117,4 +117,5 @@ Deciders are role names (CG-R4). Who holds a role is attribution (`CONTRIBUTORS.
 | [`0107-check-tests-exactly-its-claim.md`](0107-check-tests-exactly-its-claim.md) | Check tests exactly its claim (R36) | Proposed |
 | [`0108-interview-working-set-gcarr-goals.md`](0108-interview-working-set-gcarr-goals.md) | Interview working set, GCARR, Goal MD, D-list, upgrade refuse | Accepted |
 | [`0109-field-common-vernacular.md`](0109-field-common-vernacular.md) | Use the common word of the field | Accepted |
+| [`0110-occupancy-stable-tree-identity.md`](0110-occupancy-stable-tree-identity.md) | Occupancy-stable tree identity; second file-walk hash is refuse | Accepted |
 

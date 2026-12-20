@@ -1,0 +1,12 @@
+{
+  "adr": "0110",
+  "corpus": "nlc",
+  "rules": [
+    {
+      "id": "NLC-0110-01",
+      "condition": "A tool hashes a worktree or git ls-files inventory as a tree fingerprint for a post-sign gate",
+      "obligation": "It is occupancy_stable_file_walk_hash or it calls occupancy_stable_file_walk_hash",
+      "gate": "tools/assert-second-tree-hash-fails.py"
+    }
+  ]
+}

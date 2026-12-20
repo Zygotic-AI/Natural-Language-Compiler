@@ -53,11 +53,14 @@ def refuse(msg: str) -> int:
 
 
 def tree_without_armor(rev: str) -> str:
-    """Tree of rev with the armor file removed: the bytes the owner signs (ADR 0061)."""
+    """Tree of rev with occupancy armor removed: the bytes the owner signs (ADR 0061, ADR 0110)."""
+    from nouns.gate_set.gate_set import armor_occupancy_paths
+
     with tempfile.TemporaryDirectory() as tmp:
         env = {**os.environ, "GIT_INDEX_FILE": str(Path(tmp) / "index")}
         git("read-tree", rev, env=env)
-        git("update-index", "--force-remove", ARMOR_REL, env=env)
+        for rel in armor_occupancy_paths():
+            git("update-index", "--force-remove", rel, env=env)
         return git("write-tree", env=env)
 
 

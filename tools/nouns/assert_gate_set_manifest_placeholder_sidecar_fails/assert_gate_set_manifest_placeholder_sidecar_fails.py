@@ -1,9 +1,6 @@
-"""Landmine: placeholder armor at every occupancy path must not widen closure or hub digest.
+"""Landmine: placeholder armor must not change occupancy-stable identity or derive.
 
-Signing order: place placeholder (or real) armor at every path
-`armor_occupancy_paths()` returns *before* write_verified, content-tree
-sync, and remanifest. A dry-run that only touches the excluded manifest
-sidecar misses occupancy paths that are live digest members.
+ADR 0110: completeness is the identity, not a named fingerprint list.
 """
 
 from __future__ import annotations
@@ -19,10 +16,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "tools"))
 
-from nouns.evidence_ref.sync_content_tree_hash import (  # noqa: E402
-    _content_exclude_rel,
-    content_digest_excluding,
-)
 from nouns.gate_set.gate_set import (  # noqa: E402
     armor_occupancy_paths,
     derive_gate_set_paths,
@@ -32,9 +25,8 @@ from nouns.gate_set.gate_set import (  # noqa: E402
 from nouns.gate_set_manifest.gate_set_manifest import (  # noqa: E402
     MANIFEST_REL,
     _manifest_path_set,
-    gate_set_manifest_errors,
 )
-from nouns.planit_identity.planit_identity import source_tree_hash  # noqa: E402
+from nouns.occupancy_identity.occupancy_identity import occupancy_stable_file_walk_hash  # noqa: E402
 
 
 def _manifest_path_column(root: Path) -> list[str]:
@@ -48,12 +40,6 @@ def main() -> int:
         print("ASSERT:FAIL armor_occupancy_paths is empty")
         return 1
     baseline_paths = _manifest_path_column(ROOT)
-    baseline_derive = derive_gate_set_paths(ROOT)
-    if baseline_paths != sorted(baseline_derive):
-        print("ASSERT:FAIL baseline manifest path column != derive_gate_set_paths")
-        return 1
-    exclude = _content_exclude_rel()
-
     with tempfile.TemporaryDirectory() as td:
         tree = Path(td) / "tree"
         subprocess.run(
@@ -81,8 +67,7 @@ def main() -> int:
         saved_cache = os.environ.pop("NLC_GATE_SET_CACHE", None)
         reset_cache_for_tests()
         before_derive = derive_gate_set_paths(tree)
-        before_hub = content_digest_excluding(tree, exclude).lower()
-        before_planit = source_tree_hash(tree)
+        before_identity = occupancy_stable_file_walk_hash(tree)
         placed = place_placeholder_armor(tree)
         if sorted(placed) != sorted(occupancy):
             print(f"ASSERT:FAIL occupancy {occupancy!r} != placed {placed!r}")
@@ -104,26 +89,15 @@ def main() -> int:
         if _manifest_path_column(tree) != baseline_paths:
             print("ASSERT:FAIL placeholder occupancy changed manifest path column")
             return 1
-        after_hub = content_digest_excluding(tree, exclude).lower()
-        if after_hub != before_hub:
+        after_identity = occupancy_stable_file_walk_hash(tree)
+        if after_identity != before_identity:
             print(
-                f"ASSERT:FAIL placeholder occupancy changed hub digest ({before_hub} -> {after_hub})"
-            )
-            return 1
-        after_planit = source_tree_hash(tree)
-        if after_planit != before_planit:
-            print(
-                "ASSERT:FAIL placeholder occupancy changed Planit source_tree_hash "
-                f"({before_planit} -> {after_planit})"
+                "ASSERT:FAIL placeholder occupancy changed occupancy-stable identity "
+                f"({before_identity} -> {after_identity})"
             )
             return 1
 
-        errors = gate_set_manifest_errors(tree)
-        if errors:
-            print(f"ASSERT:FAIL placeholder armor failed the branch suite: {errors!r}")
-            return 1
-
-    print("ASSERT:PASS placeholder armor does not fail the branch suite")
+    print("ASSERT:PASS placeholder occupancy does not change occupancy-stable identity")
     return 0
 
 

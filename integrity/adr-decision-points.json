@@ -506,6 +506,11 @@
       "adr": "0108",
       "decision_point": "interview-working-set-gcarr-goals",
       "path": "adrs/0108-interview-working-set-gcarr-goals.md"
+    },
+    {
+      "adr": "0109",
+      "decision_point": "field-common-vernacular",
+      "path": "adrs/0109-field-common-vernacular.md"
     }
   ]
 }

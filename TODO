@@ -47,6 +47,7 @@ How to read red vs green (hub CI): designed red on its specimen → NOT_MET; ass
 
 - ✔ **`/rca` skill** — constructed producer chain, stop test, packet gate refuses non-terminal fix @done(26-12-19 03:20)
 - ✔ **RCA-V010-TAG-FROM-LINE** — `/release` front door: detect in-flight `release/v*`, confirm that version, then more work or merge-and-tag. Record: [`docs/rca/2026-12-19-release-line-is-not-a-tag-decision.md`](docs/rca/2026-12-19-release-line-is-not-a-tag-decision.md). @done(26-12-20 03:20)
+- ☐ **#193 field-common words** — Find every invented name for a thing that already has a field-common word and replace it. Law: [`adrs/0109-field-common-vernacular.md`](adrs/0109-field-common-vernacular.md). Git: say **branch**, **commit**, **push**, **merge**, **tag**.
 
 **Adopt a real application repo (UC15):**
 

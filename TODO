@@ -44,6 +44,7 @@ How to read red vs green (hub CI): designed red on its specimen → NOT_MET; ass
 - ✔ **`/planit` consumer path** via GETTING-STARTED + PROCESS @done(26-09-20 08:15)
 - ✔ `.cursor/skills` → `.agents/skills` symlink @done(26-09-20 08:15)
 - ✔ **Goal-1 interview/GCARR/#143** — On `origin/release/v0.10.0` (PR #191). Status proven on this branch. `python3 tools/ci_fitness.py` CI:MET at `489a489`. ADR 0108 Proposed. Live Planit/interview skill copy waits on signed activate. Out of that execute: Goal-2 `/release` front door (this Planit); Goal-3 Upcoming 7. Version class: minor → v0.10.0. D for that produce: `[]`. @done(26-12-20 03:10)
+- ☐ **#184 ADR need-signature list** — `python3 tools/list-adr-need-signature.py` reads only each ADR file and its sidecar; Accepted and Proposed buckets; does not write `.approval.asc`.
 
 - ✔ **`/rca` skill** — constructed producer chain, stop test, packet gate refuses non-terminal fix @done(26-12-19 03:20)
 - ✔ **RCA-V010-TAG-FROM-LINE** — `/release` front door: detect in-flight `release/v*`, confirm that version, then more work or merge-and-tag. Record: [`docs/rca/2026-12-19-release-line-is-not-a-tag-decision.md`](docs/rca/2026-12-19-release-line-is-not-a-tag-decision.md). @done(26-12-20 03:20)

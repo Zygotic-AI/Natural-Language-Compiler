@@ -1020,6 +1020,10 @@ def run_ci_fitness_suite(*, include_releasable_verify: bool = False) -> int:
         [sys.executable, str(TOOLS / "assert-unsigned-accepted-sidecar-hash-match-passes.py")],
     )
     run(
+        "assert-adr-need-signature-match",
+        [sys.executable, str(TOOLS / "assert-adr-need-signature-match-passes.py")],
+    )
+    run(
         "assert-adr-approval-mismatch",
         [sys.executable, str(TOOLS / "assert-adr-approval-mismatch-fails.py")],
     )

@@ -1163,6 +1163,12 @@
       ]
     },
     {
+      "label": "assert-release-front-door-skip-confirm-fails",
+      "script": "tools/assert-release-front-door-skip-confirm-fails.py",
+      "kind": "landmine",
+      "inputs": []
+    },
+    {
       "label": "assert-release-not-on-release-branch-fails",
       "script": "tools/assert-release-not-on-release-branch-fails.py",
       "kind": "landmine",
@@ -3298,6 +3304,12 @@
       ]
     },
     {
+      "label": "fitness-release-front-door.py invoice-correct",
+      "script": "tools/fitness-release-front-door.py",
+      "kind": "fitness",
+      "inputs": []
+    },
+    {
       "label": "fitness-requirements-hub-entrypoints.py invoice-correct",
       "script": "tools/fitness-requirements-hub-entrypoints.py",
       "kind": "fitness",
@@ -4545,6 +4557,20 @@
     },
     {
       "label": "no-noun-field-writes releasable-gate-list-duplicate",
+      "script": "tools/fitness-no-noun-field-writes.py",
+      "kind": "fitness",
+      "inputs": [
+        "tools/fitness-no-noun-field-writes.py",
+        "tools/nouns/fitness_no_noun_field_writes/README.md",
+        "tools/nouns/fitness_no_noun_field_writes/__init__.py",
+        "tools/nouns/fitness_no_noun_field_writes/adjectives.txt",
+        "tools/nouns/fitness_no_noun_field_writes/fields.txt",
+        "tools/nouns/fitness_no_noun_field_writes/fitness_no_noun_field_writes.py",
+        "tools/nouns/fitness_no_noun_field_writes/schemas/verbs.schema.json"
+      ]
+    },
+    {
+      "label": "no-noun-field-writes release-front-door-skip-confirm",
       "script": "tools/fitness-no-noun-field-writes.py",
       "kind": "fitness",
       "inputs": [
@@ -6318,6 +6344,12 @@
         "tools/nouns/assert_releasable_gate_list_duplicate_fails/__init__.py",
         "tools/nouns/assert_releasable_gate_list_duplicate_fails/assert_releasable_gate_list_duplicate_fails.py"
       ]
+    },
+    {
+      "label": "tools/assert-release-front-door-skip-confirm-fails.py",
+      "script": "tools/assert-release-front-door-skip-confirm-fails.py",
+      "kind": "landmine",
+      "inputs": []
     },
     {
       "label": "tools/assert-release-not-on-release-branch-fails.py",

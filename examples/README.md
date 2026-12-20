@@ -28,6 +28,7 @@ These trees exist so a [gate](../docs/TERMS.md#gate) has something to scan. They
 | [`verify-stale-stamp/`](verify-stale-stamp/) | `./nlc verify` stale before-generate stamp |
 | [`verify-skill-ungated/`](verify-skill-ungated/) | `./nlc verify` gate-scoped SKILL without receipt |
 | [`skill-author-check-landmine/`](skill-author-check-landmine/) | skill-author checklist (unloadable `name:` + repo-relative link) |
+| [`release-front-door-skip-confirm/`](release-front-door-skip-confirm/) | `/release` runs validate/tag without confirming the version |
 | [`verify-produce-handoff/`](verify-produce-handoff/) | verify-deep incomplete produce package (SSOT) |
 | [`verify-produce-self-audit/`](verify-produce-self-audit/) | verify-deep produce package self-audit roles (CS5) |
 | [`regen-queue-pending/`](regen-queue-pending/) | open delta-regen queue on verify |

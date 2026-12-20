@@ -6,6 +6,8 @@ Enforcement. Specimens in `examples/` are not a product.
 
 **Published-skill author contract (ADR 0054):** `python3 tools/nlc-skill-author-check.py --root .agents/skills` (same CLI after install). Presence: `fitness-skill-author-check-presence.py` (install must still call `goals/hub_skill_author_check`).
 
+**`/release` front door:** `python3 tools/fitness-release-front-door.py`; landmine `tools/assert-release-front-door-skip-confirm-fails.py` (skip confirm, run tag commands).
+
 **Requirements preflight (ADR 0013):** Python tools call `nlc_requirements.hub_tool()` or `hub_prove()` at entry. Install scripts check `python3` / `git` before work.
 
 **Human CLI (`nlc`):** adopters use `./nlc`, `verify`, `new`, etc. **Maintainer / agent:**

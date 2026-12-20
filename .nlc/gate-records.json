@@ -84,6 +84,13 @@
       "outcome": "PASS",
       "command": "python3 tools/fitness-adr-0025-rca-packet.py",
       "at": "2026-12-19T03:10:07Z"
+    },
+    {
+      "artifact": ".agents/skills/release/SKILL.md",
+      "gate_id": "release-front-door",
+      "outcome": "PASS",
+      "command": "python3 tools/fitness-release-front-door.py",
+      "at": "2026-12-20T03:10:25Z"
     }
   ]
 }

@@ -935,6 +935,14 @@ def run_ci_fitness_suite(*, include_releasable_verify: bool = False) -> int:
         [sys.executable, str(TOOLS / "fitness-release-readiness.py")],
     )
     run(
+        "fitness-release-front-door",
+        [sys.executable, str(TOOLS / "fitness-release-front-door.py")],
+    )
+    run(
+        "assert-release-front-door-skip-confirm",
+        [sys.executable, str(TOOLS / "assert-release-front-door-skip-confirm-fails.py")],
+    )
+    run(
         "assert-planit-other-skill",
         [sys.executable, str(TOOLS / "assert-planit-other-skill-fails.py")],
     )

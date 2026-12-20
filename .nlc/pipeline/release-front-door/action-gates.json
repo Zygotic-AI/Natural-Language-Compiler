@@ -1,0 +1,30 @@
+[
+  {
+    "adr_id": "0054",
+    "gate_cmd": "python3",
+    "args": ["tools/nlc-skill-author-check.py", "--root", ".agents/skills"]
+  },
+  {
+    "adr_id": "0061",
+    "gate_cmd": "python3",
+    "args": ["tools/fitness-release-front-door.py"]
+  },
+  {
+    "adr_id": "0061",
+    "gate_cmd": "python3",
+    "args": ["tools/assert-release-front-door-skip-confirm-fails.py"]
+  },
+  {
+    "adr_id": "0108",
+    "gate_cmd": "python3",
+    "args": ["tools/fitness-goal-md.py"]
+  },
+  {
+    "adr_id": "0030",
+    "gate_cmd": "python3",
+    "args": [
+      "tools/nlc-emit-manifest-enforce.py",
+      ".nlc/pipeline/release-front-door/emit-manifest.json"
+    ]
+  }
+]

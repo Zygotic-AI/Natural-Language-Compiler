@@ -8,25 +8,44 @@
     "Planit wrote the plan."
   ],
   "producer_chain": [
-    { "output": "emit", "producer": "plan" },
-    { "output": "plan", "producer": "planit" }
+    {
+      "output": "emit",
+      "producer": "plan"
+    },
+    {
+      "output": "plan",
+      "producer": "planit"
+    }
   ],
   "repo_touch": {
-    "belief": "ADR 0025 — defects name unsuitable process, not agents",
-    "adr_ids": ["0025"],
-    "rule_ids": ["NLC-0025-02"],
-    "gate_ids": ["validate-rca-packet"]
+    "belief": "ADR 0025 \u2014 defects name unsuitable process, not agents",
+    "adr_ids": [
+      "0025"
+    ],
+    "rule_ids": [
+      "NLC-0025-02"
+    ],
+    "gate_ids": [
+      "validate-rca-packet"
+    ]
   },
   "certified_by": "role:producer-session",
   "recorded_at": "2026-12-19",
   "failed_level": "Standard",
   "domain_definition": {
     "path": "adrs/0025-belief-no-blame-climb.md",
-    "sha256": "5ca11da4960a4ab3355f19aba73def3af5b44a1cdc1f78360adfeee79a113ed7"
+    "sha256": "2e45154cac7f635e39235bd7861ec64532a7ab7acf25b4220b5ba502dae59b29"
   },
   "fix": {
     "level": "Standard",
-    "adds": ["patch the emit"],
-    "retires": ["the failing emit bytes"]
-  }
+    "adds": [
+      "patch the emit"
+    ],
+    "retires": [
+      "the failing emit bytes"
+    ]
+  },
+  "nlc_boundary_stop": true,
+  "beyond_nlc_repo": false,
+  "upstream_offer": ""
 }

@@ -52,16 +52,26 @@ def refuse(msg: str) -> int:
     return 1
 
 
-def tree_without_armor(rev: str) -> str:
-    """Tree of rev with occupancy armor removed: the bytes the owner signs (ADR 0061, ADR 0110)."""
+def tree_without_armor(rev: str, *, strip: tuple[str, ...] | None = None) -> str:
+    """Tree of rev with occupancy armor removed: the bytes the owner signs (ADR 0061, ADR 0110).
+
+    Default strip is armor_occupancy_paths(). Historical tags signed before ADR 0110
+    used checker-digest armor only; previous_tag still accepts that Tree.
+    """
     from nouns.gate_set.gate_set import armor_occupancy_paths
 
+    paths = strip if strip is not None else armor_occupancy_paths()
     with tempfile.TemporaryDirectory() as tmp:
         env = {**os.environ, "GIT_INDEX_FILE": str(Path(tmp) / "index")}
         git("read-tree", rev, env=env)
-        for rel in armor_occupancy_paths():
+        for rel in paths:
             git("update-index", "--force-remove", rel, env=env)
         return git("write-tree", env=env)
+
+
+def _historical_checker_digest_tree(rev: str) -> str:
+    """Tree algorithm used by Sign this before ADR 0110 (checker-digest armor only)."""
+    return tree_without_armor(rev, strip=(ARMOR_REL,))
 
 
 def release_branch() -> tuple[str, str]:
@@ -195,8 +205,11 @@ def previous_tag(rev: str, ver: str | None = None) -> tuple[str | None, str]:
         if commit == ANCHOR:
             return tag, ""
         want, why = signed_tree(commit)
-        if want is None or want != tree_without_armor(commit):
-            return None, f"{tag} on the first-parent line is not a verified release ({why or 'Tree differs'})"
+        have = tree_without_armor(commit)
+        if want is None:
+            return None, f"{tag} on the first-parent line is not a verified release ({why})"
+        if want != have and want != _historical_checker_digest_tree(commit):
+            return None, f"{tag} on the first-parent line is not a verified release (Tree differs)"
         return tag, ""
     return None, "no release tag on the first-parent line"
 

@@ -190,6 +190,30 @@
     ".nlc/hooks.example.json": [
       "gate_set_manifest"
     ],
+    ".nlc/interview/occupancy-identity-v010/Const-1.json": [
+      "gate_set_manifest"
+    ],
+    ".nlc/interview/occupancy-identity-v010/Const-2.json": [
+      "gate_set_manifest"
+    ],
+    ".nlc/interview/occupancy-identity-v010/Const-3.json": [
+      "gate_set_manifest"
+    ],
+    ".nlc/interview/occupancy-identity-v010/DK-1.json": [
+      "gate_set_manifest"
+    ],
+    ".nlc/interview/occupancy-identity-v010/DK-2.json": [
+      "gate_set_manifest"
+    ],
+    ".nlc/interview/occupancy-identity-v010/F-1.json": [
+      "gate_set_manifest"
+    ],
+    ".nlc/interview/occupancy-identity-v010/Goal-1.json": [
+      "gate_set_manifest"
+    ],
+    ".nlc/interview/occupancy-identity-v010/gcarr-board.json": [
+      "gate_set_manifest"
+    ],
     ".nlc/interview/release-front-door/Const-1.json": [
       "gate_set_manifest"
     ],
@@ -1162,6 +1186,10 @@
       "gate_set_manifest"
     ],
     "adrs/0109-field-common-vernacular.md": [
+      "gate_set_manifest",
+      "owner_sidecar"
+    ],
+    "adrs/0110-occupancy-stable-tree-identity.md": [
       "gate_set_manifest",
       "owner_sidecar"
     ],
@@ -2680,6 +2708,9 @@
     "rules/nlc-0038.json": [
       "gate_set_manifest"
     ],
+    "rules/nlc-0110.json": [
+      "gate_set_manifest"
+    ],
     "scripts/install.ps1": [
       "gate_set_manifest"
     ],
@@ -3314,6 +3345,9 @@
       "gate_set_manifest"
     ],
     "tools/assert-schema-identity-fails.py": [
+      "gate_set_manifest"
+    ],
+    "tools/assert-second-tree-hash-fails.py": [
       "gate_set_manifest"
     ],
     "tools/assert-selection-error-runs-full-suite-passes.py": [
@@ -4148,6 +4182,9 @@
       "gate_set_manifest"
     ],
     "tools/fixtures/retired-key/trusted-contains-retired.txt": [
+      "gate_set_manifest"
+    ],
+    "tools/fixtures/second-tree-hash/parallel_walk.py": [
       "gate_set_manifest"
     ],
     "tools/fixtures/staged-activation/README.md": [
@@ -7061,6 +7098,18 @@
       "gate_set_manifest"
     ],
     "tools/nouns/assert_schema_identity_fails/schemas/verbs.schema.json": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/assert_second_tree_hash_fails/__init__.py": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/assert_second_tree_hash_fails/adjectives.txt": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/assert_second_tree_hash_fails/assert_second_tree_hash_fails.py": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/assert_second_tree_hash_fails/fields.txt": [
       "gate_set_manifest"
     ],
     "tools/nouns/assert_selection_error_runs_full_suite_passes/README.md": [
@@ -11558,6 +11607,18 @@
       "gate_set_manifest"
     ],
     "tools/nouns/nlc_state_walk/nlc_state_walk.py": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/occupancy_identity/__init__.py": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/occupancy_identity/adjectives.txt": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/occupancy_identity/fields.txt": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/occupancy_identity/occupancy_identity.py": [
       "gate_set_manifest"
     ],
     "tools/nouns/owner_sidecar/README.md": [

@@ -20,7 +20,7 @@ Owner armor occupies known paths so `./release sign` does not remanifest. Occupa
 1. **One occupancy-stable file-walk identity.** `occupancy_stable_file_walk_hash` hashes tracked path+bytes and always omits `armor_occupancy_paths()`. Occupancy paths are added only there.
 2. **Callers.** Hub `content_digest_excluding` and Planit `source_tree_hash` call that identity. Extra cycle-break excludes (hash file, evidence, manifest) are arguments to the same function, not a second walk.
 3. **Second file-walk is refuse.** A parallel `rglob` or `git ls-files` sha256 walk of the tree that does not call the identity cannot merge. Gate: `assert-second-tree-hash-fails`.
-4. **Git write-tree fingerprints** (Sign this `Tree`, `worktree_tree_hash`) keep git object ids. They strip `armor_occupancy_paths()`. They are not a second file-walk hasher.
+4. **Git write-tree fingerprints** (Sign this `Tree`, `worktree_tree_hash`) keep git object ids. They strip `armor_occupancy_paths()`. They are not a second file-walk hasher. Tags signed before this ADR used checker-digest-armor-only strip; `previous_tag` still accepts that Tree on those commits. New Sign this uses occupancy strip.
 5. **Named fingerprint-list completeness is retired.** The occupancy landmine requires the identity unchanged under placeholder armor, and derive membership unchanged. It does not grow a list of named hashes.
 
 ## CONTROL-LIFECYCLE
@@ -49,7 +49,7 @@ Owner armor occupies known paths so `./release sign` does not remanifest. Occupa
 
 - `./release sign` then `./release main` does not require a skip-list edit.
 - Planit evidence uses `git ls-files` (same inventory as hub digest), not worktree `rglob`.
-- Sign this `Tree` remains a git tree id with occupancy stripped.
+- Sign this `Tree` remains a git tree id with occupancy stripped. `previous_tag` still verifies tags whose signed Tree used the pre-0110 checker-digest-only strip.
 
 ## Rejected
 

@@ -1,6 +1,6 @@
 # ADR 0108 — Interview working set, GCARR, Goal MD, D-list, packet receipt, upgrade refuse
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-19
 - Revision: 1
 - Deciders: Human manager

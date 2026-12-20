@@ -1,6 +1,6 @@
 # ADR 0109 — Use the common word of the field
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-20
 - Revision: 1
 - Deciders: Human manager

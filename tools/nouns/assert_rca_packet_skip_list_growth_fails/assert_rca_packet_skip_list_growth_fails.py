@@ -27,7 +27,7 @@ def _run(path: Path) -> subprocess.CompletedProcess:
 
 
 def main() -> int:
-    for path, label in ((GROWTH, "8a9d59e shape"), (SILENT, "silent twin")):
+    for path, label in ((GROWTH, "skip-list-growth specimen"), (SILENT, "silent twin")):
         proc = _run(path)
         if proc.returncode == 0:
             print(f"ASSERT:FAIL {label} must NOT_MET")

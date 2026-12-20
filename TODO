@@ -43,6 +43,7 @@ How to read red vs green (hub CI): designed red on its specimen → NOT_MET; ass
 - ✔ UC1 **interview pattern catalog** v1 — [`INTERVIEW-PATTERNS.md`](docs/nlc/compiler/INTERVIEW-PATTERNS.md); grow miss log from RCA @done(26-09-20 09:10)
 - ✔ **`/planit` consumer path** via GETTING-STARTED + PROCESS @done(26-09-20 08:15)
 - ✔ `.cursor/skills` → `.agents/skills` symlink @done(26-09-20 08:15)
+- ☐ **Goal-1 interview/GCARR/#143** — Prove `python3 tools/ci_fitness.py` → CI:MET. ADR 0108 Proposed. Live Planit/interview skill copy waits on signed activate (unsigned remanifest incomplete). Out of this execute: Goal-2 `/release` front door; Goal-3 Upcoming 7. Version class: minor → v0.10.0. D for this produce: `[]`.
 
 **Adopt a real application repo (UC15):**
 

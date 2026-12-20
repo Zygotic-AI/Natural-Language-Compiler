@@ -692,6 +692,14 @@
       ]
     },
     {
+      "label": "assert-gcarr-open-bind-ready-fails",
+      "script": "tools/assert-gcarr-open-bind-ready-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-gcarr-open-bind-ready-fails.py"
+      ]
+    },
+    {
       "label": "assert-goal-bindings-narrow-fails",
       "script": "tools/assert-goal-bindings-narrow-fails.py",
       "kind": "landmine",
@@ -703,6 +711,14 @@
         "tools/nouns/assert_goal_bindings_narrow_fails/assert_goal_bindings_narrow_fails.py",
         "tools/nouns/assert_goal_bindings_narrow_fails/fields.txt",
         "tools/nouns/assert_goal_bindings_narrow_fails/schemas/verbs.schema.json"
+      ]
+    },
+    {
+      "label": "assert-goal-md-blocks-execute-fails",
+      "script": "tools/assert-goal-md-blocks-execute-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-goal-md-blocks-execute-fails.py"
       ]
     },
     {
@@ -743,6 +759,14 @@
       ]
     },
     {
+      "label": "assert-interview-integrate-conflict-fails",
+      "script": "tools/assert-interview-integrate-conflict-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-interview-integrate-conflict-fails.py"
+      ]
+    },
+    {
       "label": "assert-interview-packet-fails",
       "script": "tools/assert-interview-packet-fails.py",
       "kind": "landmine",
@@ -754,6 +778,14 @@
         "tools/nouns/assert_interview_packet_fails/assert_interview_packet_fails.py",
         "tools/nouns/assert_interview_packet_fails/fields.txt",
         "tools/nouns/assert_interview_packet_fails/schemas/verbs.schema.json"
+      ]
+    },
+    {
+      "label": "assert-interview-transcript-as-ssot-fails",
+      "script": "tools/assert-interview-transcript-as-ssot-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-interview-transcript-as-ssot-fails.py"
       ]
     },
     {
@@ -852,6 +884,14 @@
         "tools/assert-open-milestone-issue-fails.py",
         "tools/nouns/assert_open_milestone_issue_fails/__init__.py",
         "tools/nouns/assert_open_milestone_issue_fails/assert_open_milestone_issue_fails.py"
+      ]
+    },
+    {
+      "label": "assert-planit-d-list-missing-fails",
+      "script": "tools/assert-planit-d-list-missing-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-planit-d-list-missing-fails.py"
       ]
     },
     {
@@ -1538,6 +1578,14 @@
         "tools/assert-unsigned-codified-does-not-bind-fails.py",
         "tools/nouns/assert_unsigned_codified_does_not_bind_fails/__init__.py",
         "tools/nouns/assert_unsigned_codified_does_not_bind_fails/assert_unsigned_codified_does_not_bind_fails.py"
+      ]
+    },
+    {
+      "label": "assert-upgrade-midflight-fails",
+      "script": "tools/assert-upgrade-midflight-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-upgrade-midflight-fails.py"
       ]
     },
     {
@@ -2451,6 +2499,14 @@
       ]
     },
     {
+      "label": "fitness-gcarr-board.py invoice-correct",
+      "script": "tools/fitness-gcarr-board.py",
+      "kind": "fitness",
+      "inputs": [
+        "tools/fitness-gcarr-board.py"
+      ]
+    },
+    {
       "label": "fitness-goal-imports.py invoice-correct",
       "script": "tools/fitness-goal-imports.py",
       "kind": "fitness",
@@ -2462,6 +2518,14 @@
         "tools/nouns/fitness_goal_imports/fields.txt",
         "tools/nouns/fitness_goal_imports/fitness_goal_imports.py",
         "tools/nouns/fitness_goal_imports/schemas/verbs.schema.json"
+      ]
+    },
+    {
+      "label": "fitness-goal-md.py invoice-correct",
+      "script": "tools/fitness-goal-md.py",
+      "kind": "fitness",
+      "inputs": [
+        "tools/fitness-goal-md.py"
       ]
     },
     {
@@ -2734,6 +2798,14 @@
       ]
     },
     {
+      "label": "fitness-interview-working-set.py invoice-correct",
+      "script": "tools/fitness-interview-working-set.py",
+      "kind": "fitness",
+      "inputs": [
+        "tools/fitness-interview-working-set.py"
+      ]
+    },
+    {
       "label": "fitness-menu-harness-sync.py invoice-correct",
       "script": "tools/fitness-menu-harness-sync.py",
       "kind": "fitness",
@@ -2993,6 +3065,14 @@
         "tools/nouns/fitness_pack_consume_regen/fields.txt",
         "tools/nouns/fitness_pack_consume_regen/fitness_pack_consume_regen.py",
         "tools/nouns/fitness_pack_consume_regen/schemas/verbs.schema.json"
+      ]
+    },
+    {
+      "label": "fitness-planit-d-list.py invoice-correct",
+      "script": "tools/fitness-planit-d-list.py",
+      "kind": "fitness",
+      "inputs": [
+        "tools/fitness-planit-d-list.py"
       ]
     },
     {
@@ -3946,7 +4026,35 @@
       ]
     },
     {
+      "label": "no-noun-field-writes gcarr-board-open-bind-ready",
+      "script": "tools/fitness-no-noun-field-writes.py",
+      "kind": "fitness",
+      "inputs": [
+        "tools/fitness-no-noun-field-writes.py",
+        "tools/nouns/fitness_no_noun_field_writes/README.md",
+        "tools/nouns/fitness_no_noun_field_writes/__init__.py",
+        "tools/nouns/fitness_no_noun_field_writes/adjectives.txt",
+        "tools/nouns/fitness_no_noun_field_writes/fields.txt",
+        "tools/nouns/fitness_no_noun_field_writes/fitness_no_noun_field_writes.py",
+        "tools/nouns/fitness_no_noun_field_writes/schemas/verbs.schema.json"
+      ]
+    },
+    {
       "label": "no-noun-field-writes goal-bindings-narrow-missing",
+      "script": "tools/fitness-no-noun-field-writes.py",
+      "kind": "fitness",
+      "inputs": [
+        "tools/fitness-no-noun-field-writes.py",
+        "tools/nouns/fitness_no_noun_field_writes/README.md",
+        "tools/nouns/fitness_no_noun_field_writes/__init__.py",
+        "tools/nouns/fitness_no_noun_field_writes/adjectives.txt",
+        "tools/nouns/fitness_no_noun_field_writes/fields.txt",
+        "tools/nouns/fitness_no_noun_field_writes/fitness_no_noun_field_writes.py",
+        "tools/nouns/fitness_no_noun_field_writes/schemas/verbs.schema.json"
+      ]
+    },
+    {
+      "label": "no-noun-field-writes goal-md-blocks-execute-on",
       "script": "tools/fitness-no-noun-field-writes.py",
       "kind": "fitness",
       "inputs": [
@@ -4030,7 +4138,49 @@
       ]
     },
     {
+      "label": "no-noun-field-writes interview-integrate-conflict",
+      "script": "tools/fitness-no-noun-field-writes.py",
+      "kind": "fitness",
+      "inputs": [
+        "tools/fitness-no-noun-field-writes.py",
+        "tools/nouns/fitness_no_noun_field_writes/README.md",
+        "tools/nouns/fitness_no_noun_field_writes/__init__.py",
+        "tools/nouns/fitness_no_noun_field_writes/adjectives.txt",
+        "tools/nouns/fitness_no_noun_field_writes/fields.txt",
+        "tools/nouns/fitness_no_noun_field_writes/fitness_no_noun_field_writes.py",
+        "tools/nouns/fitness_no_noun_field_writes/schemas/verbs.schema.json"
+      ]
+    },
+    {
       "label": "no-noun-field-writes interview-packet-missing",
+      "script": "tools/fitness-no-noun-field-writes.py",
+      "kind": "fitness",
+      "inputs": [
+        "tools/fitness-no-noun-field-writes.py",
+        "tools/nouns/fitness_no_noun_field_writes/README.md",
+        "tools/nouns/fitness_no_noun_field_writes/__init__.py",
+        "tools/nouns/fitness_no_noun_field_writes/adjectives.txt",
+        "tools/nouns/fitness_no_noun_field_writes/fields.txt",
+        "tools/nouns/fitness_no_noun_field_writes/fitness_no_noun_field_writes.py",
+        "tools/nouns/fitness_no_noun_field_writes/schemas/verbs.schema.json"
+      ]
+    },
+    {
+      "label": "no-noun-field-writes interview-transcript-as-ssot",
+      "script": "tools/fitness-no-noun-field-writes.py",
+      "kind": "fitness",
+      "inputs": [
+        "tools/fitness-no-noun-field-writes.py",
+        "tools/nouns/fitness_no_noun_field_writes/README.md",
+        "tools/nouns/fitness_no_noun_field_writes/__init__.py",
+        "tools/nouns/fitness_no_noun_field_writes/adjectives.txt",
+        "tools/nouns/fitness_no_noun_field_writes/fields.txt",
+        "tools/nouns/fitness_no_noun_field_writes/fitness_no_noun_field_writes.py",
+        "tools/nouns/fitness_no_noun_field_writes/schemas/verbs.schema.json"
+      ]
+    },
+    {
+      "label": "no-noun-field-writes interview-working-set-ok",
       "script": "tools/fitness-no-noun-field-writes.py",
       "kind": "fitness",
       "inputs": [
@@ -4269,6 +4419,34 @@
     },
     {
       "label": "no-noun-field-writes pipeline-wire-ok",
+      "script": "tools/fitness-no-noun-field-writes.py",
+      "kind": "fitness",
+      "inputs": [
+        "tools/fitness-no-noun-field-writes.py",
+        "tools/nouns/fitness_no_noun_field_writes/README.md",
+        "tools/nouns/fitness_no_noun_field_writes/__init__.py",
+        "tools/nouns/fitness_no_noun_field_writes/adjectives.txt",
+        "tools/nouns/fitness_no_noun_field_writes/fields.txt",
+        "tools/nouns/fitness_no_noun_field_writes/fitness_no_noun_field_writes.py",
+        "tools/nouns/fitness_no_noun_field_writes/schemas/verbs.schema.json"
+      ]
+    },
+    {
+      "label": "no-noun-field-writes planit-d-list-empty",
+      "script": "tools/fitness-no-noun-field-writes.py",
+      "kind": "fitness",
+      "inputs": [
+        "tools/fitness-no-noun-field-writes.py",
+        "tools/nouns/fitness_no_noun_field_writes/README.md",
+        "tools/nouns/fitness_no_noun_field_writes/__init__.py",
+        "tools/nouns/fitness_no_noun_field_writes/adjectives.txt",
+        "tools/nouns/fitness_no_noun_field_writes/fields.txt",
+        "tools/nouns/fitness_no_noun_field_writes/fitness_no_noun_field_writes.py",
+        "tools/nouns/fitness_no_noun_field_writes/schemas/verbs.schema.json"
+      ]
+    },
+    {
+      "label": "no-noun-field-writes planit-d-list-missing",
       "script": "tools/fitness-no-noun-field-writes.py",
       "kind": "fitness",
       "inputs": [
@@ -4731,6 +4909,34 @@
     },
     {
       "label": "no-noun-field-writes unversioned-contract",
+      "script": "tools/fitness-no-noun-field-writes.py",
+      "kind": "fitness",
+      "inputs": [
+        "tools/fitness-no-noun-field-writes.py",
+        "tools/nouns/fitness_no_noun_field_writes/README.md",
+        "tools/nouns/fitness_no_noun_field_writes/__init__.py",
+        "tools/nouns/fitness_no_noun_field_writes/adjectives.txt",
+        "tools/nouns/fitness_no_noun_field_writes/fields.txt",
+        "tools/nouns/fitness_no_noun_field_writes/fitness_no_noun_field_writes.py",
+        "tools/nouns/fitness_no_noun_field_writes/schemas/verbs.schema.json"
+      ]
+    },
+    {
+      "label": "no-noun-field-writes upgrade-midflight-interview",
+      "script": "tools/fitness-no-noun-field-writes.py",
+      "kind": "fitness",
+      "inputs": [
+        "tools/fitness-no-noun-field-writes.py",
+        "tools/nouns/fitness_no_noun_field_writes/README.md",
+        "tools/nouns/fitness_no_noun_field_writes/__init__.py",
+        "tools/nouns/fitness_no_noun_field_writes/adjectives.txt",
+        "tools/nouns/fitness_no_noun_field_writes/fields.txt",
+        "tools/nouns/fitness_no_noun_field_writes/fitness_no_noun_field_writes.py",
+        "tools/nouns/fitness_no_noun_field_writes/schemas/verbs.schema.json"
+      ]
+    },
+    {
+      "label": "no-noun-field-writes upgrade-midflight-planit",
       "script": "tools/fitness-no-noun-field-writes.py",
       "kind": "fitness",
       "inputs": [
@@ -5629,6 +5835,14 @@
       ]
     },
     {
+      "label": "tools/assert-gcarr-open-bind-ready-fails.py",
+      "script": "tools/assert-gcarr-open-bind-ready-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-gcarr-open-bind-ready-fails.py"
+      ]
+    },
+    {
       "label": "tools/assert-goal-bindings-narrow-fails.py",
       "script": "tools/assert-goal-bindings-narrow-fails.py",
       "kind": "landmine",
@@ -5640,6 +5854,14 @@
         "tools/nouns/assert_goal_bindings_narrow_fails/assert_goal_bindings_narrow_fails.py",
         "tools/nouns/assert_goal_bindings_narrow_fails/fields.txt",
         "tools/nouns/assert_goal_bindings_narrow_fails/schemas/verbs.schema.json"
+      ]
+    },
+    {
+      "label": "tools/assert-goal-md-blocks-execute-fails.py",
+      "script": "tools/assert-goal-md-blocks-execute-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-goal-md-blocks-execute-fails.py"
       ]
     },
     {
@@ -5680,6 +5902,14 @@
       ]
     },
     {
+      "label": "tools/assert-interview-integrate-conflict-fails.py",
+      "script": "tools/assert-interview-integrate-conflict-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-interview-integrate-conflict-fails.py"
+      ]
+    },
+    {
       "label": "tools/assert-interview-packet-fails.py",
       "script": "tools/assert-interview-packet-fails.py",
       "kind": "landmine",
@@ -5691,6 +5921,14 @@
         "tools/nouns/assert_interview_packet_fails/assert_interview_packet_fails.py",
         "tools/nouns/assert_interview_packet_fails/fields.txt",
         "tools/nouns/assert_interview_packet_fails/schemas/verbs.schema.json"
+      ]
+    },
+    {
+      "label": "tools/assert-interview-transcript-as-ssot-fails.py",
+      "script": "tools/assert-interview-transcript-as-ssot-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-interview-transcript-as-ssot-fails.py"
       ]
     },
     {
@@ -5789,6 +6027,14 @@
         "tools/assert-open-milestone-issue-fails.py",
         "tools/nouns/assert_open_milestone_issue_fails/__init__.py",
         "tools/nouns/assert_open_milestone_issue_fails/assert_open_milestone_issue_fails.py"
+      ]
+    },
+    {
+      "label": "tools/assert-planit-d-list-missing-fails.py",
+      "script": "tools/assert-planit-d-list-missing-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-planit-d-list-missing-fails.py"
       ]
     },
     {
@@ -6403,6 +6649,14 @@
         "tools/assert-unsigned-codified-does-not-bind-fails.py",
         "tools/nouns/assert_unsigned_codified_does_not_bind_fails/__init__.py",
         "tools/nouns/assert_unsigned_codified_does_not_bind_fails/assert_unsigned_codified_does_not_bind_fails.py"
+      ]
+    },
+    {
+      "label": "tools/assert-upgrade-midflight-fails.py",
+      "script": "tools/assert-upgrade-midflight-fails.py",
+      "kind": "landmine",
+      "inputs": [
+        "tools/assert-upgrade-midflight-fails.py"
       ]
     },
     {

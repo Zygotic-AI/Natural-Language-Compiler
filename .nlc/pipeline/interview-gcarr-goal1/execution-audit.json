@@ -1,0 +1,103 @@
+{
+  "producer_role": "bbp-proposer",
+  "adversarial_auditor_role": "bbp-reviewer",
+  "verdict": "PASS",
+  "ssot_leaf_ids": [
+    "interview-working-set-adr",
+    "goal-md-registry",
+    "gcarr-board",
+    "planit-d-manifest-gate",
+    "packet-receipt-integrate",
+    "upgrade-midflight-refuse",
+    "interview-planit-skills-staging",
+    "features-143-v010"
+  ],
+  "ssot_exit_status": "execution-audit-pass-interview-gcarr-goal1-ci-met",
+  "quality_snapshot": {
+    "opportunities": 12,
+    "ops": 12,
+    "defects": 0,
+    "quality": 1.0
+  },
+  "findings": [
+    {
+      "id": "GATE-STD",
+      "result": "PASS",
+      "cite": "P3 operation-verdict-standard §2",
+      "note": "Produced fitness, landmines, schemas, ADR 0108, staged skills, Goal MD, D-list, emit-manifest d_list all have default-closed gates. python3 tools/ci_fitness.py → CI:MET."
+    },
+    {
+      "id": "CONTROL-LIFECYCLE",
+      "result": "PASS",
+      "cite": "ADR 0055",
+      "note": "Planit candidates under staging/interview-gcarr-goal1/. Live Planit identity PLANIT_IDENTITY:MET on published bytes. Live copy skip until signed activate. Unsigned remanifest incomplete, not done."
+    },
+    {
+      "id": "bindings-held",
+      "result": "PASS",
+      "cite": "ADR 0108 ADR 0030 ADR 0054 ADR 0055",
+      "note": "Diff matches bind: D-list schema+gate, Goal MD UUID guid, GCARR board, packet receipt, upgrade finish/abandon/migrate, skills staged not live-copied."
+    },
+    {
+      "id": "identity-adr",
+      "result": "PASS",
+      "cite": "ADR 0054 ADR 0055",
+      "note": "Identity lock is author contract + staging activate, not ADR 0062."
+    },
+    {
+      "id": "step-disposition",
+      "result": "PASS",
+      "cite": "AWL §4",
+      "note": "s19 s20 s21 s22 skip with reason. sB python3 tools/ci_fitness.py CI:MET."
+    },
+    {
+      "id": "no-live-self-ref",
+      "result": "PASS",
+      "cite": "ADR 0055",
+      "note": "python3 tools/fitness-live-self-ref-activation.py LIVE_SELF_REF:MET. One-owned ignores STAGED.json Planit members."
+    },
+    {
+      "id": "upgrade-midflight",
+      "result": "PASS",
+      "cite": "ADR 0014 ADR 0018",
+      "note": "python3 tools/assert-upgrade-midflight-fails.py ASSERT:PASS. Interview-shaped What's wrong before UPGRADE:NOT_MET."
+    },
+    {
+      "id": "d-list",
+      "result": "PASS",
+      "cite": "ADR 0108",
+      "note": "python3 tools/assert-planit-d-list-missing-fails.py ASSERT:PASS. Empty array MET. This produce d_list []."
+    },
+    {
+      "id": "goal-md",
+      "result": "PASS",
+      "cite": "ADR 0108",
+      "note": "Filename guid is UUID. python3 tools/assert-goal-md-blocks-execute-fails.py ASSERT:PASS."
+    },
+    {
+      "id": "scope-goal1",
+      "result": "PASS",
+      "cite": "GitHub #143",
+      "note": "Goal-2 /release and Goal-3 Upcoming 7 not generated."
+    },
+    {
+      "id": "landing-line",
+      "result": "PASS",
+      "cite": "ADR 0044",
+      "note": "Branch cursor/interview-gcarr-goal1-plan-e4dc from origin/release/v0.10.0. No PR to main."
+    },
+    {
+      "id": "prove-machine",
+      "result": "PASS",
+      "cite": "CHARTER §11",
+      "note": "python3 tools/ci_fitness.py exit 0 CI:MET."
+    }
+  ],
+  "evidence": [
+    "adrs/0108-interview-working-set-gcarr-goals.md",
+    "staging/interview-gcarr-goal1/.agents/skills/planit/SKILL.md",
+    "staging/interview-gcarr-goal1/.agents/skills/interview/SKILL.md",
+    ".nlc/pipeline/interview-gcarr-goal1/d-list.json",
+    ".nlc/goal-registry/Goal-1-interview-gcarr-9a002ec9-e30d-4230-b1df-e629a502b993.md"
+  ]
+}

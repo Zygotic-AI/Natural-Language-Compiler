@@ -1,0 +1,8 @@
+{
+  "id": "Goal-1",
+  "kind": "goal",
+  "keep": true,
+  "context": "unpromoted keep-list",
+  "body": "example",
+  "promoted": false
+}

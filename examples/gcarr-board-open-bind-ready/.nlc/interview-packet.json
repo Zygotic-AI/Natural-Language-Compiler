@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "outcome": "open board must not claim bind-ready",
+  "goals": ["g"],
+  "requirements": ["r"],
+  "knowledge_domains": ["d"],
+  "bind_ready": true
+}

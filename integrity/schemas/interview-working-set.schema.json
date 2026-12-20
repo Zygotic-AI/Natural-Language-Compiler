@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "nlc-interview-working-set/v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "kind", "keep", "context"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1, "pattern": "^(Goal|F|DK|Const)-[0-9]+$" },
+    "kind": { "type": "string", "enum": ["goal", "fact", "knowledge_domain", "requirement"] },
+    "keep": { "type": "boolean" },
+    "context": { "type": "string", "minLength": 1 },
+    "body": { "type": "string" },
+    "promoted": { "type": "boolean" }
+  }
+}

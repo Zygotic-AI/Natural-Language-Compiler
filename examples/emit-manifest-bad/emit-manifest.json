@@ -8,5 +8,6 @@
   "gate": {"default": "open"},
   "decision_trace": [],
   "thought_anchors": [],
+  "d_list": [],
   "unused": "should-be-na"
 }

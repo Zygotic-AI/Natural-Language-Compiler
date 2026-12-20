@@ -8,5 +8,6 @@
   "gate": {"status": "pass", "default": "closed"},
   "decision_trace": ["chose noun over goal for state"],
   "thought_anchors": ["state ownership"],
+  "d_list": [],
   "unused": "na"
 }

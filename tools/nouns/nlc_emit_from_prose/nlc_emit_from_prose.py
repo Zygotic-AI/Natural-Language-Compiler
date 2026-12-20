@@ -139,6 +139,7 @@ def build_manifest(emit: dict, actions: list[dict]) -> dict:
         "gate": {"status": "closed", "default": "closed"},
         "decision_trace": emit["decision_trace"],
         "thought_anchors": emit["thought_anchors"],
+        "d_list": [],
         "unused": "na",
     }
 

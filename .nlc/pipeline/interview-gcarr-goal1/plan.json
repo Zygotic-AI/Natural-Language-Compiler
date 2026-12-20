@@ -1,0 +1,549 @@
+{
+  "schema": 1,
+  "id": "interview-gcarr-goal1",
+  "label": "Goal-1 interview GCARR goal MD depends-on D-manifest-gate packet receipt upgrade refuse",
+  "charter_class": "C",
+  "version_class": "minor",
+  "target_semver": "0.10.0",
+  "github_issue": 143,
+  "tier": "T2",
+  "multi_step": true,
+  "hub": true,
+  "adopters": true,
+  "planit_skill_path": ".agents/skills/planit/SKILL.md",
+  "planit_skill_sha256": "4c2897a47a10ba4a7bb63c6c35de2f950a3be81f0e9185c1d133640a2dfaf05a",
+  "ssot_leaf_ids": [
+    "interview-working-set-adr",
+    "goal-md-registry",
+    "gcarr-board",
+    "planit-d-manifest-gate",
+    "packet-receipt-integrate",
+    "upgrade-midflight-refuse",
+    "interview-planit-skills-staging",
+    "features-143-v010"
+  ],
+  "ssot_exit_status": "plan-audit-pass-interview-gcarr-goal1",
+  "out_of_scope": [
+    "Goal-2 /release front-door (detect in-flight release/v*, confirm semver, path A/B)",
+    "Goal-3 free-prompt intercept (FEATURES Upcoming 7; issue draft only)",
+    "rca-quality-upgrade generate (sA-sB on other pipeline)",
+    "tag v0.10.0 / ./release ship",
+    "hand-edit live .agents/skills bytes except via staging copy after identity",
+    "close GitHub #144 #145 #146 #180 #184",
+    "create GitHub issues (agent read-only)",
+    "disrupt/cut-second-line edge (parked)"
+  ],
+  "bindings": {
+    "adrs_in_force": [
+      "0003",
+      "0007",
+      "0008",
+      "0009",
+      "0010",
+      "0012",
+      "0014",
+      "0017",
+      "0018",
+      "0021",
+      "0023",
+      "0024",
+      "0025",
+      "0030",
+      "0036",
+      "0038",
+      "0044",
+      "0054",
+      "0055",
+      "0058",
+      "0061",
+      "0062"
+    ],
+    "charter": "CHARTER.md \u00a76 class C, \u00a711 prove",
+    "process": "docs/nlc/compiler/PROCESS.md",
+    "operation_verdict": "operation-verdict-standard.md \u00a72"
+  },
+  "control_lifecycle": {
+    "applies": true,
+    "reason": "New D/GCARR/Goal validators and identity-locked skill copy; Planit and interview SKILL.md are self-ref when bytes change",
+    "walkthrough_required": [
+      "create",
+      "change",
+      "sign",
+      "ingest",
+      "rotate",
+      "first_bootstrap"
+    ],
+    "known_bad_legitimate_change": "Stage interview/planit SKILL.md under staging/<change-id>/; live verifier stays signed until atomic activate; python3 tools/assert-verifier-change-via-staging-passes.py ASSERT:PASS"
+  },
+  "touch_list": [
+    {
+      "path": "adrs/NNNN-interview-working-set-gcarr-goals.md",
+      "kind": "adr",
+      "gate": "Contribution Gate + binding-matrix + fitness-adr-frontmatter"
+    },
+    {
+      "path": "integrity/schemas/interview-working-set.schema.json",
+      "kind": "schema",
+      "gate": "JSON Schema draft 2020-12; fitness validates specimens"
+    },
+    {
+      "path": "integrity/schemas/goal-md.schema.json",
+      "kind": "schema",
+      "gate": "guid identity; blocks-execute default true"
+    },
+    {
+      "path": "integrity/schemas/gcarr-board.schema.json",
+      "kind": "schema",
+      "gate": "states open|resolved|withdrawn; prefixes G C A R Rec"
+    },
+    {
+      "path": "integrity/schemas/planit-d-list.schema.json",
+      "kind": "schema",
+      "gate": "JSON array; empty allowed"
+    },
+    {
+      "path": "docs/nlc/emit-manifest.schema.json",
+      "kind": "schema",
+      "gate": "D field required on Planit produce; array"
+    },
+    {
+      "path": "tools/fitness-planit-d-list.py",
+      "kind": "rule",
+      "gate": "exists + JSON array + schema; unsigned incomplete not done"
+    },
+    {
+      "path": "tools/nouns/hub_update/hub_update.py",
+      "kind": "boundary",
+      "gate": "upgrade refuse mid-flight landmine"
+    },
+    {
+      "path": "tools/nouns/nlc_hub_cli/nlc_hub_cli.py",
+      "kind": "boundary",
+      "gate": "cmd_upgrade refuse codes"
+    },
+    {
+      "path": "docs/TERMS.md",
+      "kind": "requirement",
+      "gate": "fitness-compiled-system-uc-binder if terms-linked"
+    },
+    {
+      "path": "docs/nlc/FEATURES.md",
+      "kind": "requirement",
+      "gate": "product-features-ssot; #143 on v0.10.0"
+    },
+    {
+      "path": "staging/<change-id>/.agents/skills/interview/SKILL.md",
+      "kind": "skill",
+      "gate": "operation-verdict \u00a72 Gate; author-check; identity after copy"
+    },
+    {
+      "path": "staging/<change-id>/.agents/skills/planit/SKILL.md",
+      "kind": "skill",
+      "gate": "planit-identity after copy; CONTROL-LIFECYCLE staging"
+    },
+    {
+      "path": ".nlc/interview-packet.json",
+      "kind": "receipt",
+      "gate": "existing schema still MET; strings from accepted ids"
+    },
+    {
+      "path": "TODO",
+      "kind": "ssot",
+      "gate": "fitness-todo-use-cases-ssot if compile-system row touched"
+    }
+  ],
+  "steps": [
+    {
+      "id": "sA",
+      "kind": "rule",
+      "work_item": "Confirm self-ref set for interview/planit skills and any new D/GCARR/Goal validators before live paths are written",
+      "leaf": "inline",
+      "stop_predicate": "python3 tools/derive-self-ref-set.py lists interview and planit SKILL.md; new fitness scripts are listed or excluded with reason; CONTROL-LIFECYCLE walkthrough present in this plan",
+      "audit_hook": "CONTROL-LIFECYCLE"
+    },
+    {
+      "id": "s1",
+      "kind": "adr",
+      "work_item": "Write ADR: interview folder as NLC objects, GCARR board, Goal MD+guid, depends-on with blocks-execute default on, Planit D on produce manifest + schema gate, packet as UC1 receipt, upgrade refuse while unpromoted or Planit in progress, published skill bytes only via Planit staging then copy",
+      "leaf": "bbp-proposer",
+      "stop_predicate": "ADR file exists with class C, Decision, Consequences, Related 0012/0014/0018/0021/0030/0036/0054/0062; binding-matrix row stub or linked requirement ids",
+      "audit_hook": "R* for interview/GCARR/D/upgrade"
+    },
+    {
+      "id": "s2",
+      "kind": "requirement",
+      "work_item": "Schema: interview working folder layout (.nlc/interview/<id>/) with keep-list + context per NLC object file; no raw transcript as SSOT",
+      "leaf": "bbp-proposer",
+      "stop_predicate": "integrity/schemas/interview-working-set.schema.json validates a MET specimen and refuses a transcript-as-ssot fixture",
+      "audit_hook": "GATE-STD schema"
+    },
+    {
+      "id": "s3",
+      "kind": "requirement",
+      "work_item": "Schema: Goal MD (filename Goal-<n>-<slug>-<guid>.md; guid is identity; n is label; not under goals/; status accepted|proven|parked; depends-on guid; blocks-execute defaults true)",
+      "leaf": "bbp-proposer",
+      "stop_predicate": "integrity/schemas/goal-md.schema.json MET specimen + missing-guid refuse + omitted-blocks-execute reads as true",
+      "audit_hook": "GATE-STD schema"
+    },
+    {
+      "id": "s4",
+      "kind": "requirement",
+      "work_item": "Schema: GCARR board (per interview/Planit run ids; prefixes G C A R Rec; states open|resolved|withdrawn; Rec only if not arising from G/C/A/R; extract ids Goal-n F-n DK-n Const-n)",
+      "leaf": "bbp-proposer",
+      "stop_predicate": "integrity/schemas/gcarr-board.schema.json MET specimen + closed-state refuse + G-prefix steal refuse",
+      "audit_hook": "GATE-STD schema"
+    },
+    {
+      "id": "s5",
+      "kind": "requirement",
+      "work_item": "Schema: Planit D-list (JSON array; empty array allowed; guid refs + none marker)",
+      "leaf": "bbp-proposer",
+      "stop_predicate": "integrity/schemas/planit-d-list.schema.json validates [] and a non-empty guid list; refuses a non-array object",
+      "audit_hook": "GATE-STD schema"
+    },
+    {
+      "id": "s6",
+      "kind": "rule",
+      "work_item": "Gate: D artifact exists on every Planit produce and is schema-valid (empty array PASS; missing file FAIL)",
+      "leaf": "bbp-proposer",
+      "stop_predicate": "tools/fitness-planit-d-list.py RESULT:MET on empty array specimen and NOT_MET on missing file; emit-manifest schema requires the D field as array",
+      "audit_hook": "ADR 0030 X3 + GATE-STD"
+    },
+    {
+      "id": "s7",
+      "kind": "rule",
+      "work_item": "Gate: Goal MD + depends-on (execute refused while depended Goal is not proven unless human accepts blocks-execute off after planning enough; chain via B not proven until C)",
+      "leaf": "bbp-proposer",
+      "stop_predicate": "fitness command RESULT:MET when depended Goal status=proven; NOT_MET when status=accepted and blocks-execute true; MET when flag explicitly false after recorded human accept",
+      "audit_hook": "GATE-STD"
+    },
+    {
+      "id": "s8",
+      "kind": "rule",
+      "work_item": "Gate: GCARR board (interview not finished while any identified item is open; list-open-only when human asks for list)",
+      "leaf": "bbp-proposer",
+      "stop_predicate": "fitness RESULT:NOT_MET if any open item and bind_ready claimed; RESULT:MET when all identified items resolved or withdrawn",
+      "audit_hook": "GATE-STD"
+    },
+    {
+      "id": "s9",
+      "kind": "rule",
+      "work_item": "Fitness: historical interview-packet still MET (additionalProperties true; packet remains UC1 bind-ready receipt; bodies live in MD)",
+      "leaf": "inline",
+      "stop_predicate": "existing packet fixtures still pass interview-packet.schema.json; new integrate writer does not require extra required keys on old packets",
+      "audit_hook": "UC1"
+    },
+    {
+      "id": "s10",
+      "kind": "boundary",
+      "work_item": "Upgrade refuse when interview unpromoted or planit-in-progress, with finish/abandon/migrate outcomes",
+      "leaf": "bbp-proposer",
+      "stop_predicate": "cmd_upgrade exits non-zero with those three outcomes named when .nlc/planit-in-progress.json exists or interview folder has unpromoted keep-list; landmine covers both",
+      "audit_hook": "ADR 0014"
+    },
+    {
+      "id": "s11",
+      "kind": "boundary",
+      "work_item": "Integrate: write packet strings from accepted Goal/Const/DK ids (merge, fail closed on conflict; numbered review then GCARR then integrate)",
+      "leaf": "bbp-proposer",
+      "stop_predicate": "writer command maps accepted ids into goals/requirements/knowledge_domains; conflict fixture refuses; no copy-from-chat bypass",
+      "audit_hook": "ADR 0036"
+    },
+    {
+      "id": "s12",
+      "kind": "requirement",
+      "work_item": "TERMS: GCARR, Const maps to requirement, depends-on, NLC objects, Goal registry path outside goals/",
+      "leaf": "bbp-proposer",
+      "stop_predicate": "docs/TERMS.md anchors exist; LEXICON lock updated if locked terms added; no person-as-actor (CG-R4)",
+      "audit_hook": "CG-R4"
+    },
+    {
+      "id": "s13",
+      "kind": "requirement",
+      "work_item": "FEATURES: Goal-1 on v0.10.0 thinking list with why; GitHub #143 done-when; Goal-3 stays Upcoming 7 unscheduled",
+      "leaf": "bbp-proposer",
+      "stop_predicate": "docs/nlc/FEATURES.md names interview/GCARR/goal MD/D-gate as unreleased on the v0.10.0 line; Upcoming 7 unchanged as not this execute; TODO row cites #143",
+      "audit_hook": "product-features-ssot"
+    },
+    {
+      "id": "s14",
+      "kind": "goal",
+      "work_item": "Interview skill under staging/: dialectic first, board file in background, numbered repeat-back, human accepts list, then GCARR, then integrate; /planit always starts extract cycle",
+      "leaf": "bbp-proposer",
+      "stop_predicate": "staging/<change-id>/.agents/skills/interview/SKILL.md has default-closed Gate with testable blocking criteria; no live .agents/skills/interview/SKILL.md bytes changed yet",
+      "audit_hook": "GATE-STD skill + CONTROL-LIFECYCLE"
+    },
+    {
+      "id": "s15",
+      "kind": "goal",
+      "work_item": "Planit skill under staging/: D hunt after GCARR, annotate none or list, D on produce manifest, D gate after produce; extract cycle before work",
+      "leaf": "bbp-proposer",
+      "stop_predicate": "staging planit SKILL.md Gate names D hunt + manifest + gate; live planit SKILL.md hash still matches integrity/planit-skill-registry.json",
+      "audit_hook": "ADR 0062 + GATE-STD"
+    },
+    {
+      "id": "s16",
+      "kind": "rule",
+      "work_item": "Landmine: missing D artifact \u2192 NOT_MET",
+      "leaf": "inline",
+      "stop_predicate": "assert or fitness landmine exit 0 showing NOT_MET on missing D file",
+      "audit_hook": "landmine"
+    },
+    {
+      "id": "s17",
+      "kind": "rule",
+      "work_item": "Landmine: empty D array \u2192 MET",
+      "leaf": "inline",
+      "stop_predicate": "same fitness RESULT:MET on D=[]",
+      "audit_hook": "landmine"
+    },
+    {
+      "id": "s18",
+      "kind": "rule",
+      "work_item": "Landmine: blocks-execute default on refuses Planit execute",
+      "leaf": "inline",
+      "stop_predicate": "execute-path landmine NOT_MET when depends-on guid is accepted not proven and flag omitted (defaults on)",
+      "audit_hook": "landmine"
+    },
+    {
+      "id": "s19",
+      "kind": "goal",
+      "work_item": "skip: Goal-2 /release front-door (detect in-flight release/v*, confirm including semver, path A/B) \u2014 later Planit, not this execute",
+      "leaf": "skip",
+      "stop_predicate": "skip: later Planit",
+      "audit_hook": "scope"
+    },
+    {
+      "id": "s20",
+      "kind": "goal",
+      "work_item": "skip: Goal-3 free-prompt intercept (FEATURES Upcoming 7; issue draft only; agent cannot create GitHub issues)",
+      "leaf": "skip",
+      "stop_predicate": "skip: not this execute",
+      "audit_hook": "scope"
+    },
+    {
+      "id": "s21",
+      "kind": "rule",
+      "work_item": "skip: do not hand-edit live .agents/skills bytes before staging copy",
+      "leaf": "skip",
+      "stop_predicate": "skip: enforced by s14/s15/s22 order",
+      "audit_hook": "ADR 0054"
+    },
+    {
+      "id": "s22",
+      "kind": "boundary",
+      "work_item": "skip: live copy of staged Planit/interview skills waits on signed activate (ADR 0055); staging present; live Planit identity stays MET on published bytes",
+      "leaf": "skip",
+      "stop_predicate": "skip: unsigned activate is INCOMPLETE; live self-ref copy refused until signed activate",
+      "audit_hook": "ADR 0054 ADR 0055"
+    },
+    {
+      "id": "s23",
+      "kind": "rule",
+      "work_item": "gate-scope, content-tree hashes, produce-package ssot_leaf_ids for this change",
+      "leaf": "inline",
+      "stop_predicate": "./nlc maintainer gate-scope --add for each new durable path; .nlc/produce-package.json lists ssot_leaf_ids from this plan; P-020 fields present",
+      "audit_hook": "P-020 UC21"
+    },
+    {
+      "id": "s24",
+      "kind": "rule",
+      "work_item": "Phase 6 execution audit as a separate pass after generate",
+      "leaf": "bbp-reviewer",
+      "stop_predicate": "execution audit memo exists with GATE-STD PASS/FAIL per produced path; not in the generate prose block",
+      "audit_hook": "AWL Phase 6"
+    },
+    {
+      "id": "s25",
+      "kind": "boundary",
+      "work_item": "Land on origin/release/v0.10.0, not main (Create PRs Never / ADR 0044)",
+      "leaf": "inline",
+      "stop_predicate": "working branch parent is origin/release/v0.10.0; no PR base main",
+      "audit_hook": "ADR 0044 ADR 0061"
+    },
+    {
+      "id": "sB",
+      "kind": "rule",
+      "work_item": "Pipeline wire; prove: named fitness + python3 tools/ci_fitness.py \u2192 CI:MET",
+      "leaf": "bbp-confirmer",
+      "stop_predicate": "python3 tools/nlc-pipeline-wire.py PASS then python3 tools/ci_fitness.py prints CI:MET exit 0",
+      "audit_hook": "PLANIT 7"
+    }
+  ],
+  "execute_order": [
+    "sA",
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6",
+    "s7",
+    "s8",
+    "s9",
+    "s10",
+    "s11",
+    "s12",
+    "s13",
+    "s14",
+    "s15",
+    "s16",
+    "s17",
+    "s18",
+    "s22",
+    "s23",
+    "s24",
+    "s25",
+    "sB"
+  ],
+  "skips": [
+    "s19",
+    "s20",
+    "s21"
+  ],
+  "gate_shapes": {
+    "plan": "each step stop_predicate decidable PASS/FAIL with cited evidence",
+    "adr": "Contribution Gate + class C",
+    "schema": "specimen MET + refuse fixture",
+    "skill": "default-closed Gate; blocking criteria true/false; Done signals objective",
+    "fitness": "RESULT:MET / NOT_MET",
+    "prove": "CI:MET"
+  },
+  "actions": [
+    {
+      "id": "a-sA",
+      "plan_step_id": "sA",
+      "description": "Confirm self-ref set for interview/planit skills and any new D/GCARR/Goal validators before live paths are written"
+    },
+    {
+      "id": "a-s1",
+      "plan_step_id": "s1",
+      "description": "Write ADR: interview folder as NLC objects, GCARR board, Goal MD+guid, depends-on with blocks-execute default on, Planit D on produce manifest + schema gate, packet as UC1 receipt, upgrade refuse while unpromoted or Planit in progress, published skill bytes only via Planit staging then copy"
+    },
+    {
+      "id": "a-s2",
+      "plan_step_id": "s2",
+      "description": "Schema: interview working folder layout (.nlc/interview/<id>/) with keep-list + context per NLC object file; no raw transcript as SSOT"
+    },
+    {
+      "id": "a-s3",
+      "plan_step_id": "s3",
+      "description": "Schema: Goal MD (filename Goal-<n>-<slug>-<guid>.md; guid is identity; n is label; not under goals/; status accepted|proven|parked; depends-on guid; blocks-execute defaults true)"
+    },
+    {
+      "id": "a-s4",
+      "plan_step_id": "s4",
+      "description": "Schema: GCARR board (per interview/Planit run ids; prefixes G C A R Rec; states open|resolved|withdrawn; Rec only if not arising from G/C/A/R; extract ids Goal-n F-n DK-n Const-n)"
+    },
+    {
+      "id": "a-s5",
+      "plan_step_id": "s5",
+      "description": "Schema: Planit D-list (JSON array; empty array allowed; guid refs + none marker)"
+    },
+    {
+      "id": "a-s6",
+      "plan_step_id": "s6",
+      "description": "Gate: D artifact exists on every Planit produce and is schema-valid (empty array PASS; missing file FAIL)"
+    },
+    {
+      "id": "a-s7",
+      "plan_step_id": "s7",
+      "description": "Gate: Goal MD + depends-on (execute refused while depended Goal is not proven unless human accepts blocks-execute off after planning enough; chain via B not proven until C)"
+    },
+    {
+      "id": "a-s8",
+      "plan_step_id": "s8",
+      "description": "Gate: GCARR board (interview not finished while any identified item is open; list-open-only when human asks for list)"
+    },
+    {
+      "id": "a-s9",
+      "plan_step_id": "s9",
+      "description": "Fitness: historical interview-packet still MET (additionalProperties true; packet remains UC1 bind-ready receipt; bodies live in MD)"
+    },
+    {
+      "id": "a-s10",
+      "plan_step_id": "s10",
+      "description": "Upgrade refuse when interview unpromoted or planit-in-progress, with finish/abandon/migrate outcomes"
+    },
+    {
+      "id": "a-s11",
+      "plan_step_id": "s11",
+      "description": "Integrate: write packet strings from accepted Goal/Const/DK ids (merge, fail closed on conflict; numbered review then GCARR then integrate)"
+    },
+    {
+      "id": "a-s12",
+      "plan_step_id": "s12",
+      "description": "TERMS: GCARR, Const maps to requirement, depends-on, NLC objects, Goal registry path outside goals/"
+    },
+    {
+      "id": "a-s13",
+      "plan_step_id": "s13",
+      "description": "FEATURES: Goal-1 on v0.10.0 thinking list with why; GitHub #143 done-when; Goal-3 stays Upcoming 7 unscheduled"
+    },
+    {
+      "id": "a-s14",
+      "plan_step_id": "s14",
+      "description": "Interview skill under staging/: dialectic first, board file in background, numbered repeat-back, human accepts list, then GCARR, then integrate; /planit always starts extract cycle"
+    },
+    {
+      "id": "a-s15",
+      "plan_step_id": "s15",
+      "description": "Planit skill under staging/: D hunt after GCARR, annotate none or list, D on produce manifest, D gate after produce; extract cycle before work"
+    },
+    {
+      "id": "a-s16",
+      "plan_step_id": "s16",
+      "description": "Landmine: missing D artifact \u2192 NOT_MET"
+    },
+    {
+      "id": "a-s17",
+      "plan_step_id": "s17",
+      "description": "Landmine: empty D array \u2192 MET"
+    },
+    {
+      "id": "a-s18",
+      "plan_step_id": "s18",
+      "description": "Landmine: blocks-execute default on refuses Planit execute"
+    },
+    {
+      "id": "a-s19",
+      "plan_step_id": "s19",
+      "description": "skip: Goal-2 /release front-door (detect in-flight release/v*, confirm including semver, path A/B) \u2014 later Planit, not this execute"
+    },
+    {
+      "id": "a-s20",
+      "plan_step_id": "s20",
+      "description": "skip: Goal-3 free-prompt intercept (FEATURES Upcoming 7; issue draft only; agent cannot create GitHub issues)"
+    },
+    {
+      "id": "a-s21",
+      "plan_step_id": "s21",
+      "description": "skip: do not hand-edit live .agents/skills bytes before staging copy"
+    },
+    {
+      "id": "a-s22",
+      "plan_step_id": "s22",
+      "description": "skip: live copy of staged Planit/interview skills waits on signed activate (ADR 0055); staging present; live Planit identity stays MET on published bytes"
+    },
+    {
+      "id": "a-s23",
+      "plan_step_id": "s23",
+      "description": "gate-scope, content-tree hashes, produce-package ssot_leaf_ids for this change"
+    },
+    {
+      "id": "a-s24",
+      "plan_step_id": "s24",
+      "description": "Phase 6 execution audit as a separate pass after generate"
+    },
+    {
+      "id": "a-s25",
+      "plan_step_id": "s25",
+      "description": "Land on origin/release/v0.10.0, not main (Create PRs Never / ADR 0044)"
+    },
+    {
+      "id": "a-sB",
+      "plan_step_id": "sB",
+      "description": "Pipeline wire; prove: named fitness + python3 tools/ci_fitness.py \u2192 CI:MET"
+    }
+  ]
+}

@@ -112,5 +112,6 @@ See [ADR 0029](0029-adr-lineage-active-set-and-bind-snapshot.md).
 | 0105 | L-0105 | two rule corpora | 2026-11-28 |
 | 0106 | L-0106 | bind or remove published rule | 2026-11-28 |
 | 0107 | L-0107 | check tests exactly its claim | 2026-11-29 |
+| 0108 | L-0108 | interview working set GCARR Goal MD D-list | 2026-12-19 |
 
 When an ADR is superseded, remove it from this table and add its successor. Update INDEX status in the same change.

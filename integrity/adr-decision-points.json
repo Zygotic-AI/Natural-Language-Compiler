@@ -501,6 +501,11 @@
       "adr": "0107",
       "decision_point": "check-tests-exactly-its-claim",
       "path": "adrs/0107-check-tests-exactly-its-claim.md"
+    },
+    {
+      "adr": "0108",
+      "decision_point": "interview-working-set-gcarr-goals",
+      "path": "adrs/0108-interview-working-set-gcarr-goals.md"
     }
   ]
 }

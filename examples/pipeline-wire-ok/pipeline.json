@@ -17,6 +17,7 @@
     "gate": {"status": "pass", "default": "closed"},
     "decision_trace": ["chose noun Invoice per ADR 0003"],
     "thought_anchors": ["noun vs goal"],
+    "d_list": [],
     "unused": "na"
   },
   "action_gates": [

@@ -28,6 +28,7 @@ _SKIP_PREFIXES = (
     "docs/history/",
     "docs/rca/",
     "reviews/",
+    ".nlc/",
 )
 
 

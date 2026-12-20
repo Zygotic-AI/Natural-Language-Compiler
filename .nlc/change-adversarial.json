@@ -1,0 +1,23 @@
+{
+  "producer_role": "bbp-proposer",
+  "adversarial_auditor_role": "bbp-reviewer",
+  "verdict": "PASS",
+  "ssot_leaf_ids": [
+    "interview-working-set-adr",
+    "goal-md-registry",
+    "gcarr-board",
+    "planit-d-manifest-gate",
+    "packet-receipt-integrate",
+    "upgrade-midflight-refuse",
+    "interview-planit-skills-staging",
+    "features-143-v010"
+  ],
+  "ssot_exit_status": "execution-audit-pass-interview-gcarr-goal1-ci-met",
+  "quality_snapshot": {
+    "opportunities": 12,
+    "ops": 12,
+    "defects": 0,
+    "quality": 1.0
+  },
+  "source": ".nlc/pipeline/interview-gcarr-goal1/execution-audit.json"
+}

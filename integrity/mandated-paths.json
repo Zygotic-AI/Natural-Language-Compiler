@@ -165,13 +165,55 @@
     ".gitignore": [
       "gate_set_manifest"
     ],
+    ".nlc/change-adversarial.json": [
+      "gate_set_manifest"
+    ],
     ".nlc/gate-records.json": [
+      "gate_set_manifest"
+    ],
+    ".nlc/goal-registry/Goal-1-interview-gcarr-9a002ec9-e30d-4230-b1df-e629a502b993.md": [
       "gate_set_manifest"
     ],
     ".nlc/hooks.example.json": [
       "gate_set_manifest"
     ],
+    ".nlc/pipeline/doctor-lock-remediation/action-gates.json": [
+      "gate_set_manifest"
+    ],
+    ".nlc/pipeline/doctor-lock-remediation/audit.json": [
+      "gate_set_manifest"
+    ],
+    ".nlc/pipeline/doctor-lock-remediation/audits/e1.json": [
+      "gate_set_manifest"
+    ],
+    ".nlc/pipeline/doctor-lock-remediation/d-list.json": [
+      "gate_set_manifest"
+    ],
     ".nlc/pipeline/doctor-lock-remediation/emit-manifest.json": [
+      "gate_set_manifest"
+    ],
+    ".nlc/pipeline/doctor-lock-remediation/plan.json": [
+      "gate_set_manifest"
+    ],
+    ".nlc/pipeline/interview-gcarr-goal1/action-gates.json": [
+      "gate_set_manifest"
+    ],
+    ".nlc/pipeline/interview-gcarr-goal1/audit.json": [
+      "gate_set_manifest"
+    ],
+    ".nlc/pipeline/interview-gcarr-goal1/d-list.json": [
+      "gate_set_manifest"
+    ],
+    ".nlc/pipeline/interview-gcarr-goal1/emit-manifest.json": [
+      "gate_set_manifest"
+    ],
+    ".nlc/pipeline/interview-gcarr-goal1/execution-audit.json": [
+      "gate_set_manifest"
+    ],
+    ".nlc/pipeline/interview-gcarr-goal1/plan-audit-export.json": [
+      "gate_set_manifest"
+    ],
+    ".nlc/pipeline/interview-gcarr-goal1/plan.json": [
       "gate_set_manifest"
     ],
     ".nlc/plan-audit.json": [
@@ -754,6 +796,9 @@
       "gate_set_manifest"
     ],
     "adrs/0107-check-tests-exactly-its-claim.md": [
+      "gate_set_manifest"
+    ],
+    "adrs/0108-interview-working-set-gcarr-goals.md": [
       "gate_set_manifest"
     ],
     "adrs/ACTIVE.md": [
@@ -1995,6 +2040,9 @@
     "integrity/audits/A-S8.md": [
       "gate_set_manifest"
     ],
+    "integrity/audits/A-S9.md": [
+      "gate_set_manifest"
+    ],
     "integrity/audits/A5-TAINT.md": [
       "gate_set_manifest"
     ],
@@ -2121,10 +2169,19 @@
     "integrity/rule-ir-product-boundary.json": [
       "gate_set_manifest"
     ],
+    "integrity/schemas/gcarr-board.schema.json": [
+      "gate_set_manifest"
+    ],
+    "integrity/schemas/goal-md.schema.json": [
+      "gate_set_manifest"
+    ],
     "integrity/schemas/hub-pack-registry.schema.json": [
       "gate_set_manifest"
     ],
     "integrity/schemas/interview-packet.schema.json": [
+      "gate_set_manifest"
+    ],
+    "integrity/schemas/interview-working-set.schema.json": [
       "gate_set_manifest"
     ],
     "integrity/schemas/nlc-adr-bind-snapshot.schema.json": [
@@ -2143,6 +2200,9 @@
       "gate_set_manifest"
     ],
     "integrity/schemas/pack-ingest-candidates.schema.json": [
+      "gate_set_manifest"
+    ],
+    "integrity/schemas/planit-d-list.schema.json": [
       "gate_set_manifest"
     ],
     "integrity/schemas/rca-packet.schema.json": [
@@ -2538,7 +2598,13 @@
     "tools/assert-gate-set-member-change-fails-closed.py": [
       "gate_set_manifest"
     ],
+    "tools/assert-gcarr-open-bind-ready-fails.py": [
+      "gate_set_manifest"
+    ],
     "tools/assert-goal-bindings-narrow-fails.py": [
+      "gate_set_manifest"
+    ],
+    "tools/assert-goal-md-blocks-execute-fails.py": [
       "gate_set_manifest"
     ],
     "tools/assert-goal-scaffold-emits-markers.py": [
@@ -2595,7 +2661,13 @@
     "tools/assert-interview-gap-passes.py": [
       "gate_set_manifest"
     ],
+    "tools/assert-interview-integrate-conflict-fails.py": [
+      "gate_set_manifest"
+    ],
     "tools/assert-interview-packet-fails.py": [
+      "gate_set_manifest"
+    ],
+    "tools/assert-interview-transcript-as-ssot-fails.py": [
       "gate_set_manifest"
     ],
     "tools/assert-invoice-correct-contract-blockers-passes.py": [
@@ -2656,6 +2728,9 @@
       "gate_set_manifest"
     ],
     "tools/assert-piped-install-smoke-passes.py": [
+      "gate_set_manifest"
+    ],
+    "tools/assert-planit-d-list-missing-fails.py": [
       "gate_set_manifest"
     ],
     "tools/assert-planit-external-route-fails.py": [
@@ -2902,6 +2977,9 @@
       "gate_set_manifest"
     ],
     "tools/assert-unsigned-codified-does-not-bind-fails.py": [
+      "gate_set_manifest"
+    ],
+    "tools/assert-upgrade-midflight-fails.py": [
       "gate_set_manifest"
     ],
     "tools/assert-upstream-hand-patch-fails.py": [
@@ -3189,7 +3267,13 @@
     "tools/fitness-gate-set-manifest.py": [
       "gate_set_manifest"
     ],
+    "tools/fitness-gcarr-board.py": [
+      "gate_set_manifest"
+    ],
     "tools/fitness-goal-imports.py": [
+      "gate_set_manifest"
+    ],
+    "tools/fitness-goal-md.py": [
       "gate_set_manifest"
     ],
     "tools/fitness-goal-write-hook.py": [
@@ -3262,6 +3346,9 @@
       "gate_set_manifest"
     ],
     "tools/fitness-interview-prompt-shape.py": [
+      "gate_set_manifest"
+    ],
+    "tools/fitness-interview-working-set.py": [
       "gate_set_manifest"
     ],
     "tools/fitness-jobs-todo-sync.py": [
@@ -3355,6 +3442,9 @@
       "gate_set_manifest"
     ],
     "tools/fitness-pending-ratification.py": [
+      "gate_set_manifest"
+    ],
+    "tools/fitness-planit-d-list.py": [
       "gate_set_manifest"
     ],
     "tools/fitness-planit-generate-markers.py": [
@@ -3751,6 +3841,9 @@
       "gate_set_manifest"
     ],
     "tools/nlc-install-verify.py": [
+      "gate_set_manifest"
+    ],
+    "tools/nlc-interview-integrate.py": [
       "gate_set_manifest"
     ],
     "tools/nlc-launch.py": [
@@ -10269,6 +10362,12 @@
     "tools/nouns/gate_stage/gate_stage.py": [
       "gate_set_manifest"
     ],
+    "tools/nouns/gcarr_board/__init__.py": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/gcarr_board/gcarr_board.py": [
+      "gate_set_manifest"
+    ],
     "tools/nouns/generate_impact_graph/README.md": [
       "gate_set_manifest"
     ],
@@ -10303,6 +10402,12 @@
       "gate_set_manifest"
     ],
     "tools/nouns/generate_provenance/schemas/verbs.schema.json": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/goal_md/__init__.py": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/goal_md/goal_md.py": [
       "gate_set_manifest"
     ],
     "tools/nouns/guide_cmd/README.md": [
@@ -10500,6 +10605,12 @@
     "tools/nouns/install_verify/schemas/verbs.schema.json": [
       "gate_set_manifest"
     ],
+    "tools/nouns/interview_integrate/__init__.py": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/interview_integrate/interview_integrate.py": [
+      "gate_set_manifest"
+    ],
     "tools/nouns/interview_packet/README.md": [
       "gate_set_manifest"
     ],
@@ -10516,6 +10627,12 @@
       "gate_set_manifest"
     ],
     "tools/nouns/interview_packet/schemas/verbs.schema.json": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/interview_working_set/__init__.py": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/interview_working_set/interview_working_set.py": [
       "gate_set_manifest"
     ],
     "tools/nouns/knowledge_facts/README.md": [
@@ -11050,6 +11167,12 @@
       "gate_set_manifest"
     ],
     "tools/nouns/plan_audit/schemas/verbs.schema.json": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/planit_d_list/__init__.py": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/planit_d_list/planit_d_list.py": [
       "gate_set_manifest"
     ],
     "tools/nouns/planit_identity/README.md": [

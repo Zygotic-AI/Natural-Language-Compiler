@@ -190,6 +190,10 @@ The `if` of a **rule** — when the rule applies (ADR 0024).
 
 Path that runs **fitness** + charter §11 evidence (often **bbp-confirmer**).
 
+### Const
+
+Interview extract id `Const-n`. Maps to a **requirement**. Not a GCARR prefix.
+
 ### Content type
 
 First-class artifact class (ADR, integrity doc, **agent noun**, Skill, …) with a **type recipe**.
@@ -222,6 +226,10 @@ Quality metric: outcome that deviated from spec (FAIL, **handoff_refused**, erro
 
 `.nlc/delta-regen-queue.json`—ordered **UC9** rebuild steps; open queue blocks **verify**.
 
+### depends-on
+
+Goal MD field: guid of another Goal. **blocks-execute** defaults on. Execute waits until that Goal is **proven**, or the human accepts the flag off after planning enough. External APIs are **Facts**, not depends-on.
+
 ### Dirty predicate
 
 Work that can look complete while a required accept, code, or recompile is still undone. `/release` lists these. Story: [`FEATURES.md`](nlc/FEATURES.md).
@@ -246,9 +254,17 @@ Binary PASS/FAIL enforcement; automated and default-closed. ≠ **audit**, ≠ h
 
 `.nlc/gate-records.json` receipt after **PLANIT** 6.5 (**ADR 0010**). See [GATE-RECORD-BINDER.md](nlc/GATE-RECORD-BINDER.md).
 
+### GCARR
+
+Per interview/Planit-run extract board: Gaps, Conflicts, Ambiguities, Risks, Recommendations. Prefixes `G` `C` `A` `R` `Rec`. States `open` | `resolved` | `withdrawn`. [ADR 0108](../adrs/0108-interview-working-set-gcarr-goals.md).
+
 ### Goal
 
-Use-case orchestration boundary; calls **verbs** and other goals; never writes **noun** fields.
+Use-case orchestration boundary; calls **verbs** and other goals; never writes **noun** fields. Accepted-unexecuted Goals live as `Goal-<n>-<slug>-<guid>.md` under `.nlc/goal-registry/` (guid is identity). Compile emit stays under `goals/`.
+
+### Goal registry
+
+`.nlc/goal-registry/` — accepted Goal MD files (`Goal-<n>-<slug>-<guid>.md`). Not compile emit `goals/`. [ADR 0108](../adrs/0108-interview-working-set-gcarr-goals.md).
 
 ### God-noun
 
@@ -292,7 +308,11 @@ What humans touch vs what the **compiler** emits—[INTENT-SURFACE.md](nlc/compi
 
 ### Interview
 
-**UC1** / `/interview`—bind **goals**, **requirements**, **knowledge domains**.
+**UC1** / `/interview`—bind **goals**, **requirements**, **knowledge domains**. Working set is `.nlc/interview/<id>/` (one [NLC object](#nlc-object) per file). Packet is the bind-ready receipt.
+
+### Interview working folder
+
+`.nlc/interview/<id>/` — one [NLC object](#nlc-object) file each (keep-list + context). Raw transcript is not SSOT. [ADR 0108](../adrs/0108-interview-working-set-gcarr-goals.md).
 
 ---
 
@@ -349,6 +369,10 @@ Machine apex line: check passed (CI/agents). Not the first line humans should re
 ### NLC
 
 **Natural Language Compiler**—the product.
+
+### NLC object
+
+One keep-list file in an interview working folder: a Goal, Fact, knowledge domain, or Const (requirement). Not a raw transcript.
 
 ### NOT_MET
 

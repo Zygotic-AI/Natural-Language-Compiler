@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "nlc-planit-d-list/v0",
+  "type": "array",
+  "items": {
+    "oneOf": [
+      { "type": "string", "const": "none" },
+      { "type": "string", "minLength": 8 }
+    ]
+  }
+}

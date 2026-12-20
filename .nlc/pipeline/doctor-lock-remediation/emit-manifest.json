@@ -12,6 +12,7 @@
     "status": "pass",
     "default": "closed"
   },
+  "d_list": [],
   "decision_trace": [
     "one lock_store_for_project reader for skills and doctor fix",
     "unreadable lock is ValueError, not empty dict fall-through to home"

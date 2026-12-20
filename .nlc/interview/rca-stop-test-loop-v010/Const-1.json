@@ -1,0 +1,8 @@
+{
+  "id": "Const-1",
+  "kind": "requirement",
+  "keep": true,
+  "promoted": true,
+  "context": "RCA recut 2026-12-20. Optimize global before local.",
+  "body": "Amend RCA stop test §2.2 first. Do not implement a packet refuse without that stop-test change. A packet row without the stop-test amendment is local recovery of the same unoptimized stop-test flow."
+}

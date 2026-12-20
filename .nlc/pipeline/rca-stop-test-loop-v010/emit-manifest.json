@@ -1,0 +1,27 @@
+{
+  "schema": "nlc-emit-manifest/v0",
+  "emit_id": "rca-stop-test-loop-v010-plan",
+  "action_id": "plan",
+  "artifact_path": ".nlc/planit/rca-stop-test-loop-v010/plan.md",
+  "bound_adr_ids": ["0025", "0007", "0055", "0061"],
+  "audit": {
+    "status": "pass",
+    "path": ".nlc/pipeline/rca-stop-test-loop-v010/plan-audit-q2.json"
+  },
+  "gate": {
+    "default": "closed",
+    "status": "pass"
+  },
+  "d_list": [],
+  "decision_trace": [
+    "RCA stop test §2.2 first",
+    "packet gate second",
+    "skip-list growth is adds member + retires previous membership"
+  ],
+  "thought_anchors": [
+    "jidoka",
+    "global before local",
+    "8a9d59e shape"
+  ],
+  "unused": "na"
+}

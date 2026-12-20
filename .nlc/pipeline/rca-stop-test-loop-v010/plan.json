@@ -1,0 +1,29 @@
+{
+  "plan_id": "rca-stop-test-loop-v010",
+  "outcome": "Amend RCA stop test §2.2 so local recovery of a remaining global process loop fails; then the packet gate; merge into release/v0.10.0",
+  "class": "C",
+  "steps": [
+    {"id": "s1", "description": "Write the v0.10.0 FEATURES.md why on the /rca constructed chain row (why: stop test still allowed skip-list close)"},
+    {"id": "s2", "description": "Stage the rca skill under staging/rca-stop-test-loop-v010/ (copy .agents/skills/rca)"},
+    {"id": "s3", "description": "Amend staged RCA stop test §2.2: a candidate whose mechanism is local recovery of a remaining global process loop fails; climb until the one thing retires the loop"},
+    {"id": "s4", "description": "Amend staged RCA SKILL.md gate so that clause is a blocking stop-test row"},
+    {"id": "s5", "description": "Add rule NLC-0025-04 and bind it to validate-rca-packet"},
+    {"id": "s6", "description": "Copy staged rca skill into .agents/skills/rca (and .cursor/skills/rca)"},
+    {"id": "s7", "description": "Add known-bad specimen: 8a9d59e skip-list-growth packet shape"},
+    {"id": "s8", "description": "Add known-bad silent skip-list-growth twin (same fix.adds/retires, no next-instance prose)"},
+    {"id": "s9", "description": "Implement packet validator refuse of skip-list-growth (only after steps 3–5 exist)"},
+    {"id": "s10", "description": "Add landmine: 8a9d59e shape NOT_MET; silent twin NOT_MET; occupancy recut MET"},
+    {"id": "s11", "description": "Re-run derive-self-ref-set; if validate_rca_packet joined, stage it and activate in this change"},
+    {"id": "s12", "description": "Prove assert-verifier-change-via-staging-passes ASSERT:PASS"},
+    {"id": "s13", "description": "Mark RCA-RCA-CLOSED-ON-SKIP-LIST-RECOVERY preventive done on the RCA record and TODO"},
+    {"id": "s14", "description": "Commit the change branch"},
+    {"id": "s15", "description": "Merge the change branch into release/v0.10.0"},
+    {"id": "s16", "description": "Remanifest once"},
+    {"id": "s17", "description": "Run ./release validate after sidecars verify"},
+    {"id": "s18", "description": "Sign this gate-set if the hash moved"},
+    {"id": "s19", "description": "Sign this checker-digest last"},
+    {"id": "s20", "description": "Run ./release sign --armor"},
+    {"id": "s21", "description": "Run ./release main"},
+    {"id": "s22", "description": "Run ./release tag"}
+  ]
+}

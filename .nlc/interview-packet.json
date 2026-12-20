@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "outcome": "Execute the RCA outcome: amend RCA stop test so local recovery of a remaining global process loop fails; then the packet gate; merge into release/v0.10.0",
+  "goals": [
+    "Execute the RCA outcome: amend RCA stop test \u00a72.2 so a candidate whose mechanism is local recovery of a remaining global process loop fails the stop test; climb until the one thing retires the loop. Then the packet gate that enforces that stop test. Merge that work into release/v0.10.0."
+  ],
+  "requirements": [
+    "Amend RCA stop test \u00a72.2 first. Do not implement a packet refuse without that stop-test change. A packet row without the stop-test amendment is local recovery of the same unoptimized stop-test flow.",
+    "Do not key the gate off the record admitting the next instance. A silent packet whose fix.adds is skip-list growth is still NOT_MET. A landmine row may remain as detection. It cannot be the one thing.",
+    "RCA skill bytes change only under Planit: staging copy, then copy into .agents/skills/rca. This is more work on in-flight release/v0.10.0, then main, then tag that same semver. Remanifest once after all members are written. Sign this last. Do not skip 0061.7. Do not cut v0.11.0 for this."
+  ],
+  "knowledge_domains": [
+    "Existing RCA stop test \u00a72.2 fails generated code, plans, and candidates that have a named producer. It does not fail a candidate that names a real process (the occupancy landmine) whose operating mechanism is still local recovery of a remaining global loop (the named completeness list). That is how the first occupancy RCA passed the stop test while staying inside (a) calculate skip (b) catch the miss (c) add that instance to the list (d) calculate again.",
+    "Jidoka is written in .agents/skills/planit/references/lean-operating-principles.md: do not leave the problem for the next session; fix at source. Optimize global before local was stated by the operator for this RCA; bind it on the RCA stop test in this change; do not add a second org-wide standard unless bind finds a contract fork. Packet validator: tools/validate-rca-packet.py and tools/nouns/validate_rca_packet/. NLC-0025-02 already requires producer_chain and terminal fix.adds. NLC-0025-03 is hand-patch emit. Skip-list growth needs a new rule on that same gate. ADR 0025 is depth; no new ADR unless execute finds a boundary fork."
+  ],
+  "bind_ready": true,
+  "source_interview_id": "rca-stop-test-loop-v010"
+}

@@ -1,0 +1,8 @@
+{
+  "id": "F-2",
+  "kind": "fact",
+  "keep": true,
+  "promoted": false,
+  "context": "git show 8a9d59e packet.",
+  "body": "Known-bad packet shape at 8a9d59e: fix.adds extends occupancy landmine completeness to also require source_tree_hash unchanged; fix.retires only the previous membership (hub digest + derive). Status closed. That is skip-list growth."
+}

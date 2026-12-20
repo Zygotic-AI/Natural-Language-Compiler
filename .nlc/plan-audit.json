@@ -3,11 +3,11 @@
   "adversarial_auditor_role": "bbp-reviewer",
   "verdict": "PASS",
   "ssot_leaf_ids": [
-    "release-skill-front-door",
-    "features-release-front-door",
-    "goal-1-proven"
+    "rca-stop-test-loop-v010",
+    "rca-closed-on-skip-list-recovery",
+    "goal-1-rca-stop-test-loop-32a80564"
   ],
-  "ssot_exit_status": "plan-audit-pass-release-front-door",
+  "ssot_exit_status": "plan-audit-pass-rca-stop-test-loop-v010",
   "quality_snapshot": {
     "opportunities": 8,
     "ops": 8,
@@ -19,57 +19,56 @@
       "id": "GATE-STD",
       "result": "PASS",
       "cite": "P3",
-      "note": "Staged /release skill gets a default-closed Gate: detect, confirm version, then more-work or merge-and-tag. Skipping confirm must not run validate, sign, main, or tag. FEATURES and Goal MD have named gates."
+      "note": "Planned artifacts have default-closed gates: rca SKILL.md Gate row, validate-rca-packet MET/NOT_MET, landmine ASSERT, FEATURES row, rule NLC-0025-04."
     },
     {
       "id": "CONTROL-LIFECYCLE",
       "result": "PASS",
       "cite": "ADR 0055",
-      "note": "release SKILL.md is not in the self-ref set. Plan still stages then copies because published skills are not hand-edited. No verifier lifecycle walkthrough required."
+      "note": "Plan walks create, change, sign, ingest, rotate, first bootstrap, and known-bad legitimate verifier change through staging. derive-self-ref-set re-run is a named step."
     },
     {
-      "id": "no-fake-conflict",
+      "id": "global-before-local",
       "result": "PASS",
-      "cite": "Const-1",
-      "note": "C1 withdrawn. Plan does not invent a fight between sitting on release/v0.10.0 and the /release process. Detect, confirm, then more work or merge-and-tag is one process."
+      "cite": "Const-1 R*",
+      "note": "Steps 3\u20135 before step 9. Packet refuse without \u00a72.2 is named as this RCA\u2019s own defect class."
     },
     {
-      "id": "job-order",
+      "id": "not-honesty-gate",
       "result": "PASS",
-      "cite": "A1",
-      "note": "execute_order is job 1 (s1\u2013s8) then job 2 (s9\u2013s12). Job 2 does not run until job 1 is proven. Tag/main are not in job 1."
+      "cite": "Const-2",
+      "note": "Silent twin specimen is NOT_MET. Gate is skip-list-growth shape, not record prose admitting the next instance."
     },
     {
-      "id": "goal-1-on-this-line",
+      "id": "no-new-adr-unless-fork",
       "result": "PASS",
-      "cite": "G1 ADR 0108",
-      "note": "Goal-1 is already on origin/release/v0.10.0. Plan proves it here. D-list is []. Goal-2 does not depend-on Goal-1."
+      "cite": "A2 ADR 0025",
+      "note": "Home is ADR 0025 plus \u00a72.2 plus NLC-0025-04. No ADR 0111 in the plan."
     },
     {
-      "id": "tag-semver",
+      "id": "skill-staging",
       "result": "PASS",
-      "cite": "R1 ADR 0061",
-      "note": "If we tag v0.10.0, each milestone item for that version has to be advanced first (s11). Version is the confirmed release/v* line. No extra naming. 0061 checklist is not rewritten."
+      "cite": "Const-3",
+      "note": "Live rca skill is copied from staging after the staged amendment. Not a first write on .agents/skills/rca."
+    },
+    {
+      "id": "growth-not-first-landmine",
+      "result": "PASS",
+      "cite": "R1",
+      "note": "Machine definition is add-member plus retire-previous-membership. Occupancy recut that retires the named-list law stays MET."
     },
     {
       "id": "charter-class-C",
       "result": "PASS",
       "cite": "CHARTER.md \u00a76",
-      "note": "Compiles the standing /release flow into the skill. No CHARTER.md rule edit. No new noun or verb. Recorder: no ADR unless execute finds a new decision."
-    },
-    {
-      "id": "landing-line",
-      "result": "PASS",
-      "cite": "ADR 0044",
-      "note": "Job 1 lands on origin/release/v0.10.0. No PR to main. s13 s14 skip with reason."
+      "note": "Policy around existing RCA/packet. No CHARTER.md rule edit. No new noun. Recorder: no ADR unless execute finds a boundary fork."
     }
   ],
   "evidence": [
-    ".nlc/pipeline/release-front-door/plan.json",
-    ".nlc/pipeline/release-front-door/d-list.json",
-    ".nlc/goal-registry/Goal-1-interview-gcarr-9a002ec9-e30d-4230-b1df-e629a502b993.md",
-    ".nlc/goal-registry/Goal-2-release-front-door-cbacbe8b-9fc9-49ad-b8be-4bdeeadd3dca.md",
-    "adrs/0061-release-in-seven-steps.md",
-    ".agents/skills/release/SKILL.md"
+    ".nlc/planit/rca-stop-test-loop-v010/plan.md",
+    ".nlc/interview/rca-stop-test-loop-v010/gcarr-board.json",
+    "docs/rca/2026-12-20-rca-closed-on-skip-list-recovery.md",
+    "adrs/0025-belief-no-blame-climb.md",
+    ".agents/skills/rca/references/root-cause-analysis-standard.md"
   ]
 }

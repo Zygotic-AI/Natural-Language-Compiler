@@ -1,0 +1,8 @@
+{
+  "id": "F-1",
+  "kind": "fact",
+  "keep": true,
+  "promoted": false,
+  "context": "This session.",
+  "body": "RCA record docs/rca/2026-12-20-rca-closed-on-skip-list-recovery.md and packet are RCA_PACKET:MET. One thing: amend RCA stop test §2.2 so local recovery of a remaining global process loop fails; climb until the one thing retires the loop."
+}

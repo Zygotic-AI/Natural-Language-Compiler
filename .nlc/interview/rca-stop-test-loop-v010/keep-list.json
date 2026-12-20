@@ -1,0 +1,4 @@
+{
+  "types": ["Goal", "Fact", "knowledge_domain", "Const"],
+  "run_id": "rca-stop-test-loop-v010"
+}

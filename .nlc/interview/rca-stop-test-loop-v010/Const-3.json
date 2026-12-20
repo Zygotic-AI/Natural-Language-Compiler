@@ -1,0 +1,8 @@
+{
+  "id": "Const-3",
+  "kind": "requirement",
+  "keep": true,
+  "promoted": true,
+  "context": "Published skills are not hand-edited. In-flight hub /release.",
+  "body": "RCA skill bytes change only under Planit: staging copy, then copy into .agents/skills/rca. This is more work on in-flight release/v0.10.0, then main, then tag that same semver. Remanifest once after all members are written. Sign this last. Do not skip 0061.7. Do not cut v0.11.0 for this."
+}

@@ -1,0 +1,8 @@
+{
+  "id": "DK-2",
+  "kind": "knowledge_domain",
+  "keep": true,
+  "promoted": true,
+  "context": "Principles named in the RCA. Packet validator home.",
+  "body": "Jidoka is written in .agents/skills/planit/references/lean-operating-principles.md: do not leave the problem for the next session; fix at source. Optimize global before local was stated by the operator for this RCA; bind it on the RCA stop test in this change; do not add a second org-wide standard unless bind finds a contract fork. Packet validator: tools/validate-rca-packet.py and tools/nouns/validate_rca_packet/. NLC-0025-02 already requires producer_chain and terminal fix.adds. NLC-0025-03 is hand-patch emit. Skip-list growth needs a new rule on that same gate. ADR 0025 is depth; no new ADR unless execute finds a boundary fork."
+}

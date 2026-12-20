@@ -1,0 +1,9 @@
+{
+  "id": "Goal-1",
+  "kind": "goal",
+  "keep": true,
+  "promoted": true,
+  "guid": "32a80564-ad1a-49b8-8cbe-d43cc5b650a7",
+  "context": "This Planit run. User words: /planit plan the execution of this rca outcome.",
+  "body": "Execute the RCA outcome: amend RCA stop test §2.2 so a candidate whose mechanism is local recovery of a remaining global process loop fails the stop test; climb until the one thing retires the loop. Then the packet gate that enforces that stop test. Merge that work into release/v0.10.0."
+}

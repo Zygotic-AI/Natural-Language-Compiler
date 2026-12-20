@@ -1,0 +1,8 @@
+{
+  "id": "Const-2",
+  "kind": "requirement",
+  "keep": true,
+  "promoted": true,
+  "context": "RCA recut: prevention must not key off admitting recurrence.",
+  "body": "Do not key the gate off the record admitting the next instance. A silent packet whose fix.adds is skip-list growth is still NOT_MET. A landmine row may remain as detection. It cannot be the one thing."
+}

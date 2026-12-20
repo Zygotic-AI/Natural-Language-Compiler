@@ -1,0 +1,8 @@
+{
+  "id": "DK-1",
+  "kind": "knowledge_domain",
+  "keep": true,
+  "promoted": true,
+  "context": "RCA standard §2.2 and the 8a9d59e close.",
+  "body": "Existing RCA stop test §2.2 fails generated code, plans, and candidates that have a named producer. It does not fail a candidate that names a real process (the occupancy landmine) whose operating mechanism is still local recovery of a remaining global loop (the named completeness list). That is how the first occupancy RCA passed the stop test while staying inside (a) calculate skip (b) catch the miss (c) add that instance to the list (d) calculate again."
+}

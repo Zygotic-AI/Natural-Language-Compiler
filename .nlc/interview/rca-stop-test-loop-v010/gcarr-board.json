@@ -1,0 +1,54 @@
+{
+  "run_id": "rca-stop-test-loop-v010",
+  "items": [
+    {
+      "id": "C1",
+      "kind": "C",
+      "state": "resolved",
+      "from": "Goal-1 Const-1",
+      "text": "Resolved: packet refuse without amending §2.2 is the same class (local recovery of an unoptimized stop-test flow). Plan order is §2.2 then packet."
+    },
+    {
+      "id": "C2",
+      "kind": "C",
+      "state": "resolved",
+      "from": "Goal-1 DK-2",
+      "text": "Resolved: do not invent a second org-wide ‘optimize global before local’ standard in this change. Bind both named principles on RCA stop test §2.2. FEATURES: update the existing v0.10.0 /rca constructed chain row, not a new feature."
+    },
+    {
+      "id": "A1",
+      "kind": "A",
+      "state": "resolved",
+      "from": "Goal-1 Const-3",
+      "text": "Resolved Assumption: merge into in-flight release/v0.10.0 as patch-class work on that tag. Not v0.11.0. Operator did not name a different tag."
+    },
+    {
+      "id": "A2",
+      "kind": "A",
+      "state": "resolved",
+      "from": "DK-2",
+      "text": "Resolved: no new ADR unless bind finds a contract fork. Home is ADR 0025 plus RCA standard §2.2 plus rule NLC-0025-04 on validate-rca-packet."
+    },
+    {
+      "id": "R1",
+      "kind": "R",
+      "state": "resolved",
+      "from": "Const-2 DK-1",
+      "text": "Resolved/mitigated: refuse skip-list growth (add a member, retire only previous membership) not first creation of a landmine. Occupancy recut that retires the named-list law stays MET."
+    },
+    {
+      "id": "R2",
+      "kind": "R",
+      "state": "resolved",
+      "from": "Const-3",
+      "text": "Resolved: remanifest once after all members written; Sign this last. Accepted by merging into this tag."
+    },
+    {
+      "id": "G1",
+      "kind": "G",
+      "state": "withdrawn",
+      "from": "Goal-1",
+      "text": "Withdrawn. Outcome is named: execute the RCA stop-test amendment, then the packet gate, into v0.10.0."
+    }
+  ]
+}

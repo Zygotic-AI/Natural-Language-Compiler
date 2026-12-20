@@ -1,0 +1,27 @@
+{
+  "schema": "nlc-emit-manifest/v0",
+  "emit_id": "release-front-door-skill",
+  "action_id": "a-s2",
+  "artifact_path": ".agents/skills/release/SKILL.md",
+  "bound_adr_ids": ["0039", "0044", "0048", "0054", "0055", "0061", "0108"],
+  "audit": {
+    "status": "pass",
+    "path": ".nlc/pipeline/release-front-door/audits/skill.json"
+  },
+  "gate": {
+    "default": "closed",
+    "status": "pass"
+  },
+  "d_list": [],
+  "decision_trace": [
+    "job 1 then job 2",
+    "detect, confirm, then more work or merge-and-tag",
+    "0061 checklist unchanged",
+    "D-list none"
+  ],
+  "thought_anchors": [
+    "tag not stamp",
+    "Goal-1 proven on this line"
+  ],
+  "unused": "na"
+}

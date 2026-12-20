@@ -1,0 +1,353 @@
+{
+  "schema": 1,
+  "id": "release-front-door",
+  "label": "Goal-2 /release front door then this line",
+  "charter_class": "C",
+  "version_class": "minor",
+  "target_semver": "0.10.0",
+  "tier": "T2",
+  "multi_step": true,
+  "hub": true,
+  "adopters": false,
+  "planit_skill_path": ".agents/skills/planit/SKILL.md",
+  "planit_skill_sha256": "d7bc3846cd8f69bf34f527e6b330a56b2f4adeb5d9efc7b2fb63d26dadd39f0c",
+  "ssot_leaf_ids": [
+    "release-skill-front-door",
+    "features-release-front-door",
+    "goal-1-proven"
+  ],
+  "ssot_exit_status": "plan-audit-pass-release-front-door",
+  "out_of_scope": [
+    "Cutting a second line that disrupts an in-flight one",
+    "Goal-3 free-prompt intercept",
+    "Hand-edit live published skill bytes before staged copy",
+    "Tag or merge to main during job 1",
+    "Invent a conflict between sitting on release/v0.10.0 and the /release process"
+  ],
+  "bindings": {
+    "adrs_in_force": [
+      "0039",
+      "0044",
+      "0048",
+      "0054",
+      "0055",
+      "0061",
+      "0108"
+    ],
+    "charter": "CHARTER.md §6 class C, §11 prove",
+    "process": "docs/nlc/compiler/PROCESS.md",
+    "operation_verdict": "operation-verdict-standard.md §2",
+    "standing": "change branches → release/<semver> → main → tag that same version; detect, confirm, create if needed, then more work or merge-and-tag"
+  },
+  "control_lifecycle": {
+    "applies": false,
+    "reason": ".agents/skills/release/SKILL.md is not in the self-ref set. Still stage then copy because published skills are not hand-edited."
+  },
+  "applicability": [
+    {
+      "id": "CHARTER",
+      "applies": true,
+      "note": "class C procedure into the existing /release skill"
+    },
+    {
+      "id": "ADR-0061",
+      "applies": true,
+      "note": "checklist once on the line; version from branch name; first item names open milestone issues; do not rewrite"
+    },
+    {
+      "id": "ADR-0044",
+      "applies": true,
+      "note": "land on release/v*, not main, until merge-and-tag"
+    },
+    {
+      "id": "ADR-0048",
+      "applies": true,
+      "note": "./release remains the executable; skill is the front door"
+    },
+    {
+      "id": "ADR-0054-0055",
+      "applies": true,
+      "note": "stage then copy published skill bytes"
+    },
+    {
+      "id": "ADR-0108",
+      "applies": true,
+      "note": "Goal MD, GCARR, D-list on produce; Goal-2 is this execute"
+    },
+    {
+      "id": "CONTROL-LIFECYCLE",
+      "applies": false,
+      "note": "release skill is not a self-ref verifier"
+    },
+    {
+      "id": "GATE-STD",
+      "applies": true,
+      "note": "skill Gate default-closed; confirm before validate/sign/main/tag"
+    }
+  ],
+  "touch_list": [
+    {
+      "path": "staging/release-front-door/.agents/skills/release/SKILL.md",
+      "kind": "skill",
+      "gate": "default-closed Gate; blocking: detect, confirm version, then more-work or merge-and-tag; no validate/sign/main/tag before confirm"
+    },
+    {
+      "path": ".agents/skills/release/SKILL.md",
+      "kind": "skill",
+      "gate": "bytes match staged copy after gate; no hand-edit"
+    },
+    {
+      "path": "docs/nlc/FEATURES.md",
+      "kind": "requirement",
+      "gate": "product-features-ssot; this /release change on v0.10.0 thinking list with why"
+    },
+    {
+      "path": ".nlc/goal-registry/Goal-1-interview-gcarr-9a002ec9-e30d-4230-b1df-e629a502b993.md",
+      "kind": "ssot",
+      "gate": "status proven"
+    },
+    {
+      "path": ".nlc/goal-registry/Goal-2-release-front-door-cbacbe8b-9fc9-49ad-b8be-4bdeeadd3dca.md",
+      "kind": "ssot",
+      "gate": "status accepted until job 1 proven"
+    },
+    {
+      "path": ".nlc/pipeline/release-front-door/no-adr-reason.md",
+      "kind": "ssot",
+      "gate": "no new ADR unless execute finds a new decision"
+    },
+    {
+      "path": "TODO",
+      "kind": "ssot",
+      "gate": "Goal-1 prove row closed; RCA-V010-TAG-FROM-LINE implemented by this front door"
+    }
+  ],
+  "d_list": [],
+  "d_hunt": "none. Goal-1 is already on origin/release/v0.10.0 and is proven on this branch. Goal-2 does not depend-on Goal-1.",
+  "jobs": [
+    "job 1: change how /release behaves",
+    "job 2: run that /release on this line"
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "kind": "goal",
+      "job": 1,
+      "work_item": "Goal-1 is proven on this branch (status proven; already on origin/release/v0.10.0)",
+      "leaf": "inline",
+      "stop_predicate": "Goal-1 MD status is proven; branch contains PR #191; python3 tools/fitness-goal-md.py RESULT:MET",
+      "audit_hook": "ADR 0108"
+    },
+    {
+      "id": "s2",
+      "kind": "goal",
+      "job": 1,
+      "work_item": "Stage /release: on invoke, detect in-flight release/v*, confirm that version, create the line if needed, then ask more work on this line or merge to main and tag that same version. Pause after create is allowed.",
+      "leaf": "bbp-proposer",
+      "stop_predicate": "staging/release-front-door/.agents/skills/release/SKILL.md Gate names detect, confirm, create-if-needed, more-work vs merge-and-tag; pause after create allowed; existing ./release validate|sign|main|tag only on merge-and-tag after confirm",
+      "audit_hook": "GATE-STD skill"
+    },
+    {
+      "id": "s3",
+      "kind": "rule",
+      "job": 1,
+      "work_item": "Do not hand-edit live published skill bytes; copy staged /release after gate",
+      "leaf": "bbp-proposer",
+      "stop_predicate": "live .agents/skills/release/SKILL.md bytes equal the staged copy; no live edit before that copy",
+      "audit_hook": "ADR 0054 ADR 0055"
+    },
+    {
+      "id": "s4",
+      "kind": "rule",
+      "job": 1,
+      "work_item": "Leave the existing checklist as-is once you are on the line (version from the branch name; first item names open milestone issues). No new ADR unless execute finds a new decision.",
+      "leaf": "bbp-recorder",
+      "stop_predicate": "adrs/0061-release-in-seven-steps.md unchanged for those two rules; .nlc/pipeline/release-front-door/no-adr-reason.md exists",
+      "audit_hook": "ADR 0061"
+    },
+    {
+      "id": "s5",
+      "kind": "requirement",
+      "job": 1,
+      "work_item": "FEATURES: put this /release change on the v0.10.0 thinking list with why",
+      "leaf": "bbp-proposer",
+      "stop_predicate": "docs/nlc/FEATURES.md names the /release detect-confirm-A/B front door on the v0.10.0 line with why in the same change",
+      "audit_hook": "product-features-ssot"
+    },
+    {
+      "id": "s6",
+      "kind": "rule",
+      "job": 1,
+      "work_item": "Check: /release that skips confirm must not run validate, sign, main, or tag",
+      "leaf": "inline",
+      "stop_predicate": "landmine or skill Gate: skipping confirm is FAIL; validate/sign/main/tag not started",
+      "audit_hook": "landmine"
+    },
+    {
+      "id": "s7",
+      "kind": "boundary",
+      "job": 1,
+      "work_item": "Land on origin/release/v0.10.0, not main",
+      "leaf": "inline",
+      "stop_predicate": "working branch parent is origin/release/v0.10.0; no PR base main",
+      "audit_hook": "ADR 0044"
+    },
+    {
+      "id": "s8",
+      "kind": "rule",
+      "job": 1,
+      "work_item": "Pipeline wire and prove (python3 tools/ci_fitness.py)",
+      "leaf": "bbp-confirmer",
+      "stop_predicate": "python3 tools/nlc-pipeline-wire.py PASS then python3 tools/ci_fitness.py prints CI:MET exit 0",
+      "audit_hook": "PLANIT 7"
+    },
+    {
+      "id": "s9",
+      "kind": "goal",
+      "job": 2,
+      "work_item": "Invoke /release on this line",
+      "leaf": "release",
+      "stop_predicate": "job 1 proven; /release invoked on a tree that contains the new skill",
+      "audit_hook": "job-order"
+    },
+    {
+      "id": "s10",
+      "kind": "boundary",
+      "job": 2,
+      "work_item": "Confirm version 0.10.0",
+      "leaf": "release",
+      "stop_predicate": "human confirms 0.10.0 as the in-flight line (detect already saw release/v0.10.0)",
+      "audit_hook": "Const-1"
+    },
+    {
+      "id": "s11",
+      "kind": "rule",
+      "job": 2,
+      "work_item": "If we tag v0.10.0, each milestone item for that version has to be advanced first; otherwise more work on this line",
+      "leaf": "release",
+      "stop_predicate": "merge-and-tag chosen only when every Planit Sharpening - v0.10.0 milestone issue is advanced; else path is more work",
+      "audit_hook": "ADR 0061 item 1"
+    },
+    {
+      "id": "s12",
+      "kind": "goal",
+      "job": 2,
+      "work_item": "Only after that: validate, sign, main, tag that same version",
+      "leaf": "release",
+      "stop_predicate": "./release validate, sign, main, tag run only after s10 and s11 pass; tag name matches the confirmed version",
+      "audit_hook": "ADR 0048"
+    },
+    {
+      "id": "s13",
+      "kind": "rule",
+      "work_item": "skip: cutting a second line that disrupts an in-flight one",
+      "leaf": "skip",
+      "stop_predicate": "skip: parked edge; not this execute",
+      "audit_hook": "scope"
+    },
+    {
+      "id": "s14",
+      "kind": "goal",
+      "work_item": "skip: Goal-3 free-prompt intercept",
+      "leaf": "skip",
+      "stop_predicate": "skip: not this execute",
+      "audit_hook": "scope"
+    }
+  ],
+  "execute_order": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6",
+    "s7",
+    "s8",
+    "s9",
+    "s10",
+    "s11",
+    "s12"
+  ],
+  "skips": [
+    "s13",
+    "s14"
+  ],
+  "gate_shapes": {
+    "plan": "each step stop_predicate decidable PASS/FAIL with cited evidence",
+    "skill": "default-closed Gate; blocking criteria true/false; Done signals objective",
+    "fitness": "RESULT:MET / NOT_MET",
+    "prove": "CI:MET"
+  },
+  "actions": [
+    {
+      "id": "a-s1",
+      "plan_step_id": "s1",
+      "description": "Goal-1 is proven on this branch (status proven; already on origin/release/v0.10.0)"
+    },
+    {
+      "id": "a-s2",
+      "plan_step_id": "s2",
+      "description": "Stage /release: on invoke, detect in-flight release/v*, confirm that version, create the line if needed, then ask more work on this line or merge to main and tag that same version. Pause after create is allowed."
+    },
+    {
+      "id": "a-s3",
+      "plan_step_id": "s3",
+      "description": "Do not hand-edit live published skill bytes; copy staged /release after gate"
+    },
+    {
+      "id": "a-s4",
+      "plan_step_id": "s4",
+      "description": "Leave the existing checklist as-is once you are on the line (version from the branch name; first item names open milestone issues). No new ADR unless execute finds a new decision."
+    },
+    {
+      "id": "a-s5",
+      "plan_step_id": "s5",
+      "description": "FEATURES: put this /release change on the v0.10.0 thinking list with why"
+    },
+    {
+      "id": "a-s6",
+      "plan_step_id": "s6",
+      "description": "Check: /release that skips confirm must not run validate, sign, main, or tag"
+    },
+    {
+      "id": "a-s7",
+      "plan_step_id": "s7",
+      "description": "Land on origin/release/v0.10.0, not main"
+    },
+    {
+      "id": "a-s8",
+      "plan_step_id": "s8",
+      "description": "Pipeline wire and prove (python3 tools/ci_fitness.py)"
+    },
+    {
+      "id": "a-s9",
+      "plan_step_id": "s9",
+      "description": "Invoke /release on this line"
+    },
+    {
+      "id": "a-s10",
+      "plan_step_id": "s10",
+      "description": "Confirm version 0.10.0"
+    },
+    {
+      "id": "a-s11",
+      "plan_step_id": "s11",
+      "description": "If we tag v0.10.0, each milestone item for that version has to be advanced first; otherwise more work on this line"
+    },
+    {
+      "id": "a-s12",
+      "plan_step_id": "s12",
+      "description": "Only after that: validate, sign, main, tag that same version"
+    },
+    {
+      "id": "a-s13",
+      "plan_step_id": "s13",
+      "description": "skip: cutting a second line that disrupts an in-flight one"
+    },
+    {
+      "id": "a-s14",
+      "plan_step_id": "s14",
+      "description": "skip: Goal-3 free-prompt intercept"
+    }
+  ]
+}

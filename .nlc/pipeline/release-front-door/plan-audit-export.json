@@ -1,0 +1,75 @@
+{
+  "producer_role": "bbp-proposer",
+  "adversarial_auditor_role": "bbp-reviewer",
+  "verdict": "PASS",
+  "ssot_leaf_ids": [
+    "release-skill-front-door",
+    "features-release-front-door",
+    "goal-1-proven"
+  ],
+  "ssot_exit_status": "plan-audit-pass-release-front-door",
+  "quality_snapshot": {
+    "opportunities": 8,
+    "ops": 8,
+    "defects": 0,
+    "quality": 1.0
+  },
+  "findings": [
+    {
+      "id": "GATE-STD",
+      "result": "PASS",
+      "cite": "P3",
+      "note": "Staged /release skill gets a default-closed Gate: detect, confirm version, then more-work or merge-and-tag. Skipping confirm must not run validate, sign, main, or tag. FEATURES and Goal MD have named gates."
+    },
+    {
+      "id": "CONTROL-LIFECYCLE",
+      "result": "PASS",
+      "cite": "ADR 0055",
+      "note": "release SKILL.md is not in the self-ref set. Plan still stages then copies because published skills are not hand-edited. No verifier lifecycle walkthrough required."
+    },
+    {
+      "id": "no-fake-conflict",
+      "result": "PASS",
+      "cite": "Const-1",
+      "note": "C1 withdrawn. Plan does not invent a fight between sitting on release/v0.10.0 and the /release process. Detect, confirm, then more work or merge-and-tag is one process."
+    },
+    {
+      "id": "job-order",
+      "result": "PASS",
+      "cite": "A1",
+      "note": "execute_order is job 1 (s1–s8) then job 2 (s9–s12). Job 2 does not run until job 1 is proven. Tag/main are not in job 1."
+    },
+    {
+      "id": "goal-1-on-this-line",
+      "result": "PASS",
+      "cite": "G1 ADR 0108",
+      "note": "Goal-1 is already on origin/release/v0.10.0. Plan proves it here. D-list is []. Goal-2 does not depend-on Goal-1."
+    },
+    {
+      "id": "tag-semver",
+      "result": "PASS",
+      "cite": "R1 ADR 0061",
+      "note": "If we tag v0.10.0, each milestone item for that version has to be advanced first (s11). Version is the confirmed release/v* line. No extra naming. 0061 checklist is not rewritten."
+    },
+    {
+      "id": "charter-class-C",
+      "result": "PASS",
+      "cite": "CHARTER.md §6",
+      "note": "Compiles the standing /release flow into the skill. No CHARTER.md rule edit. No new noun or verb. Recorder: no ADR unless execute finds a new decision."
+    },
+    {
+      "id": "landing-line",
+      "result": "PASS",
+      "cite": "ADR 0044",
+      "note": "Job 1 lands on origin/release/v0.10.0. No PR to main. s13 s14 skip with reason."
+    }
+  ],
+  "evidence": [
+    ".nlc/pipeline/release-front-door/plan.json",
+    ".nlc/pipeline/release-front-door/d-list.json",
+    ".nlc/goal-registry/Goal-1-interview-gcarr-9a002ec9-e30d-4230-b1df-e629a502b993.md",
+    ".nlc/goal-registry/Goal-2-release-front-door-cbacbe8b-9fc9-49ad-b8be-4bdeeadd3dca.md",
+    "adrs/0061-release-in-seven-steps.md",
+    ".agents/skills/release/SKILL.md"
+  ]
+}

@@ -184,7 +184,40 @@
     ".nlc/goal-registry/Goal-1-interview-gcarr-9a002ec9-e30d-4230-b1df-e629a502b993.md": [
       "gate_set_manifest"
     ],
+    ".nlc/goal-registry/Goal-2-release-front-door-cbacbe8b-9fc9-49ad-b8be-4bdeeadd3dca.md": [
+      "gate_set_manifest"
+    ],
     ".nlc/hooks.example.json": [
+      "gate_set_manifest"
+    ],
+    ".nlc/interview/release-front-door/Const-1.json": [
+      "gate_set_manifest"
+    ],
+    ".nlc/interview/release-front-door/Const-2.json": [
+      "gate_set_manifest"
+    ],
+    ".nlc/interview/release-front-door/DK-1.json": [
+      "gate_set_manifest"
+    ],
+    ".nlc/interview/release-front-door/F-1.json": [
+      "gate_set_manifest"
+    ],
+    ".nlc/interview/release-front-door/F-2.json": [
+      "gate_set_manifest"
+    ],
+    ".nlc/interview/release-front-door/F-3.json": [
+      "gate_set_manifest"
+    ],
+    ".nlc/interview/release-front-door/F-4.json": [
+      "gate_set_manifest"
+    ],
+    ".nlc/interview/release-front-door/Goal-1.json": [
+      "gate_set_manifest"
+    ],
+    ".nlc/interview/release-front-door/Goal-2.json": [
+      "gate_set_manifest"
+    ],
+    ".nlc/interview/release-front-door/gcarr-board.json": [
       "gate_set_manifest"
     ],
     ".nlc/pipeline/doctor-lock-remediation/action-gates.json": [
@@ -245,6 +278,33 @@
       "gate_set_manifest"
     ],
     ".nlc/pipeline/rca-skill-upgrade/plan.json": [
+      "gate_set_manifest"
+    ],
+    ".nlc/pipeline/release-front-door/action-gates.json": [
+      "gate_set_manifest"
+    ],
+    ".nlc/pipeline/release-front-door/audit.json": [
+      "gate_set_manifest"
+    ],
+    ".nlc/pipeline/release-front-door/audits/skill.json": [
+      "gate_set_manifest"
+    ],
+    ".nlc/pipeline/release-front-door/d-list.json": [
+      "gate_set_manifest"
+    ],
+    ".nlc/pipeline/release-front-door/emit-manifest.json": [
+      "gate_set_manifest"
+    ],
+    ".nlc/pipeline/release-front-door/execution-audit.json": [
+      "gate_set_manifest"
+    ],
+    ".nlc/pipeline/release-front-door/no-adr-reason.md": [
+      "gate_set_manifest"
+    ],
+    ".nlc/pipeline/release-front-door/plan-audit-export.json": [
+      "gate_set_manifest"
+    ],
+    ".nlc/pipeline/release-front-door/plan.json": [
       "gate_set_manifest"
     ],
     ".nlc/plan-audit.json": [
@@ -2851,6 +2911,9 @@
     "tools/assert-releasable-home-invariant-passes.py": [
       "gate_set_manifest"
     ],
+    "tools/assert-release-front-door-skip-confirm-fails.py": [
+      "gate_set_manifest"
+    ],
     "tools/assert-release-not-on-release-branch-fails.py": [
       "gate_set_manifest"
     ],
@@ -3539,6 +3602,9 @@
       "gate_set_manifest"
     ],
     "tools/fitness-releasable-gate-ssot.py": [
+      "gate_set_manifest"
+    ],
+    "tools/fitness-release-front-door.py": [
       "gate_set_manifest"
     ],
     "tools/fitness-release-readiness.py": [
@@ -11396,6 +11462,12 @@
       "gate_set_manifest"
     ],
     "tools/nouns/release_bump/schemas/verbs.schema.json": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/release_front_door/__init__.py": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/release_front_door/release_front_door.py": [
       "gate_set_manifest"
     ],
     "tools/nouns/release_notes/README.md": [

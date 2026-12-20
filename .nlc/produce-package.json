@@ -82,7 +82,7 @@
     {
       "gate_id": "ci_fitness",
       "outcome": "PASS",
-      "timestamp": "2026-12-19T23:30:00Z",
+      "timestamp": "2026-12-20T03:25:00Z",
       "evidence_path": "tools/ci_fitness.py"
     }
   ],
@@ -105,9 +105,12 @@
     "packet-receipt-integrate",
     "upgrade-midflight-refuse",
     "interview-planit-skills-staging",
-    "features-143-v010"
+    "features-143-v010",
+    "release-skill-front-door",
+    "features-release-front-door",
+    "goal-1-proven"
   ],
-  "ssot_exit_status": "Goal-1 prove CI:MET; ADR 0108 Proposed; skills staged not live-copied pending signed activate; unsigned remanifest incomplete; C1-C11 property leaves remain",
+  "ssot_exit_status": "Goal-2 /release front door CI:MET; job 2 more work on release/v0.10.0 (milestone 7 open); unsigned remanifest incomplete for ship; C1-C11 property leaves remain",
   "quality_snapshot": {
     "opportunities": 12,
     "ops": 12,

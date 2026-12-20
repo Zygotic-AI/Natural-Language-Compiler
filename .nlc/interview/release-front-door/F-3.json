@@ -1,0 +1,8 @@
+{
+  "id": "F-3",
+  "kind": "fact",
+  "keep": true,
+  "context": "docs/rca/2026-12-19-release-line-is-not-a-tag-decision.md on this line.",
+  "body": "Open RCA: the one thing is a refuse at the start of hub /release. Until the human names the version to tag, or that version's listed done-when is complete, the procedure must not treat any version as the one we are tagging. An existing release/v0.10.0 branch and Cloud preferred PR base do not count as naming the version.",
+  "promoted": false
+}

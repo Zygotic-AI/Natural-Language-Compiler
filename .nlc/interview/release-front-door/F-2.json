@@ -1,0 +1,8 @@
+{
+  "id": "F-2",
+  "kind": "fact",
+  "keep": true,
+  "context": "GitHub milestone 1, fetched this Planit run.",
+  "body": "Milestone title Planit Sharpening - v0.10.0. 7 open, 0 closed. Master issue #142. ADR 0061 item 1 fails while any of those issues are open.",
+  "promoted": false
+}

@@ -1,0 +1,5 @@
+{
+  "status": "pass",
+  "artifact": ".agents/skills/release/SKILL.md",
+  "gate": "python3 tools/fitness-release-front-door.py RESULT:MET; python3 tools/assert-release-front-door-skip-confirm-fails.py ASSERT:PASS; python3 tools/nlc-skill-author-check.py --root .agents/skills SKILL_AUTHOR:MET"
+}

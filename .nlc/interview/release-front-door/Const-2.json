@@ -1,0 +1,8 @@
+{
+  "id": "Const-2",
+  "kind": "requirement",
+  "keep": true,
+  "context": "Standing published-skill preference and ADR 0055.",
+  "body": "Published NLC skills are not hand-edited. Skill bytes change only under Planit: staging, identity/hash/gates, then copy into .agents/skills/.",
+  "promoted": false
+}

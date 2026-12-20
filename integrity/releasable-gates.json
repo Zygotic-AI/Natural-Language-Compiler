@@ -78,7 +78,8 @@
     "fitness-charter-r-id-adr.py",
     "fitness-lifecycle-state-headers.py",
     "fitness-type-dependency.py",
-    "fitness-release-readiness.py"
+    "fitness-release-readiness.py",
+    "fitness-release-front-door.py"
   ],
   "gates": {
     "pipeline-blockers": {

@@ -1,0 +1,26 @@
+{
+  "applicable_adrs": [
+    "0010",
+    "0024",
+    "0030",
+    "0039",
+    "0044",
+    "0048",
+    "0054",
+    "0055",
+    "0061",
+    "0108"
+  ],
+  "bindings": [
+    {"adr_id": "0108", "action_id": "a-s1"},
+    {"adr_id": "0039", "action_id": "a-s2"},
+    {"adr_id": "0048", "action_id": "a-s2"},
+    {"adr_id": "0061", "action_id": "a-s2"},
+    {"adr_id": "0054", "action_id": "a-s3"},
+    {"adr_id": "0055", "action_id": "a-s3"},
+    {"adr_id": "0044", "action_id": "a-s7"},
+    {"adr_id": "0010", "action_id": "a-s6"},
+    {"adr_id": "0024", "action_id": "a-s8"},
+    {"adr_id": "0030", "action_id": "a-s8"}
+  ]
+}

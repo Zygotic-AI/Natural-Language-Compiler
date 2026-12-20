@@ -1,0 +1,8 @@
+{
+  "id": "F-1",
+  "kind": "fact",
+  "keep": true,
+  "context": "This repo, 2026-12-20.",
+  "body": "origin/release/v0.10.0 exists. Tip 489a489. Session PRs #190 #181 #191 #192 are merged into that line. No open PRs against it.",
+  "promoted": false
+}

@@ -1,0 +1,8 @@
+{
+  "id": "Const-1",
+  "kind": "requirement",
+  "keep": true,
+  "context": "Standing hub /release preference (2026-12-19).",
+  "body": "Full flow is change branches then release/<semver> then main then tag that same semver. On invoke, detect in-flight release/v*, confirm (includes semver), create if needed, then ask: more work on this line, or merge-and-ship (path A/B). Pause after create is allowed, not required. Cutting a second line that disrupts an in-flight one is an edge case to design when it happens.",
+  "promoted": false
+}

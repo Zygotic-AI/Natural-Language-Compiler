@@ -17,7 +17,7 @@ See [ADR 0029](0029-adr-lineage-active-set-and-bind-snapshot.md).
 | 0009 | Primitives are interior functions | active | L-0009 |
 | 0010 | Gate immediately after every generate | active | L-0010 |
 | 0011 | NLC product naming (compiler vs compiled system) | active | L-0011 |
-| 0012 | Halt on constraint conflict; overrides file; notes follow | active | L-0012 |
+| 0012 | Halt when a binding constraint is not uniquely resolved | active | L-0012 |
 | 0013 | Requirements checked at entry; list all missing | active | L-0013 |
 | 0014 | Semver upgrade chain; explicit noop migrations | active | L-0014 |
 | 0015 | Version store, lock file, tarball install | active | L-0015 |

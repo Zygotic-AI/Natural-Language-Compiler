@@ -1,5 +1,9 @@
 # Root cause analysis (RCA) standard
 
+Implements: rca-depth
+
+**Depth** is ADR 0025 (`adrs/0025-belief-no-blame-climb.md` in this hub): climb a constructed producer chain to the terminal producer within our control, stop at the NLC repo boundary, then the (a)/(b)/(c) offer. This file is how to run an RCA, not a second owner of depth.
+
 Normative rules for finding **one preventive change** after a failure — in **this vault**, in **consumer repositories**, and in **agent sessions** compiled from vault prompts and skills.
 
 **Invocation:** [`../SKILL.md`](../SKILL.md) (`/rca`). This file is the SSOT. Do not keep a second procedure under Planit.

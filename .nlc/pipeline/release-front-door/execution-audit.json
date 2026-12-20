@@ -1,0 +1,73 @@
+{
+  "producer_role": "bbp-proposer",
+  "adversarial_auditor_role": "bbp-reviewer",
+  "verdict": "PASS",
+  "ssot_leaf_ids": [
+    "release-skill-front-door",
+    "features-release-front-door",
+    "goal-1-proven"
+  ],
+  "ssot_exit_status": "execution-audit-pass-release-front-door-ci-met-more-work",
+  "quality_snapshot": {
+    "opportunities": 8,
+    "ops": 8,
+    "defects": 0,
+    "quality": 1.0
+  },
+  "findings": [
+    {
+      "id": "GATE-STD",
+      "result": "PASS",
+      "cite": "P3",
+      "note": ".agents/skills/release/SKILL.md Gate default-closed. python3 tools/fitness-release-front-door.py RESULT:MET. python3 tools/assert-release-front-door-skip-confirm-fails.py ASSERT:PASS. python3 tools/ci_fitness.py CI:MET."
+    },
+    {
+      "id": "CONTROL-LIFECYCLE",
+      "result": "PASS",
+      "cite": "ADR 0055",
+      "note": "release SKILL.md is not self-ref. Staged then copied. Install hashes moved in the same change. Unsigned gate-set remanifest is incomplete for ship."
+    },
+    {
+      "id": "job-order",
+      "result": "PASS",
+      "cite": "A1",
+      "note": "Job 1 generated and proven before job 2 invoke."
+    },
+    {
+      "id": "no-fake-conflict",
+      "result": "PASS",
+      "cite": "Const-1",
+      "note": "Detect origin/release/v0.10.0, confirm 0.10.0, more work. Sitting on the line is not a second story."
+    },
+    {
+      "id": "goal-1-on-this-line",
+      "result": "PASS",
+      "cite": "G1",
+      "note": "Goal-1 remains proven. Not reopened."
+    },
+    {
+      "id": "tag-semver",
+      "result": "PASS",
+      "cite": "R1 ADR 0061",
+      "note": "Milestone Planit Sharpening - v0.10.0 is 7 open, 0 closed. Merge-and-tag not chosen. validate/sign/main/tag not run."
+    },
+    {
+      "id": "charter-class-C",
+      "result": "PASS",
+      "cite": "CHARTER.md §6",
+      "note": "No new ADR. 0061 checklist unchanged."
+    },
+    {
+      "id": "landing-line",
+      "result": "PASS",
+      "cite": "ADR 0044",
+      "note": "PR base origin/release/v0.10.0. No PR to main."
+    }
+  ],
+  "evidence": [
+    "python3 tools/ci_fitness.py → CI:MET",
+    "PIPELINE:ALL_MET",
+    "origin/release/v0.10.0",
+    "GitHub milestone 1 open_issues=7"
+  ]
+}

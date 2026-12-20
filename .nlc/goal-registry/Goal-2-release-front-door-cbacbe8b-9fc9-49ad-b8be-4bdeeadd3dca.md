@@ -2,7 +2,7 @@
 guid: cbacbe8b-9fc9-49ad-b8be-4bdeeadd3dca
 n: 2
 slug: release-front-door
-status: accepted
+status: proven
 depends-on: []
 ---
 

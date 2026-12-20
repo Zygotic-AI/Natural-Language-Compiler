@@ -92,7 +92,7 @@ The public site (naturallanguagecoding.ai / naturallanguagecompiler.ai) uses the
 | Install doctor | `./nlc doctor` / `doctor fix` check skills in the lock’s install place (the repo after a local pin, the home folder after a global pin) and repair that same scope. An unreadable lock is a refuse, not a home-folder check. | Repair without re-reading the README. A local pin that still greets “skills missing” because doctor looked in `~/.agents/skills` is a false FAIL. |
 | Retry idempotency checks | Fail when a retry would double-apply | Fitness, not a dashboard feature. |
 | Quality as ops vs defects | Each gate is pass or fail | No partial scores. |
-| RCA packet | Record the process miss, not a person | Climb upstream. |
+| RCA packet | Record the process miss, not a person | Climb upstream. The packet already ships. Slash `/rca` and a constructed producer-chain stop test are the next tag of this same job (thinking list), not a second feature. |
 | TypeScript adapter specimen | Teaching example only | Not “we convert languages.” |
 | Adopter CI template | `nlc-init` writes a verify workflow | PRs run `./nlc verify`. |
 
@@ -273,7 +273,9 @@ Different knobs (do not mash them):
 
 ### Also on the thinking list (not sequenced into 1–13)
 
-**None currently.** Planet tenets, model-call accounting, run-level observability, RCA/producer manifests, call envelopes, NLC-only routing, and dirty predicates on `/release` were promoted into Upcoming 3–7 / item 5 per Stage E acceptance (2026-11-14). Add new unsequenced wants here when they appear; do not leave them only in a draft file.
+**`/rca` and constructed producer chain.** RCA already records a process miss (Released). Agents still stop at the emit, or at a plan that a compiler wrote. `/rca` loads the standard; the packet gate refuses a fix that names a non-terminal output. Why this before a new Upcoming number: it is the same job as the Released RCA packet, not a thirteenth product slice. The chain is built from this failure’s evidence; Planit → plan → emit is an example, not the procedure.
+
+Planet tenets, model-call accounting, run-level observability, RCA/producer manifests, call envelopes, NLC-only routing, and dirty predicates on `/release` were promoted into Upcoming 3–7 / item 5 per Stage E acceptance (2026-11-14). Add new unsequenced wants here when they appear; do not leave them only in a draft file.
 
 ---
 

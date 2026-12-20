@@ -1,0 +1,25 @@
+{
+  "schema": "nlc-emit-manifest/v0",
+  "emit_id": "rca-skill-upgrade-e8",
+  "action_id": "a8",
+  "artifact_path": "tools/nouns/validate_rca_packet/validate_rca_packet.py",
+  "bound_adr_ids": ["0025"],
+  "audit": {
+    "status": "pass",
+    "path": ".nlc/pipeline/rca-skill-upgrade/audit.json"
+  },
+  "gate": {
+    "default": "closed",
+    "status": "pass"
+  },
+  "d_list": [],
+  "decision_trace": [
+    "producer_chain required on or after 2026-12-19",
+    "fix.adds must name terminal producer"
+  ],
+  "thought_anchors": [
+    "constructed chain",
+    "known-bad kb3"
+  ],
+  "unused": "na"
+}

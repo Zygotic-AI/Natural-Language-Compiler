@@ -138,6 +138,16 @@
     ".agents/skills/planit/references/vault-pull-request-review-standard.md": [
       "gate_set_manifest"
     ],
+    ".agents/skills/rca/SKILL.md": [
+      "gate_set_manifest",
+      "install_hash"
+    ],
+    ".agents/skills/rca/references/rca-record-TEMPLATE.md": [
+      "gate_set_manifest"
+    ],
+    ".agents/skills/rca/references/root-cause-analysis-standard.md": [
+      "gate_set_manifest"
+    ],
     ".agents/skills/release/SKILL.md": [
       "gate_set_manifest",
       "install_hash"
@@ -214,6 +224,27 @@
       "gate_set_manifest"
     ],
     ".nlc/pipeline/interview-gcarr-goal1/plan.json": [
+      "gate_set_manifest"
+    ],
+    ".nlc/pipeline/rca-skill-upgrade/action-gates.json": [
+      "gate_set_manifest"
+    ],
+    ".nlc/pipeline/rca-skill-upgrade/audit.json": [
+      "gate_set_manifest"
+    ],
+    ".nlc/pipeline/rca-skill-upgrade/d-list.json": [
+      "gate_set_manifest"
+    ],
+    ".nlc/pipeline/rca-skill-upgrade/emit-manifest.json": [
+      "gate_set_manifest"
+    ],
+    ".nlc/pipeline/rca-skill-upgrade/no-adr-reason.md": [
+      "gate_set_manifest"
+    ],
+    ".nlc/pipeline/rca-skill-upgrade/plan-audit-export.json": [
+      "gate_set_manifest"
+    ],
+    ".nlc/pipeline/rca-skill-upgrade/plan.json": [
       "gate_set_manifest"
     ],
     ".nlc/plan-audit.json": [
@@ -2806,6 +2837,9 @@
       "gate_set_manifest"
     ],
     "tools/assert-rca-packet-blame-fails.py": [
+      "gate_set_manifest"
+    ],
+    "tools/assert-rca-packet-nonterminal-fails.py": [
       "gate_set_manifest"
     ],
     "tools/assert-releasable-failure-without-reproduce-fails.py": [
@@ -6250,6 +6284,24 @@
       "gate_set_manifest"
     ],
     "tools/nouns/assert_rca_packet_blame_fails/schemas/verbs.schema.json": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/assert_rca_packet_nonterminal_fails/README.md": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/assert_rca_packet_nonterminal_fails/__init__.py": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/assert_rca_packet_nonterminal_fails/adjectives.txt": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/assert_rca_packet_nonterminal_fails/assert_rca_packet_nonterminal_fails.py": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/assert_rca_packet_nonterminal_fails/fields.txt": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/assert_rca_packet_nonterminal_fails/schemas/verbs.schema.json": [
       "gate_set_manifest"
     ],
     "tools/nouns/assert_releasable_failure_without_reproduce_fails/__init__.py": [

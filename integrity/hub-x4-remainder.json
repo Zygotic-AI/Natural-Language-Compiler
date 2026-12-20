@@ -23,7 +23,7 @@
     "emit_path_open": 0,
     "other_or_lib": 0,
     "noun_backed_lib": 66,
-    "noun_backed_assert": 148,
+    "noun_backed_assert": 149,
     "noun_backed_fitness": 135,
     "fitness_only": 0,
     "covered_emit_path": 26
@@ -435,6 +435,10 @@
     },
     {
       "file": "assert-rca-packet-blame-fails.py",
+      "class": "noun-backed-assert"
+    },
+    {
+      "file": "assert-rca-packet-nonterminal-fails.py",
       "class": "noun-backed-assert"
     },
     {
@@ -2193,6 +2197,14 @@
       "path": "tools/nouns/assert_rca_packet_blame_fails/",
       "adapters": [
         "assert-rca-packet-blame-fails.py"
+      ],
+      "fitness": "tools/fitness-hub-x4-noun-pilot.py"
+    },
+    {
+      "noun": "assert_rca_packet_nonterminal_fails",
+      "path": "tools/nouns/assert_rca_packet_nonterminal_fails/",
+      "adapters": [
+        "assert-rca-packet-nonterminal-fails.py"
       ],
       "fitness": "tools/fitness-hub-x4-noun-pilot.py"
     },

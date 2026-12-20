@@ -6,7 +6,7 @@ A non-trivial compile failure is recorded as a process miss, and the fix goes ba
 
 **Paragraph**
 
-When planit fails and the miss is not trivial, the run stops and a packet records which decision, rule, or step was wrong. The packet names the process, and the schema check refuses a packet that blames a person. The flow then returns to the interview or to binding, and generation runs again from the corrected record. The concept graph links the audit to the packet and the packet back to the interview, which is this return path.
+When planit fails and the miss is not trivial, the run stops and `/rca` records which process was wrong. The packet names that process, not a person. The producer chain is built from this failure’s evidence; the gate refuses a fix that names a non-terminal output (the emit, or a plan a compiler wrote). The flow then returns to the interview or to binding, and generation runs again from the corrected record. The concept graph links the audit to the packet and the packet back to the interview, which is this return path.
 
 **Graph**
 

@@ -11,7 +11,7 @@
     {
       "id": "NLC-0025-02",
       "condition": "RCA is performed",
-      "obligation": "Climb as far upstream as you can; stop at the NLC repo boundary; when the next cause is outside this repo, record upstream_offer a, b, or c; name the failed level; fix at or above it, judged against the area's written target, retiring at least what the fix adds unless the owner signs an exception",
+      "obligation": "Climb a constructed producer chain to the terminal producer within our control (not a stored rung list); stop at the NLC repo boundary; when the next cause is outside this repo, record upstream_offer a, b, or c; name the failed level; fix at or above it, judged against the area's written target, retiring at least what the fix adds unless the owner signs an exception; packets recorded on or after 2026-12-19 include producer_chain and fix.adds names the terminal producer",
       "gate": "tools/validate-rca-packet.py"
     },
     {

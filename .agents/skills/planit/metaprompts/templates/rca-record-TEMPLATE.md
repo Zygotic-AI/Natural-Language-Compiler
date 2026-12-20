@@ -1,3 +1,3 @@
 # RCA record template (hub)
 
-Copy sections from `docs/rca/README` instance records and [`root-cause-analysis-standard.md`](../../references/root-cause-analysis-standard.md) §8.
+Moved. Use [`.agents/skills/rca/references/rca-record-TEMPLATE.md`](../../../rca/references/rca-record-TEMPLATE.md) and invoke **`/rca`**.

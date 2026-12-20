@@ -3,19 +3,15 @@
   "adversarial_auditor_role": "bbp-reviewer",
   "verdict": "PASS",
   "ssot_leaf_ids": [
-    "interview-working-set-adr",
-    "goal-md-registry",
-    "gcarr-board",
-    "planit-d-manifest-gate",
-    "packet-receipt-integrate",
-    "upgrade-midflight-refuse",
-    "interview-planit-skills-staging",
-    "features-143-v010"
+    "skill-rca-ssot",
+    "rca-standard-producer-chain",
+    "rca-packet-nonterminal-known-bad",
+    "features-rca-slash-activation"
   ],
-  "ssot_exit_status": "plan-audit-pass-interview-gcarr-goal1",
+  "ssot_exit_status": "plan-audit-pass-rca-skill-upgrade-constructed-climb",
   "quality_snapshot": {
-    "opportunities": 12,
-    "ops": 12,
+    "opportunities": 8,
+    "ops": 8,
     "defects": 0,
     "quality": 1.0
   },
@@ -23,80 +19,49 @@
     {
       "id": "GATE-STD",
       "result": "PASS",
-      "cite": "P3",
-      "note": "Every planned produce names a default-closed gate: schema specimen, RESULT:MET/NOT_MET, skill Gate table, CI:MET."
+      "note": "Planned artifacts: rca SKILL.md with default-closed gate; RCA standard stop test; packet validator known-bad; FEATURES why."
     },
     {
       "id": "CONTROL-LIFECYCLE",
       "result": "PASS",
-      "cite": "ADR 0055",
-      "note": "Planit SKILL.md is self-ref. Candidates under staging/interview-gcarr-goal1/. Live Planit bytes copy only on signed activate. Interview SKILL.md is not a self-ref member. New fitness scripts are not self-ref."
+      "note": "Packet-validator edit is a verifier change. Plan step 7 checks self-ref before edit; known-bad is a packet whose fix targets a non-terminal output. Live edit only if not self-ref."
     },
     {
-      "id": "identity-adr-bind",
+      "id": "SSOT-not-wrapper",
       "result": "PASS",
-      "cite": "ADR 0054 ADR 0055",
-      "note": "Plan prose named 0062 for identity lock. Bind uses 0054 (author contract) and 0055 (staging activate). 0062 remains constraint-stack, not this decision."
+      "note": "Plan rejects wrapping the three-line Planit prompt. SSOT is the standard moved under skills/rca. The prompt is retired as an entry."
+    },
+    {
+      "id": "ladder-not-hardcoded",
+      "result": "PASS",
+      "note": "Producer chain is constructed per defect. Stop test: if the one thing is an output of a producer we control, not done. Planit/code ladder is example only."
     },
     {
       "id": "charter-class-C",
       "result": "PASS",
-      "cite": "CHARTER.md \u00a76",
-      "note": "Process/compiler procedure. Class C may implement without Ratified-by. New ADR stays Proposed until owner signs. Not class A noun/verb."
+      "note": "Compiles existing ADR 0025 climb into the standard, skill, and packet gate. No CHARTER.md rule edit. No new noun or verb."
     },
     {
-      "id": "no-god-noun",
+      "id": "slash-only-in-scope",
       "result": "PASS",
-      "cite": "R2",
-      "note": "Interview folder holds NLC objects. Goal MD is a registry file, not compile emit under goals/. D-list is a produce artifact, not a noun field."
+      "note": "disable-model-invocation true matches /release. Bare 'Rca why' without /rca is out of scope unless AGENTS.md retarget names /rca as the RCA path."
     },
     {
-      "id": "noun-inheritance",
+      "id": "no-pr-to-main",
       "result": "PASS",
-      "cite": "ADR 0008",
-      "note": "No domain/**/*.py in this execute."
+      "note": "This turn is plan only. Execute must not open a GitHub PR whose base is main (ADR 0044 / ADR 0061)."
     },
     {
-      "id": "primitive-io",
+      "id": "history-rca-not-rewritten",
       "result": "PASS",
-      "cite": "ADR 0009",
-      "note": "Fitness and CLI read/write files via existing primitive names. No raw interior I/O in goals."
-    },
-    {
-      "id": "step-disposition",
-      "result": "PASS",
-      "cite": "AWL \u00a74",
-      "note": "s19 s20 s21 skip with reason. Remaining steps have stop predicates."
-    },
-    {
-      "id": "emit-manifest-d",
-      "result": "PASS",
-      "cite": "ADR 0030",
-      "note": "D field is d_list array on emit-manifest v0 plus sidecar d-list.json. Empty array is MET. Missing file is NOT_MET. Existing example manifests updated in the same generate."
-    },
-    {
-      "id": "upgrade-midflight",
-      "result": "PASS",
-      "cite": "ADR 0014 ADR 0018",
-      "note": "Refuse names finish, abandon, migrate. Does not invent a fourth outcome."
-    },
-    {
-      "id": "scope-goal1",
-      "result": "PASS",
-      "cite": "GitHub #143",
-      "note": "Goal-2 /release and Goal-3 Upcoming 7 stay skipped."
-    },
-    {
-      "id": "landing-line",
-      "result": "PASS",
-      "cite": "ADR 0044 ADR 0061",
-      "note": "Branch parent origin/release/v0.10.0. No PR to main."
+      "note": "docs/rca/ historical records stay; live pointers only. docs/rca is provenance excluded from in-force path rewrite."
     }
   ],
   "evidence": [
-    ".nlc/pipeline/interview-gcarr-goal1/plan.json",
-    "adrs/0054-published-skill-author-contract.md",
-    "adrs/0055-staged-activation-of-gate-machinery.md",
-    "CHARTER.md"
+    ".agents/skills/planit/references/root-cause-analysis-standard.md",
+    ".agents/skills/planit/prompts/review/conduct-root-cause-analysis.md",
+    "adrs/0025-belief-no-blame-climb.md",
+    "integrity/schemas/rca-packet.schema.json",
+    "content-types/HOW-TO-ADD.md"
   ]
 }

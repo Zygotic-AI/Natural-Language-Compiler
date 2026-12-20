@@ -1,6 +1,8 @@
 {
   "schema": 1,
   "artifacts": [
+    ".agents/skills/rca/SKILL.md",
+    ".agents/skills/rca/references/root-cause-analysis-standard.md",
     ".nlc/goal-registry/Goal-1-interview-gcarr-9a002ec9-e30d-4230-b1df-e629a502b993.md",
     ".nlc/pipeline/doctor-lock-remediation/emit-manifest.json",
     ".nlc/pipeline/interview-gcarr-goal1/d-list.json",
@@ -37,6 +39,7 @@
     "tools/nouns/nlc_distribution/nlc_distribution.py",
     "tools/nouns/nlc_hub_cli/nlc_hub_cli.py",
     "tools/nouns/planit_d_list/planit_d_list.py",
-    "tools/nouns/preflight/preflight.py"
+    "tools/nouns/preflight/preflight.py",
+    "tools/nouns/validate_rca_packet/validate_rca_packet.py"
   ]
 }

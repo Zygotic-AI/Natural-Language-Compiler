@@ -70,6 +70,20 @@
       "outcome": "PASS",
       "command": "python3 tools/fitness-goal-md.py",
       "at": "2026-12-19T23:10:26Z"
+    },
+    {
+      "artifact": ".agents/skills/rca/SKILL.md",
+      "gate_id": "skill-author",
+      "outcome": "PASS",
+      "command": "python3 tools/nlc-skill-author-check.py --root .agents/skills",
+      "at": "2026-12-19T03:10:07Z"
+    },
+    {
+      "artifact": "tools/nouns/validate_rca_packet/validate_rca_packet.py",
+      "gate_id": "rca-packet",
+      "outcome": "PASS",
+      "command": "python3 tools/fitness-adr-0025-rca-packet.py",
+      "at": "2026-12-19T03:10:07Z"
     }
   ]
 }

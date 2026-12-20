@@ -1,30 +1,31 @@
 {
   "schema": 1,
-  "defect_summary": "After a valid ./release sign that only wrote integrity/checker-digest.sha256.approval.asc, ./release main refused 0061.7 because fitness-planit-identity-evidence compared recorded source_tree_sha256 cec4061d to source_tree_hash bd716583; the Planit hash still included occupancy armor.",
-  "unsuitable_process": "Occupancy completeness landmine (assert-gate-set-manifest-placeholder-sidecar-fails) treated occupancy as complete when hub digest and derive_gate_set_paths did not move, while source_tree_hash still hashed occupancy armor.",
+  "defect_summary": "After a valid ./release sign that only wrote occupancy armor, ./release main refused 0061.7 because Planit source_tree_hash was a second whole-tree digest that still hashed occupancy. Occupancy completeness is a named fingerprint list, so each post-sign gate that invents a hasher becomes the next fail.",
+  "unsuitable_process": "occupancy completeness as a named fingerprint list",
   "climb_steps": [
     "./release main REFUSED 0061.7 CI:FAIL fitness-planit-identity-evidence.",
-    "Recorded source_tree_sha256 did not equal source_tree_hash after sign wrote occupancy armor.",
-    "source_tree_hash hashed occupancy armor because occupancy landmine completeness was hub digest plus derive_gate_set_paths only."
+    "source_tree_hash moved after occupancy write.",
+    "Planit identity uses a second tree-hash primitive that does not skip occupancy because occupancy completeness is a named fingerprint list."
   ],
   "producer_chain": [
     {
       "output": "./release main REFUSED 0061.7 CI:FAIL fitness-planit-identity-evidence",
-      "producer": "recorded source_tree_sha256 != source_tree_hash after sign wrote occupancy armor"
+      "producer": "source_tree_hash moved after occupancy write"
     },
     {
-      "output": "recorded source_tree_sha256 != source_tree_hash after sign wrote occupancy armor",
-      "producer": "source_tree_hash hashes occupancy armor"
+      "output": "source_tree_hash moved after occupancy write",
+      "producer": "Planit identity uses a second tree-hash primitive that does not skip occupancy"
     },
     {
-      "output": "source_tree_hash hashes occupancy armor",
-      "producer": "occupancy landmine completeness = hub digest + derive_gate_set_paths only"
+      "output": "Planit identity uses a second tree-hash primitive that does not skip occupancy",
+      "producer": "occupancy completeness as a named fingerprint list"
     }
   ],
   "repo_touch": {
     "belief": "ADR 0025 — defects name unsuitable process, not agents",
     "adr_ids": [
       "0025",
+      "0050",
       "0057",
       "0061"
     ],
@@ -38,18 +39,18 @@
   },
   "certified_by": "role:producer-session",
   "recorded_at": "2026-12-20",
-  "failed_level": "Codified constraint",
+  "failed_level": "Policy",
   "domain_definition": {
-    "path": "tools/nouns/assert_gate_set_manifest_placeholder_sidecar_fails/assert_gate_set_manifest_placeholder_sidecar_fails.py",
-    "sha256": "4b4d8575533af17086ebd1790a69a20e3d0f54af5852a32ef1c80eb5bfd62ccc"
+    "path": "tools/nouns/gate_set/gate_set.py",
+    "sha256": "108329697ea5750d42f5806192d7acc817e4650c771da6d5c625454851b3910c"
   },
   "fix": {
-    "level": "Codified constraint",
+    "level": "Policy",
     "adds": [
-      "occupancy landmine completeness = hub digest + derive_gate_set_paths only: also require source_tree_hash unchanged when occupancy armor is placed"
+      "occupancy completeness as a named fingerprint list is replaced by one occupancy-stable tree identity; a second independent tree hash is refuse"
     ],
     "retires": [
-      "occupancy landmine completeness = hub digest + derive_gate_set_paths only"
+      "occupancy completeness as a named fingerprint list"
     ]
   },
   "nlc_boundary_stop": true,

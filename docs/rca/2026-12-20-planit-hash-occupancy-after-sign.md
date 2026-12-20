@@ -1,11 +1,11 @@
-# RCA: occupancy landmine treated hub digest as the whole occupancy set
+# RCA: occupancy completeness is a named fingerprint list
 
 **Date:** 2026-12-20
 **Queue id:** RCA-PLANIT-HASH-OCCUPANCY-AFTER-SIGN
-**Status:** closed (record + packet; preventive already on `4b73059`)
+**Status:** recut (operator: the first one thing was the next skip-list row). Record + packet. Do not implement the preventive until asked.
 **Skill:** [`/rca`](../../.agents/skills/rca/SKILL.md)
 
-**Scope (user words):** what would have prevented this fail — `./release main` after a valid checker-digest sign, `0061.7` / `fitness-planit-identity-evidence`.
+**Scope (user words):** what would have prevented this fail; then: the first one thing looks like (a) calculate (b) catch that the calc was wrong (c) recalc the one thing (d) do (a) again so (b) works — if that loop exists, the right fix; if not, defend.
 
 ---
 
@@ -13,11 +13,13 @@
 
 **Observed.** Commit `a931bf5` (`release: sign v0.10.0`) changed only `integrity/checker-digest.sha256.approval.asc`. `./release main` then printed `RELEASE:REFUSED` / `0061.7 gates: release profile FAIL (CI:FAIL fitness-planit-identity-evidence)`.
 
-**Observed.** `.nlc/planit-change-evidence.json` still recorded `source_tree_sha256` `cec4061dff8214f3607584abae5877b3a619ef0feb3d0c2828bc43343e326d75` from the prior validate (`b733013`). On the signed tree, `source_tree_hash` (hash every worktree file except the evidence file) computed `bd7165835cdfe774d110dba17c86115e3e5441f8d3515c2e341f74b84136037a`. `git status --porcelain` was empty. The only path whose bytes moved between `b733013` and `a931bf5` was occupancy armor.
+**Observed.** Recorded Planit `source_tree_sha256` `cec4061d…` (validate `b733013`) vs `source_tree_hash` `bd716583…` on the signed tree. Porcelain empty. Occupancy skip of the same trees is `fa182b0a…` at both commits.
 
-**Observed (reproduction, `git archive` of those commits).** Hashing the same tree **except** occupancy paths yields `fa182b0a12bd01ad9388396b1591ff5cec5fd72433f0d321ded68caa3022c3b9` at both `b733013` and `a931bf5`. Occupancy skip keeps the Planit fingerprint stable across sign. Including occupancy does not.
+**Observed (this class already named).** [`docs/rca/2026-10-25-signed-whole-tree-digest.md`](2026-10-25-signed-whole-tree-digest.md) §8 listed `source_tree_hash` as a second whole-tree digest beside hub `content_digest_excluding`. Occupancy / cycle-break bound only the hub digest and gate-set derive.
 
-**Not inferred.** The owner sign was valid. Gate-set occupancy already excluded that armor (`3317e6e`). The fail is a third fingerprint (`source_tree_hash`) that still hashed occupancy.
+**Observed (the loop).** Occupancy skip was applied to hub digest, then to gate-set derive (`3317e6e`, so `./release main` would not fail `0061.6`), then to Planit `source_tree_hash` (`4b73059`, so it would not fail `0061.7`). The first RCA one thing was: add Planit to the occupancy landmine’s named fingerprint list. That is (c) recalc, not a closed occupancy law.
+
+**Not inferred.** The owner sign was valid.
 
 ---
 
@@ -25,69 +27,77 @@
 
 | Output | Producer |
 | ------ | -------- |
-| `./release main` REFUSED `0061.7` `CI:FAIL fitness-planit-identity-evidence` | recorded `source_tree_sha256` != `source_tree_hash` after sign wrote occupancy armor |
-| recorded `source_tree_sha256` != `source_tree_hash` after sign wrote occupancy armor | `source_tree_hash` hashes occupancy armor |
-| `source_tree_hash` hashes occupancy armor | occupancy landmine completeness = hub digest + `derive_gate_set_paths` only |
+| `./release main` REFUSED `0061.7` `CI:FAIL fitness-planit-identity-evidence` | `source_tree_hash` moved after occupancy write |
+| `source_tree_hash` moved after occupancy write | Planit identity uses a second tree-hash primitive that does not skip occupancy |
+| Planit identity uses a second tree-hash primitive that does not skip occupancy | occupancy completeness as a named fingerprint list |
 
-**Stop test.** The one thing changes **occupancy landmine completeness = hub digest + `derive_gate_set_paths` only**. That process is not an output of another process we control, because it is the coded gate that occupancy is complete; one more climb is “who forgot Planit hash,” which names an agent, which ADR 0025 forbids.
+**Stop test.** The one thing changes **occupancy completeness as a named fingerprint list**. That process is not an output of another process we control, because it is the occupancy law: which fingerprints must be stable across sign. One more climb is “who forgot Planit,” which names an agent (ADR 0025 forbids). Adding Planit to the landmine list fails this test: that landmine is an output of the named-list law, and it is the next (c).
 
 ---
 
 ## 3. Impact / scope
 
-Hub `./release main` / `./release tag` only. A valid `./release sign` could not proceed to merge `release/v*` into `main`. Adopter `Released-by:` is unchanged.
+Hub `./release sign` → `./release main`. A valid sign can still fail main whenever a new tree fingerprint hashes occupancy. Adopter `Released-by:` is unchanged.
 
 ---
 
 ## 4. Timeline
 
-- `3317e6e` excluded checker-digest armor from gate-set occupancy and hub digest so sign would not remanifest.
-- `b733013` `./release validate` recorded Planit `source_tree_sha256` `cec4061d…` **including** occupancy armor.
-- Owner signed; `a931bf5` wrote new armor bytes only.
-- `./release main` refused `0061.7` / `fitness-planit-identity-evidence` (`cec4061d…` vs `bd716583…`).
-- Operator: what caused the Planit hash to need to be skipped; `/rca` what would have prevented this fail.
-- `4b73059` skipped occupancy in `source_tree_hash` and required that skip in the occupancy landmine; `38cf677` re-recorded evidence.
+- 2026-10-25 RCA enumerated hub digest and Planit `source_tree_hash` as parallel whole-tree digests; occupancy bound hub digest / closure.
+- `3317e6e` excluded checker-digest armor from gate-set occupancy so sign would not remanifest (`0061.6`).
+- `b733013` validate recorded Planit hash **including** occupancy.
+- `a931bf5` sign; `./release main` refused `0061.7`.
+- `4b73059` skipped occupancy in `source_tree_hash` and added that name to the occupancy landmine.
+- First RCA one thing: landmine must include Planit hash. Operator: that is the (a)(b)(c)(d) loop.
 
 ---
 
 ## 5. Mechanism on reproduction
 
-**Confirmed.** `git archive a931bf5` vs `b733013`:
+**Confirmed.** Independent tree fingerprints already in tree:
 
-- Include occupancy (the function at `a931bf5`): `cec4061d…` → `bd716583…` (the fail).
-- Skip occupancy: `fa182b0a…` at both commits.
-- Occupancy landmine at `a931bf5` asserted hub digest and `derive_gate_set_paths` unchanged after placeholder armor. It did **not** read `source_tree_hash`. That produce could merge.
+- hub `content_digest_excluding` (`git ls-files` + occupancy exclude)
+- gate-set `derive_gate_set_paths` / occupancy exclude
+- Sign this `tree_without_armor` (git write-tree minus checker-digest armor)
+- Planit `source_tree_hash` (worktree `rglob`; occupancy skip only after `4b73059`)
+- `worktree_tree_hash` (tracked + untracked; not occupancy-bound)
+
+Each time a post-sign gate (`0061.6`, then `0061.7`) reads a fingerprint that is not on the occupancy list, sign writes armor, that gate fails, occupancy skip is copied onto that fingerprint, the landmine list grows, validate records again, sign works. That is (a) calculate skip for the names we remember (b) catch (c) recalc skip (d) calculate again.
+
+The first RCA one thing is step (c) for Planit. It does not close the set of fingerprints.
 
 ---
 
 ## 6. The one thing
 
-**Occupancy completeness must fail when Planit `source_tree_hash` moves.** The landmine `assert-gate-set-manifest-placeholder-sidecar-fails` treated occupancy as complete when hub digest and `derive_gate_set_paths` did not move. That is one change to that landmine: also require `source_tree_hash` unchanged when occupancy armor is placed. It is not “skip occupancy in `source_tree_hash`” as the root — that skip is the instance patch the landmine would have forced.
+**Occupancy completeness is not a named fingerprint list.** Retire that law. There is **one occupancy-stable tree identity**. Every post-sign gate that fingerprints the tree calls it. A second independent tree hash is refuse (scan / landmine of a parallel `rglob`/`ls-files` hasher), not a new row on the occupancy landmine.
+
+`source_tree_hash` either is that identity or is deleted in favor of it. Copying `armor_occupancy_paths()` into Planit and listing Planit on the landmine is the instance bandage (`4b73059`), not this one thing.
 
 ---
 
 ## 7. Prevention test
 
-If **occupancy landmine completeness = hub digest + `derive_gate_set_paths` only** had also required `source_tree_hash` unchanged when occupancy armor is placed **before** the failure, **`./release main` REFUSED `0061.7` `CI:FAIL fitness-planit-identity-evidence`** could not have occurred because `3317e6e` (occupancy without a Planit skip) would have failed `assert-gate-set-manifest-placeholder-sidecar-fails` before validate recorded a hash that sign then stale.
+If **occupancy completeness as a named fingerprint list** had been replaced by **one occupancy-stable tree identity** (a second independent tree hash refused) **before** the failure, **`./release main` REFUSED `0061.7`** could not have occurred because Planit evidence could not have been a parallel `rglob` hasher; it would have used the occupancy-stable identity, so sign could not stale `source_tree_sha256`.
 
 ---
 
 ## 8. Contributing factors
 
-- `source_tree_hash` used worktree `rglob` and skipped only `.nlc/planit-change-evidence.json`.
-- Re-recording evidence after sign would have papered this instance and still left the next occupancy path able to stale Planit identity.
+- `4b73059` stop-gap: skip occupancy in `source_tree_hash` and assert that name on the landmine. Leaves the next hasher able to fail the next `0061.*`.
 - Skipping `0061.7` on `main`/`tag` would tag a tree `ci_fitness` fails.
+- Re-recording evidence after sign papers one instance.
 
 ---
 
 ## 9. Preventive action
 
-One item: occupancy landmine must fail if placeholder occupancy changes `source_tree_hash`. Already on `4b73059` (`tools/nouns/assert_gate_set_manifest_placeholder_sidecar_fails/assert_gate_set_manifest_placeholder_sidecar_fails.py` plus `source_tree_hash` skip). Tracked: `TODO` row RCA-PLANIT-HASH-OCCUPANCY-AFTER-SIGN.
+One item: one occupancy-stable tree identity; refuse a second independent tree hash. Do not implement until the operator asks. Tracked: `TODO` row RCA-PLANIT-HASH-OCCUPANCY-AFTER-SIGN preventive (recut).
 
-**Verification:** `python3 tools/assert-gate-set-manifest-placeholder-sidecar-fails.py` → `ASSERT:PASS`; `python3 tools/fitness-planit-identity-evidence.py` → `RESULT:MET` on current `HEAD`. Inner fail of `./release main` at `a931bf5` was that evidence check.
+**Verification after implement:** a new worktree `rglob`+sha256 tree fingerprint that does not call the identity cannot merge. Placing occupancy armor must not change that identity. `./release sign` then `./release main` must not require a skip-list edit.
 
 ---
 
 ## 10. Follow-up
 
-None required for prevention. `./release main` / `./release tag` still wait on a new checker-digest clearsign of the tree after `38cf677` (Tree moved when occupancy skip was recorded). That is sign intake, not this class.
+The instance skip on `4b73059` may stay until the identity exists so this tag can proceed. That bandage is not the preventive.

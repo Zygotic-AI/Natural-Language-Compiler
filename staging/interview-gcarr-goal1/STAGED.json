@@ -3,8 +3,8 @@
   "change_id": "interview-gcarr-goal1",
   "members": [
     {
-      "live": ".agents/skills/planit/SKILL.md",
-      "staged": "staging/interview-gcarr-goal1/.agents/skills/planit/SKILL.md"
+      "live": ".agents/skills/interview/SKILL.md",
+      "staged": "staging/interview-gcarr-goal1/.agents/skills/interview/SKILL.md"
     }
   ]
 }

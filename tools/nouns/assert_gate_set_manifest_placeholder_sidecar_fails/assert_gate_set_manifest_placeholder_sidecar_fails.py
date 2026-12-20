@@ -34,6 +34,7 @@ from nouns.gate_set_manifest.gate_set_manifest import (  # noqa: E402
     _manifest_path_set,
     gate_set_manifest_errors,
 )
+from nouns.planit_identity.planit_identity import source_tree_hash  # noqa: E402
 
 
 def _manifest_path_column(root: Path) -> list[str]:
@@ -81,6 +82,7 @@ def main() -> int:
         reset_cache_for_tests()
         before_derive = derive_gate_set_paths(tree)
         before_hub = content_digest_excluding(tree, exclude).lower()
+        before_planit = source_tree_hash(tree)
         placed = place_placeholder_armor(tree)
         if sorted(placed) != sorted(occupancy):
             print(f"ASSERT:FAIL occupancy {occupancy!r} != placed {placed!r}")
@@ -106,6 +108,13 @@ def main() -> int:
         if after_hub != before_hub:
             print(
                 f"ASSERT:FAIL placeholder occupancy changed hub digest ({before_hub} -> {after_hub})"
+            )
+            return 1
+        after_planit = source_tree_hash(tree)
+        if after_planit != before_planit:
+            print(
+                "ASSERT:FAIL placeholder occupancy changed Planit source_tree_hash "
+                f"({before_planit} -> {after_planit})"
             )
             return 1
 

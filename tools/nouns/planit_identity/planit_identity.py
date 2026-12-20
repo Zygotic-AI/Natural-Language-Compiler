@@ -99,13 +99,21 @@ def handoff_errors(record: dict[str, object], registry: dict[str, object]) -> li
 
 
 def source_tree_hash(root: Path) -> str:
+    """Hash the tree except evidence and owner-armor occupancy (ADR 0057).
+
+    Signing `integrity/checker-digest.sha256.approval.asc` must not stale
+    `.nlc/planit-change-evidence.json`, or `./release main` fails 0061.7.
+    """
+    from nouns.gate_set.gate_set import armor_occupancy_paths
+
+    skip_rel = {EVIDENCE_REL, *armor_occupancy_paths()}
     digest = hashlib.sha256()
     paths: list[str] = []
     for path in root.rglob("*"):
         if not path.is_file() or any(part in _SKIP for part in path.parts):
             continue
         rel = path.relative_to(root).as_posix()
-        if rel == EVIDENCE_REL:
+        if rel in skip_rel:
             continue
         paths.append(rel)
     for rel in sorted(paths):

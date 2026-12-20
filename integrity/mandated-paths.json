@@ -3124,6 +3124,12 @@
     "tools/assert-selection-error-runs-full-suite-passes.py": [
       "gate_set_manifest"
     ],
+    "tools/assert-sign-needed-no-secret-fails.py": [
+      "gate_set_manifest"
+    ],
+    "tools/assert-sign-needed-skips-proposed-fails.py": [
+      "gate_set_manifest"
+    ],
     "tools/assert-skill-author-check-fails.py": [
       "gate_set_manifest"
     ],
@@ -6875,6 +6881,18 @@
       "gate_set_manifest"
     ],
     "tools/nouns/assert_selection_error_runs_full_suite_passes/fields.txt": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/assert_sign_needed_no_secret_fails/__init__.py": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/assert_sign_needed_no_secret_fails/assert_sign_needed_no_secret_fails.py": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/assert_sign_needed_skips_proposed_fails/__init__.py": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/assert_sign_needed_skips_proposed_fails/assert_sign_needed_skips_proposed_fails.py": [
       "gate_set_manifest"
     ],
     "tools/nouns/assert_skill_author_check_fails/README.md": [
@@ -11722,6 +11740,12 @@
     "tools/nouns/self_ref_set/self_ref_set.py": [
       "gate_set_manifest"
     ],
+    "tools/nouns/sign_needed/__init__.py": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/sign_needed/sign_needed.py": [
+      "gate_set_manifest"
+    ],
     "tools/nouns/skill_author_check/README.md": [
       "gate_set_manifest"
     ],
@@ -11906,6 +11930,9 @@
       "gate_set_manifest"
     ],
     "tools/session-preflight.sh": [
+      "gate_set_manifest"
+    ],
+    "tools/sign-needed.py": [
       "gate_set_manifest"
     ],
     "tools/stage-gate-machinery.py": [

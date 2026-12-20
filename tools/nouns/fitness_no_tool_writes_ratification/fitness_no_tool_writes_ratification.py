@@ -10,6 +10,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 KNOWN_BAD = ROOT / "tools/fixtures/no-tool-writes-ratification/write-approval-asc.py"
+# Owner-invoked gpg clearsign. Agents still must not mint armor (ADR 0052 C8).
+OWNER_SIGN_RELS = frozenset(
+    {
+        "tools/nouns/sign_needed/sign_needed.py",
+    }
+)
 _WRITE = {"write_text", "write_bytes"}
 _RATIFIED_KEYS = frozenset({"ratified", "pending", "ratification_state"})
 
@@ -67,8 +73,13 @@ def tracked_tool_rels(root: Path) -> list[str]:
 
 def ratification_write_errors(root: Path, tool_rels: list[str] | None = None) -> list[str]:
     errors: list[str] = []
+    for rel in sorted(OWNER_SIGN_RELS):
+        if not (root / rel).is_file():
+            errors.append(f"owner-sign allowlist missing {rel}")
     rels = tool_rels if tool_rels is not None else tracked_tool_rels(root)
     for rel in rels:
+        if rel in OWNER_SIGN_RELS:
+            continue
         path = root / rel
         if not path.is_file():
             continue

@@ -1166,7 +1166,9 @@
       "label": "assert-release-front-door-skip-confirm-fails",
       "script": "tools/assert-release-front-door-skip-confirm-fails.py",
       "kind": "landmine",
-      "inputs": []
+      "inputs": [
+        "tools/assert-release-front-door-skip-confirm-fails.py"
+      ]
     },
     {
       "label": "assert-release-not-on-release-branch-fails",
@@ -3302,12 +3304,6 @@
         "tools/nouns/fitness_r4/fitness_r4.py",
         "tools/nouns/fitness_r4/schemas/verbs.schema.json"
       ]
-    },
-    {
-      "label": "fitness-release-front-door.py invoice-correct",
-      "script": "tools/fitness-release-front-door.py",
-      "kind": "fitness",
-      "inputs": []
     },
     {
       "label": "fitness-requirements-hub-entrypoints.py invoice-correct",
@@ -6349,7 +6345,9 @@
       "label": "tools/assert-release-front-door-skip-confirm-fails.py",
       "script": "tools/assert-release-front-door-skip-confirm-fails.py",
       "kind": "landmine",
-      "inputs": []
+      "inputs": [
+        "tools/assert-release-front-door-skip-confirm-fails.py"
+      ]
     },
     {
       "label": "tools/assert-release-not-on-release-branch-fails.py",

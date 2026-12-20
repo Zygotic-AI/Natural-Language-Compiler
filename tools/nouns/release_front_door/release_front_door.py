@@ -61,6 +61,12 @@ def main(argv: list[str] | None = None) -> int:
     if skip_specimen(root):
         print("RESULT:MET skip (invoice-correct specimen)")
         return 0
+    sys.path.insert(0, str(ROOT / "tools"))
+    from nlc_pipeline import is_hub_repo
+
+    if not is_hub_repo(root):
+        print("RESULT:MET skip (hub-only, not hub tree)")
+        return 0
     errors = collect_errors(root)
     if errors:
         for item in errors:

@@ -1,0 +1,9 @@
+{
+  "applicable_adrs": ["0060", "0015", "0018", "0030"],
+  "bindings": [
+    {"adr_id": "0060", "action_id": "a1"},
+    {"adr_id": "0015", "action_id": "a1"},
+    {"adr_id": "0018", "action_id": "a2"},
+    {"adr_id": "0030", "action_id": "a3"}
+  ]
+}

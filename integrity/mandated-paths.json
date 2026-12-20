@@ -171,6 +171,9 @@
     ".nlc/hooks.example.json": [
       "gate_set_manifest"
     ],
+    ".nlc/pipeline/doctor-lock-remediation/emit-manifest.json": [
+      "gate_set_manifest"
+    ],
     ".nlc/plan-audit.json": [
       "gate_set_manifest"
     ],
@@ -1120,6 +1123,10 @@
       "owner_sidecar"
     ],
     "adrs/history/0060-install-scope-and-path-dispatch-1.md": [
+      "gate_set_manifest",
+      "owner_sidecar"
+    ],
+    "adrs/history/0060-install-scope-and-path-dispatch-2.md": [
       "gate_set_manifest",
       "owner_sidecar"
     ],
@@ -2568,6 +2575,9 @@
       "gate_set_manifest"
     ],
     "tools/assert-install-local-dispatch-passes.py": [
+      "gate_set_manifest"
+    ],
+    "tools/assert-install-local-doctor-passes.py": [
       "gate_set_manifest"
     ],
     "tools/assert-install-local-outside-repo-fails.py": [
@@ -5397,6 +5407,24 @@
       "gate_set_manifest"
     ],
     "tools/nouns/assert_install_local_dispatch_passes/schemas/verbs.schema.json": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/assert_install_local_doctor_passes/README.md": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/assert_install_local_doctor_passes/__init__.py": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/assert_install_local_doctor_passes/adjectives.txt": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/assert_install_local_doctor_passes/assert_install_local_doctor_passes.py": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/assert_install_local_doctor_passes/fields.txt": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/assert_install_local_doctor_passes/schemas/verbs.schema.json": [
       "gate_set_manifest"
     ],
     "tools/nouns/assert_install_local_outside_repo_fails/README.md": [

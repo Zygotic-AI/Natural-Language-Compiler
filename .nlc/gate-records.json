@@ -21,6 +21,34 @@
       "outcome": "PASS",
       "command": "python3 tools/fitness-install-scope.py",
       "at": "2026-11-15T19:56:14Z"
+    },
+    {
+      "artifact": "tools/assert-install-local-doctor-passes.py",
+      "gate_id": "assert-install-local-doctor",
+      "outcome": "PASS",
+      "command": "python3 tools/assert-install-local-doctor-passes.py",
+      "at": "2026-12-19T02:06:11Z"
+    },
+    {
+      "artifact": "tools/nouns/fitness_install_scope/fitness_install_scope.py",
+      "gate_id": "fitness-install-scope",
+      "outcome": "PASS",
+      "command": "python3 tools/fitness-install-scope.py",
+      "at": "2026-12-19T02:06:11Z"
+    },
+    {
+      "artifact": "tools/nouns/preflight/preflight.py",
+      "gate_id": "preflight-skills-lock",
+      "outcome": "PASS",
+      "command": "python3 tools/assert-install-local-doctor-passes.py",
+      "at": "2026-12-19T02:06:11Z"
+    },
+    {
+      "artifact": "tools/nouns/nlc_distribution/nlc_distribution.py",
+      "gate_id": "lock-store-for-project",
+      "outcome": "PASS",
+      "command": "python3 tools/assert-install-local-doctor-passes.py",
+      "at": "2026-12-19T02:24:55Z"
     }
   ]
 }

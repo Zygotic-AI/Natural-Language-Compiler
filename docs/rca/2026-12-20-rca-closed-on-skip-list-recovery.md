@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-20
 **Queue id:** RCA-RCA-CLOSED-ON-SKIP-LIST-RECOVERY
-**Status:** open (record + packet; do not implement the preventive until asked)
+**Status:** closed (preventive implemented on rca-stop-test-loop-v010: RCA stop test §2.2 fails local recovery of a remaining global loop; packet refuses skip-list growth)
 **Skill:** [`/rca`](../../.agents/skills/rca/SKILL.md)
 
 **Scope (user words):** the rca failure to recognize it hadn't gone deep enough in the process loop. This was a failure of several principles: (1) don't leave a known problem to be fixed again later — in this case it wasn't just leaving it to be fixed again, it's actual plan was to constantly let the failure happen and then reactively resolve it. (2) optimize global before optimizing local. The local optimization is writing a recovery for the failure, which is a good practice, but it ignored that the process flow was left unoptimized by that decision.
@@ -96,9 +96,9 @@ If **RCA stop test §2.2 had failed candidates whose mechanism is local recovery
 
 ## 9. Preventive action
 
-One item: amend RCA stop test §2.2 (and only then the packet gate that enforces it) so a candidate whose mechanism is local recovery of a remaining global loop fails the stop test. Do not implement until the operator asks. Tracked: `TODO` row RCA-RCA-CLOSED-ON-SKIP-LIST-RECOVERY preventive.
+Implemented: RCA stop test §2.2 loop-fail clause; NLC-0025-04; `validate-rca-packet` skip-list-growth refuse; landmine `assert-rca-packet-skip-list-growth-fails`. Tracked: `TODO` row RCA-RCA-CLOSED-ON-SKIP-LIST-RECOVERY preventive ✔.
 
-**Verification after implement:** the `8a9d59e` packet shape is `RCA_PACKET:NOT_MET`. A recut that retires the named-list law remains MET. A packet that extends a skip/completeness/landmine list as the one thing is `NOT_MET` even if the markdown does not admit the next instance.
+**Verification:** `python3 tools/validate-rca-packet.py examples/rca-packet-skip-list-growth/kb-skip-list-growth.json` → `RCA_PACKET:NOT_MET`. Silent twin → `NOT_MET`. Occupancy recut packet → `MET`. This RCA packet → `MET`. `python3 tools/assert-rca-packet-skip-list-growth-fails.py` → `ASSERT:PASS`.
 
 ---
 

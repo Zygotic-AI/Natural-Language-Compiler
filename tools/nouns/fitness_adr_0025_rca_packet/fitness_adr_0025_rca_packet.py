@@ -18,11 +18,14 @@ OK = ROOT / "examples" / "rca-packet-ok" / "rca-packet.json"
 BAD = ROOT / "examples" / "rca-packet-blame-agent" / "rca-packet.json"
 NET = ROOT / "examples" / "rca-packet-net-additive"
 # Known-bad specimens for the fix-net rules (ADR 0025 d2-d3 as amended by ADR 0061), each with the refusal it must print.
+SKIP_LIST = ROOT / "examples" / "rca-packet-skip-list-growth"
 KNOWN_BAD = (
     (NET / "kb1-c1-rev8.json", ("failed_level must be one of", "domain_definition must pin", "fix must be an object")),
     (NET / "kb2-s07.json", ("fix adds 1 and retires 0",)),
     (NET / "kb3-no-upstream-offer.json", ("beyond_nlc_repo requires upstream_offer",)),
     (NET / "kb3-nonterminal-fix.json", ("fix.adds must name the terminal producer, not a chain output",)),
+    (SKIP_LIST / "kb-skip-list-growth.json", ("fix.adds is skip-list growth",)),
+    (SKIP_LIST / "kb-skip-list-growth-silent.json", ("fix.adds is skip-list growth",)),
 )
 # RCA packets recorded on or after the #126 RCA are graded by the fix-net rules; older packets are history.
 EFFECTIVE = "2026-11-21"

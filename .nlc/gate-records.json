@@ -91,6 +91,13 @@
       "outcome": "PASS",
       "command": "python3 tools/fitness-release-front-door.py",
       "at": "2026-12-20T03:10:25Z"
+    },
+    {
+      "artifact": "tools/assert-rca-packet-skip-list-growth-fails.py",
+      "gate_id": "NLC-0025-04",
+      "outcome": "PASS",
+      "command": "python3 tools/assert-rca-packet-skip-list-growth-fails.py",
+      "at": "2026-12-20T19:10:49Z"
     }
   ]
 }

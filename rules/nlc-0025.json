@@ -19,6 +19,12 @@
       "condition": "Generated code is wrong",
       "obligation": "Do not treat a hand patch to emit as the corrective action",
       "gate": "partial: assert-upstream-hand-patch-fails.py"
+    },
+    {
+      "id": "NLC-0025-04",
+      "condition": "A candidate one-thing's operating mechanism is local recovery of a remaining global process loop",
+      "obligation": "The RCA stop test fails and validate-rca-packet is NOT_MET. Skip-list growth is: fix.adds adds a named member to a skip, completeness, or landmine set, and fix.retires retires only the previous membership of that set. A landmine row may remain as detection; it cannot be the one thing.",
+      "gate": "tools/validate-rca-packet.py"
     }
   ]
 }

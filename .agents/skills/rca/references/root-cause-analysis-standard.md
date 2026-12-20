@@ -79,6 +79,7 @@ Fail the test (keep climbing) when:
 - The candidate is generated code, a lock file, a PR, or any other emit.
 - The candidate is a **plan, packet, or produce package** that a compiler/orchestrator wrote.
 - The candidate has a named producer in this session (skill, prompt, standard, harness SOP, dashboard switch) and that producer is in team control.
+- The candidate's operating mechanism is **local recovery of a remaining global process loop**: (a) calculate skip (b) catch the miss (c) add that instance to a skip / completeness / landmine list (d) calculate again; or a planned operating model that is let-the-class-fail-then-reactively-resolve. Climb until the one thing retires that loop. A landmine row may remain as detection. It cannot be the one thing.
 
 Pass the test when one more climb would leave the process that should have **forced resolution** of unbound, ambiguous, or conflicting input (often intake for compile work; a harness control when the process that ran is a Cloud instruction; a fitness landmine when the missed scenario was never required).
 
@@ -123,6 +124,7 @@ Do **not** stop RCA on vague or non-preventive labels unless rewritten to a conc
 - "Legacy code" (without **which** boundary or removal step)
 - "Fix the output file" / "patch the generated YAML" / **"fix the code"** (when an upstream process is controllable — see §2.1)
 - **"Fix the plan"** when a compiler or skill wrote that plan (§2.2)
+- **"Add this instance to the skip / completeness / landmine list"** when that list remains the process (local recovery of a remaining global loop — §2.2)
 - "Grandfather the violation" / "add an allowlist exception" for a fixable gap at standard-creation time (encodes debt as policy)
 - Nil-check, optional unwrap, or comment-justified guard that **silences a crash or empty case** without removing the condition that made the guard necessary (symptom patch)
 

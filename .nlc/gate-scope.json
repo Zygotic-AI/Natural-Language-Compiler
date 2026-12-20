@@ -33,6 +33,7 @@
     "tools/assert-interview-integrate-conflict-fails.py",
     "tools/assert-interview-transcript-as-ssot-fails.py",
     "tools/assert-planit-d-list-missing-fails.py",
+    "tools/assert-rca-packet-skip-list-growth-fails.py",
     "tools/assert-release-front-door-skip-confirm-fails.py",
     "tools/assert-upgrade-midflight-fails.py",
     "tools/fitness-field-common-vernacular.py",

@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "defect_summary": "After a valid ./release sign, ./release main refused 0061.7 because source_tree_hash still hashed occupancy armor.",
+  "unsuitable_process": "Occupancy completeness landmine (assert-gate-set-manifest-placeholder-sidecar-fails) treated occupancy as complete when hub digest and derive_gate_set_paths did not move, while source_tree_hash still hashed occupancy armor.",
+  "climb_steps": [
+    "./release main REFUSED 0061.7 CI:FAIL fitness-planit-identity-evidence.",
+    "Recorded source_tree_sha256 did not equal source_tree_hash after sign wrote occupancy armor.",
+    "source_tree_hash hashed occupancy armor because occupancy landmine completeness was hub digest plus derive_gate_set_paths only."
+  ],
+  "producer_chain": [
+    {
+      "output": "./release main REFUSED 0061.7 CI:FAIL fitness-planit-identity-evidence",
+      "producer": "recorded source_tree_sha256 != source_tree_hash after sign wrote occupancy armor"
+    },
+    {
+      "output": "recorded source_tree_sha256 != source_tree_hash after sign wrote occupancy armor",
+      "producer": "source_tree_hash hashes occupancy armor"
+    },
+    {
+      "output": "source_tree_hash hashes occupancy armor",
+      "producer": "occupancy landmine completeness = hub digest + derive_gate_set_paths only"
+    }
+  ],
+  "repo_touch": {
+    "belief": "ADR 0025 — defects name unsuitable process, not agents",
+    "adr_ids": ["0025", "0057", "0061"],
+    "rule_ids": ["NLC-0025-02"],
+    "gate_ids": [
+      "assert-gate-set-manifest-placeholder-sidecar-fails",
+      "fitness-planit-identity-evidence"
+    ]
+  },
+  "certified_by": "role:producer-session",
+  "recorded_at": "2026-12-20",
+  "failed_level": "Codified constraint",
+  "domain_definition": {
+    "path": "tools/nouns/assert_gate_set_manifest_placeholder_sidecar_fails/assert_gate_set_manifest_placeholder_sidecar_fails.py",
+    "sha256": "3bf00d0bc99d42b223663a3b6d64543515eb3c7fdd0b803400702c370235e01d"
+  },
+  "fix": {
+    "level": "Codified constraint",
+    "adds": [
+      "occupancy landmine completeness = hub digest + derive_gate_set_paths only: also require source_tree_hash unchanged when occupancy armor is placed"
+    ],
+    "retires": [
+      "occupancy landmine completeness = hub digest + derive_gate_set_paths only"
+    ]
+  },
+  "nlc_boundary_stop": true,
+  "beyond_nlc_repo": false,
+  "upstream_offer": ""
+}

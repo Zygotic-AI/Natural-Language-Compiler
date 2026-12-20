@@ -17,7 +17,7 @@ Do not improvise from chat memory. Do not stop at "fix the code" or "fix the pla
 | Standard loaded | yes | This turn read `references/root-cause-analysis-standard.md` |
 | Error condition | yes | Bounded, reproducible evidence (command, exit, log, path) |
 | Producer chain | yes | `{output, producer}` rows constructed from **this** failure; not a stored rung list |
-| Stop test | yes | One thing names the terminal producer; that producer is not a chain `output` |
+| Stop test | yes | One thing names the terminal producer; that producer is not a chain `output`; the candidate's mechanism is not local recovery of a remaining global process loop (skip-list growth) |
 | Prevention test | yes | "If {change} had been in place before the failure, {condition} could not have occurred because {mechanism}." |
 | One thing | yes | Exactly one change; §3 bar; not a list |
 | Packet (hub file) | yes when writing `docs/rca/*.packet.json` with `recorded_at` on or after 2026-12-19 | `python3 tools/validate-rca-packet.py <packet>` prints `RCA_PACKET:MET` |

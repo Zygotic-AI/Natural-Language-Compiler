@@ -202,8 +202,50 @@ def _producer_chain_check(data: dict) -> list[str]:
     return bad
 
 
+_MEMBERSHIP_EXT = re.compile(
+    r"^\s*[:.—\-]*\s*(also require|also include|must also|and also)\b",
+    re.I,
+)
+
+
+def _skip_list_growth_check(data: dict) -> list[str]:
+    """NLC-0025-04: refuse a one-thing that extends a skip/completeness/landmine set.
+
+    Skip-list growth: some retires item R is a substring of some adds item A, A != R,
+    and the text after R is membership extension (also require / also include / must also).
+    Do not parse RCA markdown. Replacement ('is replaced by') is not this shape.
+    """
+    # nlc:rule=NLC-0025-04
+    fix = data.get("fix")
+    if not isinstance(fix, dict):
+        return []
+    adds, retires = fix.get("adds"), fix.get("retires")
+    if not isinstance(adds, list) or not isinstance(retires, list):
+        return []
+    for raw_r in retires:
+        retired = str(raw_r).strip()
+        if not retired:
+            continue
+        for raw_a in adds:
+            added = str(raw_a).strip()
+            if not added or added == retired or retired not in added:
+                continue
+            after = added.split(retired, 1)[1]
+            if _MEMBERSHIP_EXT.match(after):
+                return [
+                    "fix.adds is skip-list growth: local recovery of a remaining global process loop"
+                ]
+    return []
+
+
 def validate_data(data: dict, packet_path: Path | None = None) -> list[str]:
-    return _schema_check(data) + _policy_check(data) + _fix_net_check(data, packet_path) + _producer_chain_check(data)
+    return (
+        _schema_check(data)
+        + _policy_check(data)
+        + _fix_net_check(data, packet_path)
+        + _producer_chain_check(data)
+        + _skip_list_growth_check(data)
+    )
 
 
 def main() -> int:

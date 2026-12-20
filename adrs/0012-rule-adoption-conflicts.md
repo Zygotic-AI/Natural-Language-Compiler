@@ -1,6 +1,6 @@
 # [ADR](../docs/TERMS.md#adr) 0012 — Halt when a binding constraint is not uniquely resolved
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-20
 - Revision: 3
 - Deciders: Human manager

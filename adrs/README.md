@@ -19,7 +19,7 @@ Deciders are role names (CG-R4). Who holds a role is attribution (`CONTRIBUTORS.
 | [`0009-primitive-interior-functions.md`](0009-primitive-interior-functions.md) | Primitives are interior functions | Accepted |
 | [`0010-gate-after-every-generate.md`](0010-gate-after-every-generate.md) | [Gate](../docs/TERMS.md#gate) immediately after every generate | Accepted |
 | [`0011-natural-language-coding-naming.md`](0011-natural-language-coding-naming.md) | [NLC](../docs/TERMS.md#nlc) product naming (compiler vs compiled system) | Proposed |
-| [`0012-rule-adoption-conflicts.md`](0012-rule-adoption-conflicts.md) | Halt when a binding constraint is not uniquely resolved | Proposed |
+| [`0012-rule-adoption-conflicts.md`](0012-rule-adoption-conflicts.md) | Halt when a binding constraint is not uniquely resolved | Accepted |
 | [`0013-requirements-preflight.md`](0013-requirements-preflight.md) | Requirements checked at entry; list all missing | Accepted |
 | [`0014-semver-upgrade-steps-and-noop-migrations.md`](0014-semver-upgrade-steps-and-noop-migrations.md) | Semver upgrade chain; explicit noop migrations and UPGRADE:* logs | Accepted |
 | [`0015-distribution-lock-and-version-store.md`](0015-distribution-lock-and-version-store.md) | [Version store](../docs/TERMS.md#version-store), `.nlc/lock.json`, tarball install, two layouts | Accepted |

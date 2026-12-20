@@ -12,6 +12,7 @@
     "default": "closed",
     "status": "pass"
   },
+  "d_list": [],
   "decision_trace": [
     "producer_chain required on or after 2026-12-19",
     "fix.adds must name terminal producer"

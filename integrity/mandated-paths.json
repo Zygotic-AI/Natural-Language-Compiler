@@ -171,6 +171,9 @@
     ".nlc/hooks.example.json": [
       "gate_set_manifest"
     ],
+    ".nlc/pipeline/doctor-lock-remediation/emit-manifest.json": [
+      "gate_set_manifest"
+    ],
     ".nlc/plan-audit.json": [
       "gate_set_manifest"
     ],
@@ -1123,11 +1126,11 @@
       "gate_set_manifest",
       "owner_sidecar"
     ],
-    "adrs/history/0061-release-in-seven-steps-1.md": [
+    "adrs/history/0060-install-scope-and-path-dispatch-2.md": [
       "gate_set_manifest",
       "owner_sidecar"
     ],
-    "adrs/history/0060-install-scope-and-path-dispatch-3.md": [
+    "adrs/history/0061-release-in-seven-steps-1.md": [
       "gate_set_manifest",
       "owner_sidecar"
     ],

@@ -280,7 +280,13 @@
     ".nlc/pipeline/rca-skill-upgrade/plan.json": [
       "gate_set_manifest"
     ],
+    ".nlc/pipeline/release-front-door/action-gates.json": [
+      "gate_set_manifest"
+    ],
     ".nlc/pipeline/release-front-door/audit.json": [
+      "gate_set_manifest"
+    ],
+    ".nlc/pipeline/release-front-door/audits/skill.json": [
       "gate_set_manifest"
     ],
     ".nlc/pipeline/release-front-door/d-list.json": [
@@ -2902,6 +2908,9 @@
     "tools/assert-releasable-home-invariant-passes.py": [
       "gate_set_manifest"
     ],
+    "tools/assert-release-front-door-skip-confirm-fails.py": [
+      "gate_set_manifest"
+    ],
     "tools/assert-release-not-on-release-branch-fails.py": [
       "gate_set_manifest"
     ],
@@ -3590,6 +3599,9 @@
       "gate_set_manifest"
     ],
     "tools/fitness-releasable-gate-ssot.py": [
+      "gate_set_manifest"
+    ],
+    "tools/fitness-release-front-door.py": [
       "gate_set_manifest"
     ],
     "tools/fitness-release-readiness.py": [
@@ -11447,6 +11459,12 @@
       "gate_set_manifest"
     ],
     "tools/nouns/release_bump/schemas/verbs.schema.json": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/release_front_door/__init__.py": [
+      "gate_set_manifest"
+    ],
+    "tools/nouns/release_front_door/release_front_door.py": [
       "gate_set_manifest"
     ],
     "tools/nouns/release_notes/README.md": [

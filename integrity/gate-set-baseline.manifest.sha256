@@ -54,8 +54,8 @@
 .nlc/change-adversarial.json 0516157f77495255c8a2cd5cd0f08f5f95393c640deab63c8ffe5ad5e48e8924
 .nlc/gate-records.json 487741071f19ae85ca59fcbe1c0aa0b725979459c35e90b4f3eac7a5dbfdb9c6
 .nlc/goal-registry/Goal-1-interview-gcarr-9a002ec9-e30d-4230-b1df-e629a502b993.md e081b6fa1da704234393c270cf85cd61a78032588b1b886328a29ad25b4f47f7
-.nlc/goal-registry/Goal-1-planit-0050-bind-identity-a3cf97c8-ff34-498c-929f-d503be1b8e1f.md e053f5eee88abe97eaae1ab67f25412c5b9ed2c2c6615d8fea53fd6b14ace566
-.nlc/goal-registry/Goal-1-rca-stop-test-loop-32a80564-ad1a-49b8-8cbe-d43cc5b650a7.md bfab59325654c427a36ba79921db221e8e42435b5c57f6fc8cdd0fa153de7740
+.nlc/goal-registry/Goal-1-planit-0050-bind-identity-a3cf97c8-ff34-498c-929f-d503be1b8e1f.md feb99c173f912164a867552ae99f275d2eb0a092d34c76f04c0b481fd8e44b2d
+.nlc/goal-registry/Goal-1-rca-stop-test-loop-32a80564-ad1a-49b8-8cbe-d43cc5b650a7.md 2ca9718cfc892721cd63e928e8dfd4d56e141bc8875d2d41621a98259398e5ef
 .nlc/goal-registry/Goal-2-release-front-door-cbacbe8b-9fc9-49ad-b8be-4bdeeadd3dca.md 0e373575ef6543a66221969285b459b7584a0ca41f22f3a6747ddb15cb137f6c
 .nlc/hooks.example.json e2dd5df7c860bcad436b0591f49b17bcd85b1fb66d898bad4104599ab0edbefb
 .nlc/interview-packet.json d528029d6470e4e8a3206ce36e280b0e94b7fd26b5d6fe4a02c9848841c2fce4
@@ -797,7 +797,7 @@ integrity/examples/pan-rules-adopted.json 0688bff3809a88069b29a7742bed97884c3b61
 integrity/examples/pan-rules-conflict.json 7b1966065411a3667fcdf80937d654d7fa1fa9275a9b27d6bdbb176c6b2cfe48
 integrity/full-nlc-audit-inference-record.json 5bfd89042371088adacb55f41b8a99f324d13638527a5502c2cb02a7206e0c08
 integrity/full-nlc-audit-manifest.json 8048d83b58c9a1701fcfc15038d5ac8a792267c4d04be1acc903e92f5373b52c
-integrity/gate-set-baseline.manifest.sha256 e6a431957786db67824f2aba80ae1962f16ffe44376e7acd1de826aad062f9f3
+integrity/gate-set-baseline.manifest.sha256 b33456a3c744ebbdede6411edfe58753cb8234f4e72aeaecf8998ee1d4acd7d7
 integrity/gate-set-baseline.manifest.sha256.approval-statement.txt d1881244ccf41bfde98abe553638c231461300c5bbdd0d84d41bd6c4d2e3556b
 integrity/hub-gate-diff-profile.json 51174cf0f751df6f6c8b853985ae385fc131c74e269d243b9916baef3a184503
 integrity/hub-pack-registry.json 98cccb6d6c8d03fafc4bc8127fc7e0b86c52af24a2dd0b5ad760e66c748d375e

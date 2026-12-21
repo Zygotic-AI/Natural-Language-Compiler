@@ -2,7 +2,7 @@
 guid: 32a80564-ad1a-49b8-8cbe-d43cc5b650a7
 n: 1
 slug: rca-stop-test-loop
-status: accepted-not-proven
+status: accepted
 depends-on: []
 ---
 

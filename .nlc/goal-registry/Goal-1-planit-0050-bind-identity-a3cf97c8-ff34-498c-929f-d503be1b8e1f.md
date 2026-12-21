@@ -2,7 +2,7 @@
 guid: a3cf97c8-ff34-498c-929f-d503be1b8e1f
 n: 1
 slug: planit-0050-bind-identity
-status: accepted-not-proven
+status: accepted
 depends-on: []
 ---
 

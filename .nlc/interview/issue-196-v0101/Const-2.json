@@ -1,0 +1,8 @@
+{
+  "id": "Const-2",
+  "kind": "requirement",
+  "keep": true,
+  "promoted": false,
+  "context": "Agreed branching. Cloud make-automatic-PR is off; PRs into release/v* are allowed.",
+  "body": "Work on a change branch from release/v0.10.1. PR that change branch into release/v0.10.1. Do not open a PR targeting main. Cut release/v0.10.1 from origin/main (already done)."
+}

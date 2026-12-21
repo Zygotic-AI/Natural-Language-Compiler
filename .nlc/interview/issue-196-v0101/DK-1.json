@@ -1,0 +1,8 @@
+{
+  "id": "DK-1",
+  "kind": "knowledge_domain",
+  "keep": true,
+  "promoted": false,
+  "context": "ADR 0055, 0057, 0110, 0061",
+  "body": "One release signature is checker-digest. Occupancy paths (gate-set armor, checker-digest armor, bootstrap armor) are stripped from Sign this Tree. Activate has no signature of its own. Remanifest rewrites digest, gate-set, mandated paths, self-ref, install hashes."
+}

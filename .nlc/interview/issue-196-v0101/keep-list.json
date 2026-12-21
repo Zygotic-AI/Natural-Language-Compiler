@@ -1,0 +1,4 @@
+{
+  "types": ["Goal", "Fact", "knowledge_domain", "Const"],
+  "run_id": "issue-196-v0101"
+}

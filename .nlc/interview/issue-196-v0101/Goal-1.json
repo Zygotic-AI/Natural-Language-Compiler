@@ -1,0 +1,8 @@
+{
+  "id": "Goal-1",
+  "kind": "goal",
+  "keep": true,
+  "promoted": false,
+  "context": "Issue #196. User: proceed with branching steps through work on the change branch; first analysis and recommendations; discuss; then continue. Patch v0.10.1. Prerequisite before tagging v0.11.0. Not on Planit Sharpening.",
+  "body": "Make the hub path change branch to release/vX.Y.Z to main to tag vX.Y.Z take one occupancy snapshot, one gate-set Sign this only if law still requires it, one checker-digest Sign this, and one ./release sign then main then tag attempt per tag, unless the owner accepts a remaining loop as law."
+}

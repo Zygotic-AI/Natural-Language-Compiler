@@ -1,0 +1,26 @@
+{
+  "run_id": "issue-196-v0101",
+  "items": [
+    {
+      "id": "A1",
+      "kind": "A",
+      "state": "open",
+      "from": "Goal-1 F-1 F-2 DK-1",
+      "text": "Does occupancy still need a verifying owner sidecar on the gate-set at branch time, or is checker-digest the only human sign besides Accepted ADR sidecars? Law (ADR 0057) says gate-set sidecar is not a branch gate; sign-needed still lists gate-set."
+    },
+    {
+      "id": "A2",
+      "kind": "A",
+      "state": "open",
+      "from": "Const-1 Goal-1",
+      "text": "D2 remanifest-once as a tool/skill refuse (patch) vs a new 0061 row (minor). This run assumes patch: skill plus a machine refuse, no new 0061 item."
+    },
+    {
+      "id": "G1",
+      "kind": "G",
+      "state": "open",
+      "from": "Goal-1",
+      "text": "Owner has not yet accepted the numbered extract or the recommended D1/D2/D5 slice for execute."
+    }
+  ]
+}

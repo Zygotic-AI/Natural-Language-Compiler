@@ -1,0 +1,8 @@
+{
+  "id": "F-1",
+  "kind": "fact",
+  "keep": true,
+  "promoted": false,
+  "context": "tools/nouns/gate_set_manifest/gate_set_manifest.py gate_set_manifest_errors",
+  "body": "Owner armor on the gate-set manifest is not a branch requirement (ADR 0057). The landmine tools/assert-gate-set-manifest-missing-sidecar-fails.py requires missing sidecar not to fail the branch suite."
+}

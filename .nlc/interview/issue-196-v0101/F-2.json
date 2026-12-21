@@ -1,0 +1,8 @@
+{
+  "id": "F-2",
+  "kind": "fact",
+  "keep": true,
+  "promoted": false,
+  "context": "tools/nouns/sign_needed/sign_needed.py documents_that_should_be_signed",
+  "body": "sign-needed always includes integrity/gate-set-baseline.manifest.sha256. After remanifest the sidecar hash mismatches, so the owner is asked to sign gate-set again. Checker-digest is excluded from this script (./release sign)."
+}

@@ -16,6 +16,8 @@
     "tools/generate-gate-set-baseline-manifest.py",
     "tools/nouns/assert_evidence_identity_sha_mismatch_fails/assert_evidence_identity_sha_mismatch_fails.py",
     "tools/nouns/assert_evidence_source_tree_only_passes/assert_evidence_source_tree_only_passes.py",
+    "tools/nouns/assert_install_foreign_skills_passes/assert_install_foreign_skills_passes.py",
+    "tools/nouns/assert_install_planit_identity_passes/assert_install_planit_identity_passes.py",
     "tools/nouns/assert_planit_identity_loaded_skill/assert_planit_identity_loaded_skill.py",
     "tools/nouns/assert_skill_bytes_without_registry_fails/assert_skill_bytes_without_registry_fails.py",
     "tools/nouns/fitness_live_self_ref_activation/fitness_live_self_ref_activation.py",

@@ -1,0 +1,16 @@
+{
+  "steps": [
+    {
+      "id": "s1",
+      "description": "Add skip-list-growth packet specimen identified by path and packet fields",
+      "produce_paths": ["examples/rca-packet-skip-list-growth/README.md"]
+    }
+  ],
+  "actions": [
+    {
+      "id": "a1",
+      "plan_step_id": "s1",
+      "description": "emit README identified by content path only"
+    }
+  ]
+}

@@ -23,7 +23,7 @@ BBP is bound on every statement by default (`CHARTER.md` is always on).
 | 2 | Plan | Items are not goal / boundary / requirement / ADR / **rule** work |
 
 | 3 | Product statements | A step needs more than one boundary |
-| 4 | Bind | Any statement lacks requirement ids, ADR ids, rule ids when 0007 applies, or explicit unbound handling |
+| 4 | Bind | Any statement lacks requirement ids, ADR ids, rule ids when 0007 applies, or explicit unbound handling; scan-root produce (ADR 0050 `should_scan`) unbound unless identified by content only and ADR 0050 derived |
 
 | 5 | Close gaps | Any statement still unbound or ambiguous |
 | 6 | Generate | Scope exceeds one artifact; no metrics in the plan; humans edit output to “help” |

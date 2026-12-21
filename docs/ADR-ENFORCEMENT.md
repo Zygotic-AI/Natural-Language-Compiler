@@ -47,7 +47,7 @@ Every **Accepted** [ADR](../adrs/README.md) must map to **runnable** binders (to
 | 0046 | `fitness-planit-identity.py` + `assert-planit-other-skill-fails.py` | bound |
 | 0047 | `fitness-adr-approval.py` + `assert-adr-approval-mismatch-fails.py` | bound |
 | 0048 | `fitness-executable-shape.py` + `assert-executable-kernel-exempt-fails.py` | bound |
-| 0050 | `fitness-no-history-ids-in-evidence.py` (inside `./release validate`) | bound |
+| 0050 | `nlc-reverse-audit.py` (bind: derived from produce path; content identity) + `fitness-no-history-ids-in-evidence.py` (inside `./release validate`, detection) + `assert-x2-0050-commit-identity-fails.py` | bound |
 | 0051 | `fitness-hub-scope-derived.py` + `assert-produce-handoff-refused.py` | bound |
 | 0052 | `fitness-adr-owner-sidecar.py` + `assert-unsigned-codified-does-not-bind-fails.py` | bound |
 | 0054 | `fitness-skill-author-check-presence.py` + `fitness-skill-author-checklist.py` + `fitness-skill-content-type.py` + `assert-skill-author-check-fails.py` | bound |

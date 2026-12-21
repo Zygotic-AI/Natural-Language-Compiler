@@ -6,7 +6,8 @@ It does not replace the individual runners; it sequences them and fails closed.
 
 Pipeline order (ADR 0024):
   1. action-plan gate  (X1)  -- every action maps to a plan step
-  2. reverse audit     (X2)  -- every applicable ADR is bound to an action
+  2. reverse audit     (X2)  -- every applicable ADR is bound to an action;
+     ADR 0050 derived from planned produce paths matching should_scan
   3. emit              -- caller writes artifact + emit-manifest.json
   4. emit audit        (X5)  -- every emit has an audit
   5. emit-manifest     (X3)  -- manifest matches schema, unused=na, gate closed
@@ -86,7 +87,16 @@ def main() -> int:
 
     if not stage("X1-action-plan", [sys.executable, str(TOOLS / "nlc-action-plan-gate.py"), str(args.plan)]):
         return 1
-    if not stage("X2-reverse-audit", [sys.executable, str(TOOLS / "nlc-reverse-audit.py"), str(args.audit)]):
+    if not stage(
+        "X2-reverse-audit",
+        [
+            sys.executable,
+            str(TOOLS / "nlc-reverse-audit.py"),
+            str(args.audit),
+            "--plan",
+            str(args.plan),
+        ],
+    ):
         return 1
     if not stage("X5-emit-audit", [sys.executable, str(TOOLS / "nlc_emit_audit.py"), str(args.manifest)]):
         return 1

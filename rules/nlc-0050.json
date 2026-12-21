@@ -1,0 +1,12 @@
+{
+  "adr": "0050",
+  "corpus": "nlc",
+  "rules": [
+    {
+      "id": "NLC-0050-01",
+      "condition": "A Planit product statement writes a path in the ADR 0050 evidence scan",
+      "obligation": "ADR 0050 is applicable to that statement and the artifact is identified by content only (path, packet fields, digest); a resolvable git commit is not a name for it; X2 is NOT_MET while unbound",
+      "gate": "tools/nlc-reverse-audit.py"
+    }
+  ]
+}

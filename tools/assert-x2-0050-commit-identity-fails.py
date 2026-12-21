@@ -1,0 +1,13 @@
+#!/usr/bin/env python3
+"""Landmine NLC-0050-01: X2 refuses scan-root produce named by git commit."""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from nouns.assert_x2_0050_commit_identity_fails import *  # noqa: F403
+
+
+if __name__ == "__main__":
+    sys.exit(main())

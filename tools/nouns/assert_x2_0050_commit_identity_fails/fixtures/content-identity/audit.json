@@ -1,0 +1,6 @@
+{
+  "applicable_adrs": ["0050"],
+  "bindings": [
+    {"adr_id": "0050", "action_id": "a1"}
+  ]
+}

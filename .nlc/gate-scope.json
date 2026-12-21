@@ -1,6 +1,7 @@
 {
   "schema": 1,
   "artifacts": [
+    ".agents/skills/planit/SKILL.md",
     ".agents/skills/rca/SKILL.md",
     ".agents/skills/rca/references/root-cause-analysis-standard.md",
     ".agents/skills/release/SKILL.md",
@@ -15,6 +16,7 @@
     "adrs/0109-field-common-vernacular.md",
     "adrs/history/0049-release-planner-owns-stops-1.md",
     "docs/nlc/FEATURES.md",
+    "docs/nlc/compiler/PROCESS.md",
     "examples/release-front-door-skip-confirm/.agents/skills/release/SKILL.md",
     "goals/hub_install/execute.ps1",
     "goals/hub_install/execute.sh",
@@ -23,6 +25,7 @@
     "integrity/schemas/goal-md.schema.json",
     "integrity/schemas/interview-working-set.schema.json",
     "integrity/schemas/planit-d-list.schema.json",
+    "rules/nlc-0050.json",
     "staging/interview-gcarr-goal1/.agents/skills/interview/SKILL.md",
     "staging/interview-gcarr-goal1/.agents/skills/planit/SKILL.md",
     "staging/release-front-door/.agents/skills/release/SKILL.md",
@@ -36,6 +39,7 @@
     "tools/assert-rca-packet-skip-list-growth-fails.py",
     "tools/assert-release-front-door-skip-confirm-fails.py",
     "tools/assert-upgrade-midflight-fails.py",
+    "tools/assert-x2-0050-commit-identity-fails.py",
     "tools/fitness-field-common-vernacular.py",
     "tools/fitness-gcarr-board.py",
     "tools/fitness-goal-md.py",
@@ -51,9 +55,11 @@
     "tools/nouns/interview_working_set/interview_working_set.py",
     "tools/nouns/nlc_distribution/nlc_distribution.py",
     "tools/nouns/nlc_hub_cli/nlc_hub_cli.py",
+    "tools/nouns/nlc_pipeline_wire/nlc_pipeline_wire.py",
     "tools/nouns/planit_d_list/planit_d_list.py",
     "tools/nouns/preflight/preflight.py",
     "tools/nouns/release_front_door/release_front_door.py",
+    "tools/nouns/reverse_audit/reverse_audit.py",
     "tools/nouns/validate_rca_packet/validate_rca_packet.py"
   ]
 }

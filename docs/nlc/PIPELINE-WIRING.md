@@ -7,7 +7,7 @@ invoke around every emit.
 ## Order
 
 1. **X1** `nlc-action-plan-gate.py` -- action maps to a plan step
-2. **X2** `nlc-reverse-audit.py` -- every applicable ADR bound to an action
+2. **X2** `nlc-reverse-audit.py` -- every applicable ADR bound to an action; ADR 0050 derived from planned produce paths matching `should_scan`; scan-root produce that uses a git commit as identity, or that omits ADR 0050, is NOT_MET. The wire passes `--plan` into X2.
 3. **Emit** -- caller writes the artifact and `emit-manifest.json`
 4. **X5** `nlc_emit_audit.py` -- every emit has an audit
 5. **X3** `nlc-emit-manifest-enforce.py` -- manifest schema, `unused=na`, gate closed

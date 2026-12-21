@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-20
 **Queue id:** RCA-PLANIT-COMMIT-AS-EVIDENCE-IDENTITY
-**Status:** open (record + packet; preventive not implemented)
+**Status:** closed (preventive implemented: derived ADR 0050 + content identity at X2)
 **Skill:** [`/rca`](../../.agents/skills/rca/SKILL.md)
 
 **Scope (user words):** The scan failed because execute used git commit 8a9d59e as the name of the known-bad specimen in files that are operational evidence.
@@ -33,9 +33,9 @@ RESULT:NOT_MET
 | Output | Producer |
 | ------ | -------- |
 | examples README and landmine assert pin resolvable commit `8a9d59e` | Planit execute wrote those ADR 0050 scan-root files using the git commit as the specimen name, following product statements that identified the specimen by that commit |
-| Planit execute wrote those ADR 0050 scan-root files using the git commit as the specimen name, following product statements that identified the specimen by that commit | Planit product statements for ADR 0050 scan-root paths may use a git commit as specimen identity; content-identity fitness is not a produce-close |
+| Planit execute wrote those ADR 0050 scan-root files using the git commit as the specimen name, following product statements that identified the specimen by that commit | Planit product statements for ADR 0050 scan-root paths may use a git commit as specimen identity; ADR 0050 applicability is not derived from the produce path; X2 does not refuse emit while unbound |
 
-**Stop test.** The one thing changes **Planit product statements for ADR 0050 scan-root paths may use a git commit as specimen identity; content-identity fitness is not a produce-close**. That process is not an output of another process we control, because it is the written Planit generate/bind loop plus ADR 0050 Decision 5 placing the first required fail at `./release validate`. One more climb is “who pasted `8a9d59e` into the README,” which names an agent (ADR 0025 forbids).
+**Stop test.** The one thing changes **Planit product statements for ADR 0050 scan-root paths may use a git commit as specimen identity; ADR 0050 applicability is not derived from the produce path; X2 does not refuse emit while unbound**. That process is not an output of another process we control, because it is the written Planit bind/X2 loop: applicability is recalled, and emit is not refuse-closed on content identity. One more climb is “who pasted `8a9d59e` into the README,” which names an agent (ADR 0025 forbids).
 
 Fail this test:
 
@@ -74,17 +74,17 @@ Hub Planit execute of files under the ADR 0050 evidence scan. A generate can PAS
 
 ## 6. The one thing
 
-**Planit product statements that write ADR 0050 scan-root paths identify those artifacts by content only** (path, packet fields, content digest). A resolvable git commit is not a name for those artifacts. Bind of those statements is unbound without ADR 0050. Generate of those paths is refuse until `python3 tools/fitness-no-history-ids-in-evidence.py` is `RESULT:MET`.
+A Planit product statement that writes a path in the ADR 0050 evidence scan is **unbound** unless that artifact is identified by content only (path, packet fields, digest). A resolvable git commit is not a name for it. Applicability of ADR 0050 is **derived from that path**, not recalled. X2 refuses emit while unbound.
 
-That replaces: those statements may inherit an RCA provenance handle (git commit) as specimen identity, with content-identity fitness first required at `./release validate` after remanifest.
+That replaces: those statements may use a git commit as specimen identity; ADR 0050 applicability is a recalled `applicable_adrs` list; X2 does not refuse emit; the content-identity fitness first runs at `./release validate` after remanifest.
 
-Interview and `docs/rca/` may still cite commits. Crossing into operational evidence rebinds identity to content **before** generate, not after the scan fails.
+Interview and `docs/rca/` may still cite commits. Crossing into operational evidence rebinds identity to content **at bind, before emit**. `fitness-no-history-ids-in-evidence` at 6.5 or validate is detection, not the coupling.
 
 ---
 
 ## 7. Prevention test
 
-If **Planit product statements for ADR 0050 scan-root paths may use a git commit as specimen identity; content-identity fitness is not a produce-close** had been replaced **before** execute of plan steps 7 and 10, **those steps could not have used `8a9d59e` as the specimen name in `examples/rca-packet-skip-list-growth/README.md` and `tools/nouns/assert_rca_packet_skip_list_growth_fails/assert_rca_packet_skip_list_growth_fails.py`** because that token is a resolvable commit and those paths are scan roots: the statements would have been unbound, and generate would have been refuse until the content-identity fitness was `MET`. Remanifest would not have started with those pins. `./release validate` would not have been the first fail of that class.
+If **Planit product statements for ADR 0050 scan-root paths may use a git commit as specimen identity; ADR 0050 applicability is not derived from the produce path; X2 does not refuse emit while unbound** had been replaced **before** execute of plan steps 7 and 10, **those steps could not have used `8a9d59e` as the specimen name** for `examples/rca-packet-skip-list-growth/README.md` and `tools/nouns/assert_rca_packet_skip_list_growth_fails/assert_rca_packet_skip_list_growth_fails.py` because that token is a resolvable commit and those paths are scan roots: the statements would have been unbound, and X2 would have printed `RESULT:NOT_MET`. Emit would not start. Remanifest would not have started with those pins.
 
 ---
 
@@ -99,9 +99,9 @@ If **Planit product statements for ADR 0050 scan-root paths may use a git commit
 
 ## 9. Preventive action
 
-Track: `TODO` row RCA-PLANIT-COMMIT-AS-EVIDENCE-IDENTITY preventive. Bind ADR 0050 on Planit produce of scan-root paths; product statements name those artifacts by content; generate refuse-closed on `python3 tools/fitness-no-history-ids-in-evidence.py`.
+Implemented: NLC-0050-01; X2 derives ADR 0050 from `should_scan` produce paths and refuses git-commit identity; landmine `assert-x2-0050-commit-identity-fails`. Tracked: `TODO` row RCA-PLANIT-COMMIT-AS-EVIDENCE-IDENTITY preventive ✔.
 
-**Verification (after preventive):** a Planit produce of an `examples/*.md` or `tools/nouns/assert_*.py` file that contains a resolvable commit cannot complete 6.5. `python3 tools/fitness-no-history-ids-in-evidence.py` → `RESULT:MET` before remanifest. Re-run of the original command on a tree that still names a specimen by commit → `NOT_MET`.
+**Verification (after preventive):** a plan whose produce path is in the ADR 0050 scan and whose statement uses a resolvable git commit as the name → `python3 tools/nlc-reverse-audit.py` `RESULT:NOT_MET`. Same path, content identity, ADR 0050 bound → `RESULT:MET`. `python3 tools/assert-x2-0050-commit-identity-fails.py` → `ASSERT:PASS`.
 
 ---
 

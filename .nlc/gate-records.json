@@ -98,6 +98,27 @@
       "outcome": "PASS",
       "command": "python3 tools/assert-rca-packet-skip-list-growth-fails.py",
       "at": "2026-12-20T19:10:49Z"
+    },
+    {
+      "artifact": "tools/assert-x2-0050-commit-identity-fails.py",
+      "gate_id": "NLC-0050-01",
+      "outcome": "PASS",
+      "command": "python3 tools/assert-x2-0050-commit-identity-fails.py",
+      "at": "2026-12-21T05:29:55Z"
+    },
+    {
+      "artifact": "tools/nouns/reverse_audit/reverse_audit.py",
+      "gate_id": "NLC-0050-01",
+      "outcome": "PASS",
+      "command": "python3 tools/assert-x2-0050-commit-identity-fails.py",
+      "at": "2026-12-21T05:29:55Z"
+    },
+    {
+      "artifact": ".agents/skills/planit/SKILL.md",
+      "gate_id": "planit-0050-bind",
+      "outcome": "PASS",
+      "command": "python3 tools/fitness-planit-identity.py --skill-only",
+      "at": "2026-12-21T05:29:55Z"
     }
   ]
 }

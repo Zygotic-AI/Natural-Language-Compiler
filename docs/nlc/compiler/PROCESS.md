@@ -28,7 +28,7 @@ Work items only, not an essay. Each item is one of:
 
 If the plan cannot say which, it is not a plan. A standard that never becomes a [rule](../../TERMS.md#rule) is not done.
 
-Decompose the plan into **atomic actions** (ADR 0024): each action has `id`, `plan_step_id`, `description`. Before any emit, **X1** validates every action maps to a plan step and every step has an action; **X2** confirms every applicable ADR is bound to an action. Both run through `tools/nlc-pipeline-wire.py` (ADR 0030).
+Decompose the plan into **atomic actions** (ADR 0024): each action has `id`, `plan_step_id`, `description`. Generate statements that write files list `produce_paths`. Before any emit, **X1** validates every action maps to a plan step and every step has an action; **X2** confirms every applicable ADR is bound to an action. **X2 derives ADR 0050** from planned produce paths that match `should_scan` in `fitness-no-history-ids-in-evidence` (one scan definition). A scan-root produce statement that uses a resolvable git commit as identity, or that omits ADR 0050, is `RESULT:NOT_MET`. Both run through `tools/nlc-pipeline-wire.py` (ADR 0030).
 
 ## 3. Product statements
 
@@ -47,6 +47,7 @@ Every statement points at:
 - **[rule](../../TERMS.md#rule)** ids when the statement is data-policy or runtime (ADR 0007)
 - the **[BBP](../../TERMS.md#bbp) standard** (always on)
 
+A statement that writes a path in the ADR 0050 evidence scan (`should_scan`) is unbound unless ADR 0050 is derived-applicable and the artifact is identified by content only (path, packet fields, digest). A resolvable git commit is not a name for it. Applicability of ADR 0050 is derived from that path, not recalled. X2 refuses emit while unbound. `fitness-no-history-ids-in-evidence` at generate-gate or `./release validate` is detection (ADR 0050 Decision 5), not this bind.
 
 No pointer → unbound. A statement with only “[BBP](../../TERMS.md#bbp)” and no business [requirement](../../TERMS.md#requirement) may still be valid (pure shape work). A business statement with no requirement/ADR and no explicit “none needed, reason X” is unbound.
 

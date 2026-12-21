@@ -20,6 +20,7 @@ def main() -> int:
         "docs/history/foo.md",
         "adrs/history/0001-sample-1.md",
         "examples/internal-link-landmine/broken.md",
+        "staging/planit-0050-bind-identity-v010/.agents/skills/planit/SKILL.md",
     ):
         if not is_excluded(must_exclude):
             print(f"ASSERT:FAIL expected excluded {must_exclude!r}")

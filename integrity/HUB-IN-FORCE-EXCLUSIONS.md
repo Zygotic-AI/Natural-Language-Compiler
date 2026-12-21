@@ -11,6 +11,7 @@ Gates **fitness-hub-public-self-contained** and **fitness-internal-links** treat
 | `docs/rca/` | RCA instance records (may cite old paths and names) |
 | `theory/history/` | Frozen theory drafts |
 | `examples/` | Adopter fixtures and landmines |
+| `staging/` | Candidate gate-machinery bytes (ADR 0055); live paths are in-force |
 | `node_modules/`, `.git/`, `.venv/`, `venv/`, `__pycache__/` | Tooling caches |
 
 ## Excluded top-level names

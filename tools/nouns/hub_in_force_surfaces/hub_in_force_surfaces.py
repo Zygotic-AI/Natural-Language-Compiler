@@ -16,6 +16,7 @@ EXCLUDED_PREFIXES: tuple[str, ...] = (
     "docs/rca/",
     "theory/history/",
     "examples/",
+    "staging/",
     "node_modules/",
     ".git/",
     ".venv/",

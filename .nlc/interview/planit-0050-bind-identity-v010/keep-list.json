@@ -1,0 +1,4 @@
+{
+  "types": ["Goal", "Fact", "knowledge_domain", "Const"],
+  "run_id": "planit-0050-bind-identity-v010"
+}

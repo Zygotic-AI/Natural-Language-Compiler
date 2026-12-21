@@ -1,0 +1,9 @@
+{
+  "id": "Goal-1",
+  "kind": "goal",
+  "keep": true,
+  "promoted": true,
+  "guid": "a3cf97c8-ff34-498c-929f-d503be1b8e1f",
+  "context": "This Planit run. User words: /planit build the plan to perform this correction.",
+  "body": "Perform the correction: a Planit product statement that writes a path in the ADR 0050 scan is unbound unless that artifact is identified by content only (path, packet fields, digest). A resolvable git commit is not a name for it. Applicability of ADR 0050 is derived from that path, not recalled. X2 refuses emit while unbound. Correct at bind, before emit — not caught by the content-identity scan and then corrected."
+}

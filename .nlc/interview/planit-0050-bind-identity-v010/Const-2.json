@@ -1,0 +1,8 @@
+{
+  "id": "Const-2",
+  "kind": "requirement",
+  "keep": true,
+  "promoted": true,
+  "context": "ADR 0050 provenance vs operational evidence.",
+  "body": "docs/rca/ and docs/history/ may still cite git commits. Interview facts may still cite commits as provenance. Rebind to content when those facts become scan-root produce."
+}

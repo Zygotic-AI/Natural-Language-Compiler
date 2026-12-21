@@ -1,0 +1,8 @@
+{
+  "id": "DK-1",
+  "kind": "knowledge_domain",
+  "keep": true,
+  "promoted": true,
+  "context": "ADR 0050 and Planit X2.",
+  "body": "ADR 0050 Decision 1: evidence binds to content, never a commit id as proof. Decision 5: ./release validate runs fitness-no-history-ids-in-evidence. Planit PROCESS X2 is before emit. applicable_adrs is currently recalled in the audit JSON, not derived from touch paths vs should_scan. integrity/adr-gates.json maps 0050 to that fitness."
+}

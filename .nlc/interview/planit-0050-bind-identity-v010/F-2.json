@@ -1,0 +1,8 @@
+{
+  "id": "F-2",
+  "kind": "fact",
+  "keep": true,
+  "promoted": true,
+  "context": "X2 reverse audit.",
+  "body": "X2 (nlc-reverse-audit) checks that every id in the audit file's applicable_adrs list is present in bindings. It does not derive that list from produce paths. Omitting ADR 0050 from applicable_adrs is RESULT:MET."
+}

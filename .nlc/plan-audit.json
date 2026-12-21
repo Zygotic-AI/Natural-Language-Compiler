@@ -3,14 +3,14 @@
   "adversarial_auditor_role": "bbp-reviewer",
   "verdict": "PASS",
   "ssot_leaf_ids": [
-    "rca-stop-test-loop-v010",
-    "rca-closed-on-skip-list-recovery",
-    "goal-1-rca-stop-test-loop-32a80564"
+    "planit-0050-bind-identity-v010",
+    "planit-commit-as-evidence-identity",
+    "goal-1-planit-0050-bind-identity-a3cf97c8"
   ],
-  "ssot_exit_status": "plan-audit-pass-rca-stop-test-loop-v010",
+  "ssot_exit_status": "plan-audit-pass-planit-0050-bind-identity-v010",
   "quality_snapshot": {
-    "opportunities": 8,
-    "ops": 8,
+    "opportunities": 9,
+    "ops": 9,
     "defects": 0,
     "quality": 1.0
   },
@@ -19,7 +19,7 @@
       "id": "GATE-STD",
       "result": "PASS",
       "cite": "P3",
-      "note": "Planned artifacts have default-closed gates: rca SKILL.md Gate row, validate-rca-packet MET/NOT_MET, landmine ASSERT, FEATURES row, rule NLC-0025-04."
+      "note": "Planned artifacts have default-closed gates: planit SKILL bind/X2, PROCESS bind, nlc-reverse-audit MET/NOT_MET, landmine ASSERT, FEATURES row, rule NLC-0050-01, RCA packet MET."
     },
     {
       "id": "CONTROL-LIFECYCLE",
@@ -28,47 +28,54 @@
       "note": "Plan walks create, change, sign, ingest, rotate, first bootstrap, and known-bad legitimate verifier change through staging. derive-self-ref-set re-run is a named step."
     },
     {
-      "id": "global-before-local",
+      "id": "bind-not-scan",
       "result": "PASS",
-      "cite": "Const-1 R*",
-      "note": "Steps 3\u20135 before step 9. Packet refuse without \u00a72.2 is named as this RCA\u2019s own defect class."
+      "cite": "Const-1",
+      "note": "Coupling is bind/X2 before emit. 6.5 and ./release validate fitness are detection, not the correction. Step 8 is derive+refuse on statements, not strip-after-write."
     },
     {
-      "id": "not-honesty-gate",
+      "id": "derived-not-recalled",
       "result": "PASS",
-      "cite": "Const-2",
-      "note": "Silent twin specimen is NOT_MET. Gate is skip-list-growth shape, not record prose admitting the next instance."
+      "cite": "F-2 R2",
+      "note": "X2 must derive ADR 0050 from should_scan produce paths. Omitting 0050 from recalled applicable_adrs is NOT_MET for that produce. Empty audit MET does not cover scan-root produce."
+    },
+    {
+      "id": "fixtures-not-in-scan-roots",
+      "result": "PASS",
+      "cite": "ADR 0050 F-1",
+      "note": "Landmine fixtures are not examples/*.md|json. Commit pins in scan roots would fail the identity scan and replay this RCA."
+    },
+    {
+      "id": "reuse-should-scan",
+      "result": "PASS",
+      "cite": "NLC-0025-04",
+      "note": "A second path list is skip-list growth. Plan requires import of existing should_scan."
     },
     {
       "id": "no-new-adr-unless-fork",
       "result": "PASS",
-      "cite": "A2 ADR 0025",
-      "note": "Home is ADR 0025 plus \u00a72.2 plus NLC-0025-04. No ADR 0111 in the plan."
+      "cite": "A2 ADR 0050",
+      "note": "Home is ADR 0050 Decision 1 plus bind/X2 plus NLC-0050-01. Decision 5 stays as detection. No ADR 0111 in the plan."
     },
     {
       "id": "skill-staging",
       "result": "PASS",
-      "cite": "Const-3",
-      "note": "Live rca skill is copied from staging after the staged amendment. Not a first write on .agents/skills/rca."
+      "cite": "DK-3 ADR 0055",
+      "note": "Live planit skill is copied from staging after the staged amendment. Not a first write on .agents/skills/planit."
     },
     {
-      "id": "growth-not-first-landmine",
+      "id": "charter-class-C-v010",
       "result": "PASS",
-      "cite": "R1",
-      "note": "Machine definition is add-member plus retire-previous-membership. Occupancy recut that retires the named-list law stays MET."
-    },
-    {
-      "id": "charter-class-C",
-      "result": "PASS",
-      "cite": "CHARTER.md \u00a76",
-      "note": "Policy around existing RCA/packet. No CHARTER.md rule edit. No new noun. Recorder: no ADR unless execute finds a boundary fork."
+      "cite": "CHARTER.md \u00a76 A1 C1",
+      "note": "Class C. Merge target v0.10.0 per operator. FEATURES why distinguishes this execute-defect preventive from v0.11.0 grill-me/EGM/master."
     }
   ],
   "evidence": [
-    ".nlc/planit/rca-stop-test-loop-v010/plan.md",
-    ".nlc/interview/rca-stop-test-loop-v010/gcarr-board.json",
-    "docs/rca/2026-12-20-rca-closed-on-skip-list-recovery.md",
-    "adrs/0025-belief-no-blame-climb.md",
-    ".agents/skills/rca/references/root-cause-analysis-standard.md"
+    ".nlc/planit/planit-0050-bind-identity-v010/plan.md",
+    ".nlc/interview/planit-0050-bind-identity-v010/gcarr-board.json",
+    "docs/rca/2026-12-20-planit-commit-as-evidence-identity.md",
+    "adrs/0050-evidence-identity-content-not-history.md",
+    "tools/nouns/reverse_audit/reverse_audit.py",
+    "docs/nlc/compiler/PROCESS.md"
   ]
 }

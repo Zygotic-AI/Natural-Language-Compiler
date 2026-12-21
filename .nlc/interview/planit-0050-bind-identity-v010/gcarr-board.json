@@ -1,0 +1,54 @@
+{
+  "run_id": "planit-0050-bind-identity-v010",
+  "items": [
+    {
+      "id": "A1",
+      "kind": "A",
+      "state": "resolved",
+      "from": "DK-2 Goal-1",
+      "text": "Resolved: merge into in-flight release/v0.10.0. Operator: we'll put the change on the v0.10.0 release."
+    },
+    {
+      "id": "C1",
+      "kind": "C",
+      "state": "resolved",
+      "from": "DK-2 Const-1",
+      "text": "Resolved: FEATURES parks grill-me/EGM/master on v0.11.0 so this tag does not compound those Planit Sharpening issues. This correction is the preventive of this tag's execute defect (commit as specimen name). FEATURES why on v0.10.0 names that distinction. Not those three issues."
+    },
+    {
+      "id": "C2",
+      "kind": "C",
+      "state": "resolved",
+      "from": "F-3 Const-1",
+      "text": "Resolved: recut the RCA record/packet to the bind-time one thing before generating X2. The written produce-close fitness is not the correction."
+    },
+    {
+      "id": "A2",
+      "kind": "A",
+      "state": "resolved",
+      "from": "DK-1",
+      "text": "Resolved Assumption: no new ADR unless execute finds a contract fork. Home is ADR 0050 Decision 1 plus Planit bind/X2 plus a rule on nlc-reverse-audit. Decision 5 stays as detection at ./release validate."
+    },
+    {
+      "id": "R1",
+      "kind": "R",
+      "state": "resolved",
+      "from": "Const-3 DK-2",
+      "text": "Resolved/mitigated: pending gate-set Sign this 856e4ceb is a previous snapshot. Remanifest once after this change's members; Sign this last. Do not reuse 856e4ceb after TODO/RCA/FEATURES/X2 members are written."
+    },
+    {
+      "id": "R2",
+      "kind": "R",
+      "state": "resolved",
+      "from": "F-2",
+      "text": "Resolved/mitigated: today's X2 MET on missing audit file. After this change, scan-root produce with ADR 0050 omitted (or a resolvable commit as the specimen name) is NOT_MET. Empty pass does not cover that produce."
+    },
+    {
+      "id": "G1",
+      "kind": "G",
+      "state": "withdrawn",
+      "from": "Goal-1",
+      "text": "Withdrawn. Outcome is named: bind-time content identity for ADR 0050 scan-root produce; derived applicability; X2 refuses emit; on v0.10.0."
+    }
+  ]
+}

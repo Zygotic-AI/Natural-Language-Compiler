@@ -1,0 +1,81 @@
+{
+  "producer_role": "bbp-proposer",
+  "adversarial_auditor_role": "bbp-reviewer",
+  "verdict": "PASS",
+  "ssot_leaf_ids": [
+    "planit-0050-bind-identity-v010",
+    "planit-commit-as-evidence-identity",
+    "goal-1-planit-0050-bind-identity-a3cf97c8"
+  ],
+  "ssot_exit_status": "plan-audit-pass-planit-0050-bind-identity-v010",
+  "quality_snapshot": {
+    "opportunities": 9,
+    "ops": 9,
+    "defects": 0,
+    "quality": 1.0
+  },
+  "findings": [
+    {
+      "id": "GATE-STD",
+      "result": "PASS",
+      "cite": "P3",
+      "note": "Planned artifacts have default-closed gates: planit SKILL bind/X2, PROCESS bind, nlc-reverse-audit MET/NOT_MET, landmine ASSERT, FEATURES row, rule NLC-0050-01, RCA packet MET."
+    },
+    {
+      "id": "CONTROL-LIFECYCLE",
+      "result": "PASS",
+      "cite": "ADR 0055",
+      "note": "Plan walks create, change, sign, ingest, rotate, first bootstrap, and known-bad legitimate verifier change through staging. derive-self-ref-set re-run is a named step."
+    },
+    {
+      "id": "bind-not-scan",
+      "result": "PASS",
+      "cite": "Const-1",
+      "note": "Coupling is bind/X2 before emit. 6.5 and ./release validate fitness are detection, not the correction. Step 8 is derive+refuse on statements, not strip-after-write."
+    },
+    {
+      "id": "derived-not-recalled",
+      "result": "PASS",
+      "cite": "F-2 R2",
+      "note": "X2 must derive ADR 0050 from should_scan produce paths. Omitting 0050 from recalled applicable_adrs is NOT_MET for that produce. Empty audit MET does not cover scan-root produce."
+    },
+    {
+      "id": "fixtures-not-in-scan-roots",
+      "result": "PASS",
+      "cite": "ADR 0050 F-1",
+      "note": "Landmine fixtures are not examples/*.md|json. Commit pins in scan roots would fail the identity scan and replay this RCA."
+    },
+    {
+      "id": "reuse-should-scan",
+      "result": "PASS",
+      "cite": "NLC-0025-04",
+      "note": "A second path list is skip-list growth. Plan requires import of existing should_scan."
+    },
+    {
+      "id": "no-new-adr-unless-fork",
+      "result": "PASS",
+      "cite": "A2 ADR 0050",
+      "note": "Home is ADR 0050 Decision 1 plus bind/X2 plus NLC-0050-01. Decision 5 stays as detection. No ADR 0111 in the plan."
+    },
+    {
+      "id": "skill-staging",
+      "result": "PASS",
+      "cite": "DK-3 ADR 0055",
+      "note": "Live planit skill is copied from staging after the staged amendment. Not a first write on .agents/skills/planit."
+    },
+    {
+      "id": "charter-class-C-v010",
+      "result": "PASS",
+      "cite": "CHARTER.md §6 A1 C1",
+      "note": "Class C. Merge target v0.10.0 per operator. FEATURES why distinguishes this execute-defect preventive from v0.11.0 grill-me/EGM/master."
+    }
+  ],
+  "evidence": [
+    ".nlc/planit/planit-0050-bind-identity-v010/plan.md",
+    ".nlc/interview/planit-0050-bind-identity-v010/gcarr-board.json",
+    "docs/rca/2026-12-20-planit-commit-as-evidence-identity.md",
+    "adrs/0050-evidence-identity-content-not-history.md",
+    "tools/nouns/reverse_audit/reverse_audit.py",
+    "docs/nlc/compiler/PROCESS.md"
+  ]
+}

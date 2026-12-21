@@ -1,0 +1,8 @@
+{
+  "id": "DK-2",
+  "kind": "knowledge_domain",
+  "keep": true,
+  "promoted": true,
+  "context": "Tag vs Planit skill change.",
+  "body": "FEATURES.md: Planit Sharpening (grill-me, EGM, master) sits on v0.11.0 so v0.10.0 does not compound Planit skill change. This correction changes Planit bind/X2 (published planit skill and/or pipeline wire). Standing from the skip-list RCA on this tag: stay on v0.10.0, not v0.11.0. release/v0.10.0 is 09138aa; pending gate-set Sign this Content-SHA256 856e4ceb; RCA record is on cursor/rca-stop-test-loop-e4dc at a07c599. TODO is a gate-set member."
+}

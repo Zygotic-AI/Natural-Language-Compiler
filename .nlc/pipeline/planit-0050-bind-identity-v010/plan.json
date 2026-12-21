@@ -1,0 +1,29 @@
+{
+  "plan_id": "planit-0050-bind-identity-v010",
+  "outcome": "Perform the correction: Planit product statements that write ADR 0050 scan-root paths identify artifacts by content only; ADR 0050 applicability is derived from the path; X2 refuses emit while unbound. Merge into release/v0.10.0",
+  "class": "C",
+  "steps": [
+    {"id": "s1", "description": "Recut RCA record and packet to the bind-time one thing"},
+    {"id": "s2", "description": "Write the v0.10.0 FEATURES.md why on this coupling (why on this tag: execute-defect preventive, not grill-me/EGM/master)"},
+    {"id": "s3", "description": "Stage the planit skill under staging/planit-0050-bind-identity-v010/ (copy .agents/skills/planit)"},
+    {"id": "s4", "description": "Amend staged Planit SKILL bind/X2: scan-root produce statements identify by content; applicability derived from path; unbound → no emit"},
+    {"id": "s5", "description": "Amend docs/nlc/compiler/PROCESS.md bind the same (PLANIT SSOT)"},
+    {"id": "s6", "description": "Add rule NLC-0050-01 and bind it to X2 / nlc-reverse-audit"},
+    {"id": "s7", "description": "Copy staged planit skill into .agents/skills/planit"},
+    {"id": "s8", "description": "Implement X2 derive of ADR 0050 from planned produce paths matching should_scan; refuse resolvable commit pins on those statements; scan-root produce with 0050 omitted is NOT_MET"},
+    {"id": "s9", "description": "Add landmine: scan-root produce statement with resolvable commit → X2 NOT_MET (fixture not in 0050 scan roots)"},
+    {"id": "s10", "description": "Add known-good: same path, content identity, ADR 0050 bound → X2 MET"},
+    {"id": "s11", "description": "Re-run derive-self-ref-set; if reverse-audit joined, stage it and activate in this change"},
+    {"id": "s12", "description": "Prove assert-verifier-change-via-staging-passes ASSERT:PASS"},
+    {"id": "s13", "description": "Mark RCA-PLANIT-COMMIT-AS-EVIDENCE-IDENTITY preventive done on the RCA record and TODO"},
+    {"id": "s14", "description": "Commit the change branch"},
+    {"id": "s15", "description": "Merge the change branch into release/v0.10.0"},
+    {"id": "s16", "description": "Remanifest once"},
+    {"id": "s17", "description": "Run ./release validate after sidecars verify"},
+    {"id": "s18", "description": "Sign this gate-set if the hash moved"},
+    {"id": "s19", "description": "Sign this checker-digest last"},
+    {"id": "s20", "description": "Run ./release sign --armor"},
+    {"id": "s21", "description": "Run ./release main"},
+    {"id": "s22", "description": "Run ./release tag"}
+  ]
+}

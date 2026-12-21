@@ -1,0 +1,28 @@
+{
+  "schema": "nlc-emit-manifest/v0",
+  "emit_id": "planit-0050-bind-identity-v010-plan",
+  "action_id": "plan",
+  "artifact_path": ".nlc/planit/planit-0050-bind-identity-v010/plan.md",
+  "bound_adr_ids": ["0050", "0010", "0024", "0030", "0055", "0061"],
+  "audit": {
+    "status": "pass",
+    "path": ".nlc/pipeline/planit-0050-bind-identity-v010/plan-audit-q2.json"
+  },
+  "gate": {
+    "default": "closed",
+    "status": "pass"
+  },
+  "d_list": [],
+  "decision_trace": [
+    "bind-time content identity",
+    "derived ADR 0050 applicability from should_scan",
+    "X2 refuses emit while unbound",
+    "v0.10.0"
+  ],
+  "thought_anchors": [
+    "jidoka",
+    "earliest moment",
+    "not scan then strip"
+  ],
+  "unused": "na"
+}

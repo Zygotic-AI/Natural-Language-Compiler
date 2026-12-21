@@ -1,0 +1,8 @@
+{
+  "id": "Const-1",
+  "kind": "requirement",
+  "keep": true,
+  "promoted": true,
+  "context": "User: earliest possible moment instead of being caught by the scan and then corrected.",
+  "body": "The coupling is at bind, before emit. Product statements that write ADR 0050 scan-root paths identify those artifacts by content only. A resolvable git commit is not a name for them. Unbound → X2 refuses emit. Do not implement ‘run the scan after write, then strip’ as the correction."
+}

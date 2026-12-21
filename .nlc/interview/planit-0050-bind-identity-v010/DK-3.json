@@ -1,0 +1,8 @@
+{
+  "id": "DK-3",
+  "kind": "knowledge_domain",
+  "keep": true,
+  "promoted": true,
+  "context": "Published skills.",
+  "body": "Published NLC skills are not hand-edited. Skill bytes change under Planit: staging, identity/hash/gates, then copy into .agents/skills. .cursor/skills is a symlink to .agents/skills."
+}

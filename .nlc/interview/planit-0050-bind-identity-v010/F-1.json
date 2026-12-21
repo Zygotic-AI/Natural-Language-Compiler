@@ -1,0 +1,8 @@
+{
+  "id": "F-1",
+  "kind": "fact",
+  "keep": true,
+  "promoted": true,
+  "context": "ADR 0050 scan.",
+  "body": "fitness-no-history-ids-in-evidence should_scan is true for FINDINGS.md, integrity/*.json, tools/nouns/assert_*.py, and examples/*.md|json. docs/rca/ and docs/history/ are out of that scan. A resolvable git commit token in a scanned file is NOT_MET."
+}

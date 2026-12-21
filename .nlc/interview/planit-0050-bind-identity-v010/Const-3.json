@@ -1,0 +1,8 @@
+{
+  "id": "Const-3",
+  "kind": "requirement",
+  "keep": true,
+  "promoted": true,
+  "context": "Standing from this v0.10.0 work.",
+  "body": "Create PRs Never. Git words only (branch, commit, push, merge, checkout, tag). Do not skip 0061.7. Sign this last after remanifest. Do not collapse Sign this Tree into sha256. Agents do not mint armor."
+}

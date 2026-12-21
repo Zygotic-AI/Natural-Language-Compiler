@@ -511,6 +511,11 @@
       "adr": "0109",
       "decision_point": "field-common-vernacular",
       "path": "adrs/0109-field-common-vernacular.md"
+    },
+    {
+      "adr": "0110",
+      "decision_point": "occupancy-stable-tree-identity",
+      "path": "adrs/0110-occupancy-stable-tree-identity.md"
     }
   ]
 }

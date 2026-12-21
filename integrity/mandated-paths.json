@@ -2815,6 +2815,9 @@
     "migrations/0.9.1_to_0.9.2/migration.yaml": [
       "gate_set_manifest"
     ],
+    "migrations/0.9.2_to_0.10.0/migration.yaml": [
+      "gate_set_manifest"
+    ],
     "migrations/README.md": [
       "gate_set_manifest"
     ],

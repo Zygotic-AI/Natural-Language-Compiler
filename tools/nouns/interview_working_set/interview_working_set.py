@@ -19,7 +19,7 @@ SKIP_ROOT_NAMES = {
 }
 ID_RX = re.compile(r"^(Goal|F|DK|Const)-[0-9]+$")
 KINDS = {"goal", "fact", "knowledge_domain", "requirement"}
-SKIP_NAMES = {"gcarr-board.json", "d-list.json"}
+SKIP_NAMES = {"gcarr-board.json", "d-list.json", "keep-list.json"}
 
 
 def skip_specimen(root: Path) -> bool:

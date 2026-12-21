@@ -21,6 +21,9 @@ LANDMINES = (
     "assert-install-local-pin-passes.py",
     "assert-install-local-outside-repo-fails.py",
     "assert-install-foreign-skills-passes.py",
+    "assert-install-planit-identity-passes.py",
+    "assert-install-curl-pipe-prompts-passes.py",
+    "assert-install-noninteractive-defaults-passes.py",
 )
 
 

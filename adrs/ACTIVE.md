@@ -114,5 +114,7 @@ See [ADR 0029](0029-adr-lineage-active-set-and-bind-snapshot.md).
 | 0107 | L-0107 | check tests exactly its claim | 2026-11-29 |
 | 0108 | L-0108 | interview working set GCARR Goal MD D-list | 2026-12-19 |
 | 0109 | L-0109 | field common vernacular | 2026-12-20 |
+| 0110 | L-0110 | occupancy-stable tree identity | 2026-12-20 |
+| 0111 | L-0111 | identity-locked skill bytes | 2026-12-12 |
 
 When an ADR is superseded, remove it from this table and add its successor. Update INDEX status in the same change.

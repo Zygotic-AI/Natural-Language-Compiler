@@ -798,7 +798,25 @@ A repo can pin its own NLC copy. PATH `nlc` that is the global command execs the
 
 - ✔ Pin one app repo to an NLC copy so a global upgrade does not drag every repo along (greenfield and later brownfield). See FEATURES.md “Install NLC into a specific repo.” @done(26-11-10 21:45)
 
-## Done — doctor follows lock store after local pin ([ADR 0060](adrs/0060-install-scope-and-path-dispatch.md) revision 3)
+## Done — identity-locked Planit at install ([ADR 0111](adrs/0111-identity-locked-skill-bytes.md) Accepted)
+
+Lazy-load must not rewrite `planit/SKILL.md`. Install runs `./nlc planit-identity` on the destination copies. Other hub skills still follow the lazy-load flag.
+
+- ✔ Skip `planit/SKILL.md` in `apply_skill_invocation_flag`; run identity on dest Planit copies; fail install with `INSTALL:NOT_MET` if those bytes do not match the registry. @done(26-12-12 20:45)
+
+## Done — keyboard install prompts ([ADR 0060](adrs/0060-install-scope-and-path-dispatch.md) revision 2)
+
+The documented `curl | bash` from a keyboard asks global/local and lazy-load. Keyboard is `/dev/tty`, not stdin. `CI` or no `/dev/tty` takes Enter defaults.
+
+- ✔ Prompt when `CI` is unset and `/dev/tty` is a usable terminal; read answers from `/dev/tty`; refuse stdin TTY as the keyboard gate. @done(26-12-12 21:15)
+
+## Done — install Enter defaults local + lazy-on ([ADR 0060](adrs/0060-install-scope-and-path-dispatch.md) revision 3)
+
+Keyboard Enter, and no-keyboard (`CI` or no `/dev/tty`), take **local** and lazy-load **yes**. No-keyboard prints the values taken. Detection stays `/dev/tty`.
+
+- ✔ Issue #185: prompt every option at a keyboard; no keyboard takes local + lazy-load and prints them. @done(26-12-13 03:20)
+
+## Done — doctor follows lock store after local pin ([ADR 0060](adrs/0060-install-scope-and-path-dispatch.md) revision 4)
 
 `./nlc doctor` and preflight resolve skills from `.nlc/lock.json` `store`. Local pin with empty `~/.agents/skills` PASSes. `doctor fix` re-runs `--local` / `--global` from the same lock.
 

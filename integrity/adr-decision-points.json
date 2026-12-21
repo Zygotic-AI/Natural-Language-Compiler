@@ -516,6 +516,11 @@
       "adr": "0110",
       "decision_point": "occupancy-stable-tree-identity",
       "path": "adrs/0110-occupancy-stable-tree-identity.md"
+    },
+    {
+      "adr": "0111",
+      "decision_point": "identity-locked-skill-bytes",
+      "path": "adrs/0111-identity-locked-skill-bytes.md"
     }
   ]
 }

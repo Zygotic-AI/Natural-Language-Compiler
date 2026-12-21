@@ -9,6 +9,8 @@ from __future__ import annotations
 
 BOUNDARY = "bba-emit"
 
+import hashlib
+import json
 import os
 import pty
 import subprocess
@@ -19,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 EXECUTE = ROOT / "goals" / "hub_install" / "execute.sh"
-PROMPT = "Lazy-load skills (disable-model-invocation)? y/N"
+PROMPT = "Lazy-load skills (disable-model-invocation)? Y/n"
 FOREIGN_SKILL_BODY = """---
 name: abbie-command
 description: Use when invoking /abbie-command or working with get_template, run_model,
@@ -77,21 +79,35 @@ def _prepare_cursor(home: Path) -> None:
 
 
 def _assert_flags(label: str, home: Path, store: Path, expected: str) -> str | None:
+    _ = expected
     planit = home / ".agents" / "skills" / "planit" / "SKILL.md"
     foreign = home / ".agents" / "skills" / "abbie-command" / "SKILL.md"
     hub_planit = store / "hub" / ".agents" / "skills" / "planit" / "SKILL.md"
     cursor_planit = home / ".cursor" / "skills" / "planit" / "SKILL.md"
     cursor_foreign = home / ".cursor" / "skills" / "abbie-command" / "SKILL.md"
-    if _invocation_flag(planit) != expected:
-        return f"{label}: installed planit flag {_invocation_flag(planit)!r}, expected {expected}"
+    if _invocation_flag(planit) != "true":
+        return f"{label}: installed planit flag {_invocation_flag(planit)!r}, expected 'true'"
     if _invocation_flag(foreign) is not None:
         return f"{label}: foreign skill gained disable-model-invocation"
     if _invocation_flag(hub_planit) != "true":
         return f"{label}: hub tree flag changed to {_invocation_flag(hub_planit)!r}"
-    if _invocation_flag(cursor_planit) != expected:
-        return f"{label}: cursor planit flag {_invocation_flag(cursor_planit)!r}, expected {expected}"
+    if _invocation_flag(cursor_planit) != "true":
+        return f"{label}: cursor planit flag {_invocation_flag(cursor_planit)!r}, expected 'true'"
     if cursor_foreign.read_text(encoding="utf-8") != FOREIGN_SKILL_BODY:
         return f"{label}: cursor foreign skill was rewritten"
+    hub_bytes = hub_planit.read_bytes()
+    if planit.read_bytes() != hub_bytes:
+        return f"{label}: installed planit bytes differ from hub file"
+    if cursor_planit.read_bytes() != hub_bytes:
+        return f"{label}: cursor planit bytes differ from hub file"
+    registry_path = store / "hub" / "integrity" / "planit-skill-registry.json"
+    if not registry_path.is_file():
+        return f"{label}: missing hub registry {registry_path}"
+    registry = json.loads(registry_path.read_text(encoding="utf-8"))
+    digest = hashlib.sha256(planit.read_bytes()).hexdigest()
+    expected_hash = registry.get("content_sha256")
+    if digest != expected_hash:
+        return f"{label}: installed planit sha256 {digest} != registry {expected_hash}"
     return None
 
 
@@ -107,15 +123,15 @@ def _assert_install_ok(label: str, home: Path, store: Path, proc: subprocess.Com
         return f"{label}: author check still graded foreign skills\n{out[-1600:]}"
     if PROMPT in out:
         return f"{label}: prompted while non-interactive"
-    if "lazy-load: false" not in out:
-        return f"{label}: missing lazy-load: false\n{out[-800:]}"
+    if "lazy-load: true" not in out:
+        return f"{label}: missing lazy-load: true\n{out[-800:]}"
     planit = home / ".agents" / "skills" / "planit" / "SKILL.md"
     foreign = home / ".agents" / "skills" / "abbie-command" / "SKILL.md"
     if not planit.is_file():
         return f"{label}: hub planit skill missing after overlay ({planit})"
     if not foreign.is_file():
         return f"{label}: foreign skill missing after overlay ({foreign})"
-    return _assert_flags(label, home, store, "false")
+    return _assert_flags(label, home, store, "true")
 
 
 def _test_symlink_dest(base: Path) -> str | None:

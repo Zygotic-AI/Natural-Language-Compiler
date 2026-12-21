@@ -416,6 +416,14 @@
     "0109": {
       "gate": "tools/fitness-field-common-vernacular.py",
       "fixture": "tools/assert-field-common-vernacular-fails.py"
+    },
+    "0110": {
+      "gate": "tools/assert-second-tree-hash-fails.py",
+      "fixture": "tools/assert-second-tree-hash-fails.py"
+    },
+    "0111": {
+      "gate": "tools/fitness-install-scope.py",
+      "fixture": "tools/assert-install-planit-identity-passes.py"
     }
   },
   "constraints": {

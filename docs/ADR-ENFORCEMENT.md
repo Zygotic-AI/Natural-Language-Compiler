@@ -55,7 +55,7 @@ Every **Accepted** [ADR](../adrs/README.md) must map to **runnable** binders (to
 | 0057 | `fitness-derived-release-state.py` + `assert-tag-digest-signature-required-fails.py` | bound |
 | 0058 | `fitness-goal-write-hook.py` + `assert-goal-write-hook-landmine-passes.py` | bound |
 | 0059 | `fitness-adr-history.py` + `assert-adr-history-fails.py` | bound |
-| 0060 | `fitness-install-scope.py` + `assert-install-local-dispatch-passes.py` + local-pin / outside-repo / local-doctor landmines | bound |
+| 0060 | `fitness-install-scope.py` + `assert-install-local-dispatch-passes.py` + `assert-install-curl-pipe-prompts-passes.py` + `assert-install-noninteractive-defaults-passes.py` + local-pin / outside-repo / local-doctor landmines | bound |
 | 0061 | `fitness-release-readiness.py` + `assert-open-milestone-issue-fails.py` | bound |
 | 0062 | `fitness-constraint-stack.py` + `assert-unsigned-codified-does-not-bind-fails.py` | bound |
 | 0063 | `fitness-adr-decision-point-register.py` | bound |
@@ -72,6 +72,8 @@ Every **Accepted** [ADR](../adrs/README.md) must map to **runnable** binders (to
 | 0107 | `fitness-mandate-inheritance.py` + `assert-evidence-identity-sha-mismatch-fails.py` + `assert-evidence-source-tree-only-passes.py` + `assert-skill-bytes-without-registry-fails.py` | bound |
 | 0108 | `fitness-planit-d-list.py` + `fitness-goal-md.py` + `fitness-gcarr-board.py` + `assert-planit-d-list-missing-fails.py` + `assert-goal-md-blocks-execute-fails.py` + `assert-upgrade-midflight-fails.py` | bound |
 | 0109 | `fitness-field-common-vernacular.py` + `assert-field-common-vernacular-fails.py` | bound |
+| 0110 | `assert-second-tree-hash-fails.py` | bound |
+| 0111 | `fitness-install-scope.py` + `assert-install-planit-identity-passes.py` | bound |
 
 **0007/0009:** semantic rule application and the verb-to-primitive inventory are bound. The pan-return landmine and the inventory mismatch landmine are the failing fixtures. ADR 0023 marker emit stays bound via `rule-emit` / `goal-scaffold` / verify audit.
 

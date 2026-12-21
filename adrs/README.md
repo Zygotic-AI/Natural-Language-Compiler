@@ -118,4 +118,5 @@ Deciders are role names (CG-R4). Who holds a role is attribution (`CONTRIBUTORS.
 | [`0108-interview-working-set-gcarr-goals.md`](0108-interview-working-set-gcarr-goals.md) | Interview working set, GCARR, Goal MD, D-list, upgrade refuse | Accepted |
 | [`0109-field-common-vernacular.md`](0109-field-common-vernacular.md) | Use the common word of the field | Accepted |
 | [`0110-occupancy-stable-tree-identity.md`](0110-occupancy-stable-tree-identity.md) | Occupancy-stable tree identity; second file-walk hash is refuse | Accepted |
+| [`0111-identity-locked-skill-bytes.md`](0111-identity-locked-skill-bytes.md) | Lazy-load must not change identity-locked skill bytes | Accepted |
 

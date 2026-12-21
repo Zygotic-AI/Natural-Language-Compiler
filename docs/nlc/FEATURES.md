@@ -37,7 +37,7 @@ Companion maps (what the practice *does*, live gaps, task log): [`docs/JOBS-TO-B
 | **Planet** | The NLC execution path that builds artifacts (compile / planit / leaf skills). Product story for how produced work is audited and accounted for — not a second product name for the hub repo. |
 | **Artifact manifest** | JSON that accompanies a work product and describes it. Post-production audit consumes the manifest **and** the work product. |
 | **Run-level index** | One JSON per Planet run that contains or indexes every artifact manifest from that run. |
-| **Lazy-load skills** | The install question `Lazy-load skills (disable-model-invocation)? y/N`. `y` or `yes` writes `disable-model-invocation: true` on skills that install copies (slash-only). Enter, `n`, or any other answer writes `false` (the model may invoke them). |
+| **Lazy-load skills** | The install question `Lazy-load skills (disable-model-invocation)? Y/n`. Enter, `y`, `yes`, or any other answer except `n` / `no` writes `disable-model-invocation: true` on skills that install copies (slash-only). `n` or `no` writes `false` (the model may invoke them). Planit (`planit/SKILL.md`) is identity-locked: install copies it unchanged. |
 
 ---
 
@@ -112,7 +112,7 @@ The public site (naturallanguagecoding.ai / naturallanguagecompiler.ai) uses the
 
 | Feature | What the customer gets | Why it is here |
 | ------- | ---------------------- | -------------- |
-| Lazy-load skills | On an interactive terminal the installer asks `Lazy-load skills (disable-model-invocation)? y/N`. Enter, `n`, or any other answer writes `disable-model-invocation: false` on the skills this install copies. `y` or `yes` writes `true`. Piped install and CI do not ask and write `false`. Skills already in the folder that this install did not copy stay as they are. Hub source skills stay `true`. | Auto-invoke is the install default. Slash-only lazy load is the opt-in. The repo copy stays slash-only until install applies the choice. |
+| Lazy-load skills | On a keyboard the installer asks `Lazy-load skills (disable-model-invocation)? y/N`. Enter, `n`, or any other answer writes `disable-model-invocation: false` on the skills this install copies. `y` or `yes` writes `true`. `CI` set, or no `/dev/tty`, does not ask and writes `false`. Skills already in the folder that this install did not copy stay as they are. Hub source skills stay `true`. Planit (`planit/SKILL.md`) is identity-locked and is not rewritten. | Auto-invoke was the install default on this tag. Slash-only lazy load was the opt-in. Enter defaults later became local + lazy-on (issue #185). |
 | Product story pack | Feature narratives, operator flows, and the concept graph for what is already tagged and what is still upcoming | One story file, so a later reader does not re-derive the order. Upcoming items stay upcoming. |
 | Client verify follows stage | Bind-ready packet is prove before compile. Fingerprints after compile. Hub `release-audit` is ship-check. Fail text is ADR 0018. | v0.8.0 pin on an uncompiled app failed prove for missing `goals/` and fingerprints. That delivered no value. |
 | Hub prove is the commit | Hub `./nlc verify` / `ci_fitness.py` is NOT_MET while `git status --porcelain` is non-empty. | Local MET then GitHub red: content-tree stamp hashed `git ls-files` before `git add` (`c321b42`). Docs and regen checklists did not make prove and CI the same object. |
@@ -135,6 +135,28 @@ This tag took the next unused minor. Work that had been scheduled as Planit Shar
 | Numbered ADRs Accepted and signed | Current `adrs/NNNN-*.md` records that were sitting Proposed are Accepted. Each Accepted ADR gets its own OpenPGP sidecar. | We wrote the ADRs to use them. [ADR 0061](../../adrs/0061-release-in-seven-steps.md) item 2 requires every ADR Accepted with its own signature. |
 | Occupancy-stable tree identity | One file-walk hash omits occupancy armor. A second independent `rglob`/`ls-files` tree hash is refuse. Law: [ADR 0110](../../adrs/0110-occupancy-stable-tree-identity.md). | `./release sign` then `./release main` must not grow a skip list each time a new fingerprint hashes occupancy. |
 | Bind-time content identity on ADR 0050 scan-root produce | A Planit product statement that writes a path in the ADR 0050 evidence scan identifies that artifact by content only (path, packet fields, digest). A resolvable git commit is not a name for it. X2 derives ADR 0050 from the produce path (`should_scan`) and refuses emit while unbound. Law: [ADR 0050](../../adrs/0050-evidence-identity-content-not-history.md). Rule: NLC-0050-01. | Execute-defect preventive on this tag: skip-list execute named a specimen by git commit, remanifested, then failed content-identity at `./release validate`. Grill-me, EGM, and master stay on v0.11.0. Detection at validate (ADR 0050 Decision 5) stays; it is not the coupling. |
+
+### v0.9.2
+
+| Feature | What the customer gets | Why it is here |
+| ------- | ---------------------- | -------------- |
+| Install Enter defaults | Keyboard Enter, and no-keyboard (`CI` or no `/dev/tty`), take **local** and lazy-load **yes**. No-keyboard prints `no keyboard: not prompting; scope=… lazy-load=…`. Flags still skip the questions. Local still needs a git repo. | Issue #185. Interactive still prompts every option. Detection stays `/dev/tty` so documented `curl \| bash` from a keyboard still asks. Shipped as v0.9.2. |
+
+### v0.9.1
+
+| Feature | What the customer gets | Why it is here |
+| ------- | ---------------------- | -------------- |
+| Identity-locked Planit at install | Lazy-load does not rewrite `planit/SKILL.md`. After the copy, install runs `./nlc planit-identity --loaded` on the destination Planit copies. Non-zero is `INSTALL:NOT_MET`. Other hub skills still follow the lazy-load flag. Hub source Planit and the registry stay the published bytes. | The skill install tells you to run must pass the identity check. A piped install was rewriting Planit and still printing `INSTALL:MET`. One ignored frontmatter line is enough to load a different skill and still pass. Shipped as v0.9.1, not a new install mode. Law on this tree: [ADR 0111](../../adrs/0111-identity-locked-skill-bytes.md) (renumbered from main’s 0062 so it does not collide with constraint-stack 0062). |
+| Keyboard install prompts | The documented `curl \| bash` from a keyboard asks **global** or **local**, then lazy-load. Answers are read from `/dev/tty` (Windows: console `Read-Host`). `CI` set, or no usable `/dev/tty`, takes the Enter defaults and does not hang. Flags skip the questions. | The advertised one-liner always has piped stdin. Gating on stdin TTY made that install never ask. Keyboard is `/dev/tty`, not file descriptor 0. Shipped as v0.9.1. Enter defaults later became local + lazy-on (issue #185). |
+
+### v0.9.0
+
+| Feature | What the customer gets | Why it is here |
+| ------- | ---------------------- | -------------- |
+| Working from an issue | `AGENTS.md` tells an agent to treat the issue body and the human’s comments as the words, post one result comment, and stop. | Relay bot text was being mixed with the human. |
+| Client verify packet | Packet before compile. Fail text is ADR 0018. | A pin on an uncompiled app failed prove and delivered no value. |
+| One owned Planit | The hub has one in-repo Planit. | A second copy under zyprompt drifted. |
+| Hub release in seven commands | `./release validate`, sign, main, tag. One owner signature after validate. GitHub Release from the tag. | The previous release surface was several overlapping commands. One sequence, nothing else in a release. |
 
 ---
 
@@ -324,11 +346,12 @@ Everything else in Upcoming stays off the milestone list until scheduled. Enabli
 
 ## Outstanding branches
 
-Reviewed 2026-12-20. Open besides `main` and `release/v*` branches: none.
+Reviewed 2026-12-21. Open besides `main` and `release/v*` branches: none.
 
 These names were deleted because they do not belong:
 
 - `cursor/adr-scope-release-goal-5ef0`. ADRs 0061–0065 are on `release/v0.10.0` and Accepted on this tag. Do not replay the branch.
+- `cursor/planit-identity-install-1afa`. Merged to `release/v0.9.1` as pull request #186 and tagged `v0.9.1`. The identity-lock and keyboard-prompt work is on that release. On this tree the identity-lock law is [ADR 0111](../../adrs/0111-identity-locked-skill-bytes.md).
 - `cursor/nlc-planit-identity`. The Planit identity check is already on this release. The branch only added six unchecked task-list boxes about a deleted harness hook. Those boxes were not done.
 - `cursor/fitness-binder-debug`. It would rename exempt rule id `0051:L26` to `0051:L25`. The release rule file still says `0051:L26`.
 - `cursor/o4-sync-up-review-4623`. An October review packet for the already-shipped v0.3.0 line, including `tools/fitness-sync-up-review-appendix.py`. Not an upcoming feature.

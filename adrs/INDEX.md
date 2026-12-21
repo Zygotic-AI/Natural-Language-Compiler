@@ -121,6 +121,8 @@ See [ADR 0029](0029-adr-lineage-active-set-and-bind-snapshot.md) and [ADR 0059](
 | 0107 | 2026-11-29 | check tests exactly its claim | active | — | L-0107 |
 | 0108 | 2026-12-19 | interview working set GCARR Goal MD D-list | active | — | L-0108 |
 | 0109 | 2026-12-20 | field common vernacular | active | — | L-0109 |
+| 0110 | 2026-12-20 | occupancy-stable tree identity | active | — | L-0110 |
+| 0111 | 2026-12-12 | identity-locked skill bytes | active | — | L-0111 |
 
 ## Lineage format
 

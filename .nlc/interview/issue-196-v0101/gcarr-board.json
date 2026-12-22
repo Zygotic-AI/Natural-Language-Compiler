@@ -6,21 +6,28 @@
       "kind": "A",
       "state": "open",
       "from": "Goal-1 F-1 F-2 DK-1",
-      "text": "Does occupancy still need a verifying owner sidecar on the gate-set at branch time, or is checker-digest the only human sign besides Accepted ADR sidecars? Law (ADR 0057) says gate-set sidecar is not a branch gate; sign-needed still lists gate-set."
+      "text": "Gate-set occupancy Sign this after freeze vs not at branch time (sign-needed lists it; ADR 0057 says not a branch gate)."
     },
     {
       "id": "A2",
       "kind": "A",
       "state": "open",
       "from": "Const-1 Goal-1",
-      "text": "D2 remanifest-once as a tool/skill refuse (patch) vs a new 0061 row (minor). This run assumes patch: skill plus a machine refuse, no new 0061 item."
+      "text": "D2 remanifest-once as skill/tool refuse (patch) vs a new 0061 row (minor). This run assumes patch."
+    },
+    {
+      "id": "A3",
+      "kind": "A",
+      "state": "open",
+      "from": "Goal-1 Const-3",
+      "text": "Occupancy-strip ADR sidecars so ADR Sign this and checker-digest Sign this can be one sitting? Current Tree includes .approval.asc; that is why two turns. Owner asked why not both at once."
     },
     {
       "id": "G1",
       "kind": "G",
       "state": "open",
-      "from": "Goal-1",
-      "text": "Owner has not yet accepted the numbered extract or the recommended D1/D2/D5 slice for execute."
+      "from": "Goal-1 Const-3",
+      "text": "Owner has not accepted the full-process extract (every piece, future runs) or which of D1–D7 plus A3 to execute."
     }
   ]
 }

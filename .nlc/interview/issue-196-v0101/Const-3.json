@@ -1,0 +1,8 @@
+{
+  "id": "Const-3",
+  "kind": "requirement",
+  "keep": true,
+  "promoted": false,
+  "context": "User 2026-12-22: we aren't optimizing THIS release process; entire release process for all future runs; cannot skip analysis of any piece.",
+  "body": "Do not skip a flow piece because this session already performed it (for example cutting release/v0.10.1 from origin/main). Encode it so the next run cannot omit it."
+}

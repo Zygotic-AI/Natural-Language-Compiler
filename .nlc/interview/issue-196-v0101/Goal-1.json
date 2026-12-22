@@ -4,5 +4,5 @@
   "keep": true,
   "promoted": false,
   "context": "Issue #196. User: proceed with branching steps through work on the change branch; first analysis and recommendations; discuss; then continue. Patch v0.10.1. Prerequisite before tagging v0.11.0. Not on Planit Sharpening.",
-  "body": "Make the hub path change branch to release/vX.Y.Z to main to tag vX.Y.Z take one occupancy snapshot, one gate-set Sign this only if law still requires it, one checker-digest Sign this, and one ./release sign then main then tag attempt per tag, unless the owner accepts a remaining loop as law."
+  "body": "Optimize the hub release process for every future run, not only this v0.10.1 cut. Change branch to release/vX.Y.Z to main to tag vX.Y.Z: one occupancy snapshot, Sign this last (ADR sidecars and digest in one sitting if law allows), one ./release sign then main then tag. A step we already did once this session is not a process fix until a skill or gate makes the next session unable to skip it."
 }
